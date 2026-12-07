@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Rehab Motion Lab compares home exercise videos with expert examples and explains visible movement differences.">
+  <title>Rehab Motion Lab · Move Better. Recover Smarter.</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='favicon-32-v2.png') }}">
+  <link rel="apple-touch-icon" href="{{ url_for('static', filename='apple-touch-icon-v2.png') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Rehab Motion Lab">
+      <img class="brand-icon" src="{{ url_for('static', filename='rehab-motion-icon-v2.png') }}" alt="">
+      <span class="brand-copy"><strong>Rehab Motion Lab</strong><small class="brand-slogan" data-i18n="slogan">Move Better. Recover Smarter.</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#origin-story" data-i18n="navStory">Our story</a><a href="#problem" data-i18n="navProblem">Problem</a><a href="#how-it-works" data-i18n="navHow">How it works</a><a href="#workspace" data-i18n="navPrototype">Prototype</a><a href="#evidence" data-i18n="navEvidence">Evidence</a>
+    </nav>
+    <div class="header-tools">
+      <div class="language-switch" role="group" aria-label="Language">
+        <button type="button" data-language="en" aria-pressed="true">EN</button><button type="button" data-language="zh" aria-pressed="false">中文</button>
+      </div>
+      <a class="header-cta" href="#workspace" data-i18n="tryPrototype">Try it</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="business-hero">
+      <div class="hero-copy">
+        <p class="eyebrow" data-i18n="heroEyebrow">AI MOVEMENT REVIEW</p>
+        <h1 data-i18n="heroTitle">Clearer rehab feedback at home.</h1>
+        <p class="hero-text" data-i18n="heroText">Record an exercise. Compare it with an expert example. See the differences.</p>
+        <div class="hero-actions"><a class="primary-link" href="#workspace"><span data-i18n="analyzeMovement">Analyze a movement</span><span>→</span></a><a class="text-link" href="#live-camera" data-i18n="liveTitle">Live joint tracking</a><a class="text-link" href="#how-it-works" data-i18n="learnHow">How it works</a></div>
+        <p class="hero-honesty"><strong data-i18n="prototypeLabel">Engineering prototype.</strong> <span data-i18n="notDiagnosis">Movement review, not medical diagnosis.</span></p>
+      </div>
+
+      <div class="hero-demo" aria-label="Illustrative movement comparison">
+        <div class="demo-label" data-i18n="illustrative">ILLUSTRATIVE VIEW</div>
+        <div class="comparison-preview">
+          <article><span data-i18n="expertExample">Expert example</span><img src="/api/reference-poster/squat_front" alt=""><div class="pose-overlay pose-a" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></article>
+          <article><span data-i18n="yourRecording">Your recording</span><img src="/api/reference-poster/sit_to_stand_front" alt=""><div class="pose-overlay pose-b" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></article>
+        </div>
+        <div class="demo-metrics">
+          <div><span data-i18n="movementPattern">Movement pattern</span><b><i style="width:82%"></i></b><small data-i18n="similar">Similar</small></div>
+          <div><span data-i18n="rangeMotion">Range of motion</span><b><i style="width:68%"></i></b><small data-i18n="review">Review</small></div>
+          <div><span data-i18n="formDifferences">Form differences</span><b><i class="orange" style="width:28%"></i></b><small data-i18n="twoNotes">2 notes</small></div>
+        </div>
+        <p data-i18n="demoDisclaimer">Example only. Not participant results.</p>
+      </div>
+    </section>
+
+    <div class="value-strip">
+      <span><i>▣</i><b data-i18n="noSensors">No extra sensors</b><small data-i18n="ordinaryCamera">Uses an ordinary camera</small></span>
+      <span><i>⚡</i><b data-i18n="clearFeedback">Clear feedback</b><small data-i18n="showsDifferences">Shows movement differences</small></span>
+      <span><i>⌂</i><b data-i18n="homePractice">Home practice</b><small data-i18n="betweenVisits">Between therapy visits</small></span>
+    </div>
+
+    <section class="story-section origin-story" id="origin-story">
+      <div class="origin-story-card">
+        <div class="origin-story-lead">
+          <p class="eyebrow" data-i18n="originEyebrow">WHY I BUILT IT · HEALTH &amp; NUTRITION</p>
+          <h2 data-i18n="originTitle">Training gives me numbers. Rehab needs feedback.</h2>
+          <p class="origin-question" data-i18n="originQuestion">I train for triathlons. I can track pace, speed, distance and laps, but those numbers do not tell me how I moved. That made me ask: if I injured my knee and had to do ten sit-to-stands at home, how would I know whether I was moving the way my physical therapist showed me?</p>
+        </div>
+        <div class="origin-stats" aria-label="Youth sports injury estimates">
+          <article><strong>2.31M</strong><span data-i18n="originStatOne">estimated U.S. emergency-department visits for lower-body sports injuries among children and teens, 2015–2024.</span></article>
+          <article><strong>≈680K</strong><span data-i18n="originStatTwo">estimated visits involving knee injuries—about 29% of the total.</span></article>
+          <a href="https://journals.sagepub.com/doi/full/10.1177/23259671261416130" target="_blank" rel="noopener noreferrer" data-i18n="originSource">Read the U.S. youth sports injury study ↗</a>
+          <small data-i18n="originSourceNote">National NEISS estimates covering football, baseball, basketball, ice hockey and soccer.</small>
+        </div>
+        <div class="origin-story-copy">
+          <p data-i18n="originTextOne">For patients who need rehabilitation, going home means losing the feedback they receive in the clinic. A demonstration can show how an exercise should look, but it is difficult to compare that example with your own movement while you are doing it.</p>
+          <p data-i18n="originTextTwo">That is why I built Rehab Motion Lab for the Conrad Challenge. I have always been curious about how computers work, and I wanted to test whether Python could turn an ordinary phone video into something useful.</p>
+          <p data-i18n="originTextThree">A user records a side-view sit-to-stand and uploads it to the website. The prototype tracks joint positions, places the recording beside the demonstration, and graphs how the knee angle changes. If the knee bends less than it does in the demonstration, the user can find and replay that moment. At the next appointment, they can show the clip and ask: “My knee bends less here. Is that something I should adjust?”</p>
+          <p data-i18n="originTextFour">Building the prototype taught me that camera angle changes what the computer can measure. From the front, for example, it is harder to see how far the knee bends. My next step is to test whether people can spot movement differences more easily with the website than by watching a demonstration alone.</p>
+          <blockquote><strong data-i18n="originCallout">What I care about is using data to notice something I would otherwise miss.</strong></blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section class="story-section problem-section" id="problem">
+      <div class="section-intro"><p class="eyebrow" data-i18n="problemEyebrow">THE PROBLEM</p><h2 data-i18n="problemTitle">Home exercise needs feedback.</h2><p data-i18n="problemText">A video can demonstrate an exercise, but it cannot see the person practicing.</p></div>
+      <div class="problem-grid">
+        <article><span>01</span><h3 data-i18n="problemOneTitle">Limited supervision</h3><p data-i18n="problemOneText">Therapists cannot watch every home session.</p></article>
+        <article><span>02</span><h3 data-i18n="problemTwoTitle">Unclear form</h3><p data-i18n="problemTwoText">People may not notice movement differences.</p></article>
+        <article><span>03</span><h3 data-i18n="problemThreeTitle">Hard to measure</h3><p data-i18n="problemThreeText">Small changes are easy to miss.</p></article>
+      </div>
+    </section>
+
+    <section class="story-section process-section" id="how-it-works">
+      <div class="section-intro centered"><p class="eyebrow" data-i18n="simpleEyebrow">THE SIMPLE VERSION</p><h2 data-i18n="simpleTitle">Record. Compare. Improve.</h2></div>
+      <div class="process-grid">
+        <article><span>1</span><div class="process-icon">▸</div><h3 data-i18n="recordTitle">Record</h3><p data-i18n="recordText">Film the full body doing the exercise.</p></article>
+        <article><span>2</span><div class="process-icon">◇</div><h3 data-i18n="compareTitle">Compare</h3><p data-i18n="compareText">AI compares both movement patterns.</p></article>
+        <article><span>3</span><div class="process-icon">▥</div><h3 data-i18n="improveTitle">Review</h3><p data-i18n="improveText">See the video, score and form notes.</p></article>
+      </div>
+
+      <details class="plain-tech">
+        <summary><span><small data-i18n="techEyebrow">HOW THE AI WORKS</small><strong data-i18n="techTitle">Technical names, simply explained</strong></span><b>+</b></summary>
+        <div class="tech-flow">
+          <article><span class="tech-number">A</span><h3>YOLO Pose</h3><p data-i18n="yoloText">Finds body joints and draws the skeleton.</p></article>
+          <b aria-hidden="true">→</b>
+          <article><span class="tech-number">B</span><h3>TCN</h3><p data-i18n="tcnText">Reads the movement over time and gives the main score.</p></article>
+          <b aria-hidden="true">→</b>
+          <article><span class="tech-number">C</span><h3>LSTM</h3><p data-i18n="lstmText">Reads the same sequence differently for a second score.</p></article>
+        </div>
+        <div class="score-explainer"><strong data-i18n="scoreQuestion">What does 0–100 mean?</strong><p data-i18n="scoreAnswer">It measures visible similarity to the expert video. It does not prove safety or medical correctness.</p></div>
+      </details>
+    </section>
+
+    <section class="story-section audience-section" id="who-it-helps">
+      <div class="section-intro"><p class="eyebrow" data-i18n="audienceEyebrow">WHO IT HELPS</p><h2 data-i18n="audienceTitle">Built for home recovery.</h2></div>
+      <div class="audience-grid">
+        <article><div>♙</div><h3 data-i18n="patientsTitle">Patients</h3><p data-i18n="patientsText">Understand home movement more clearly.</p><small data-i18n="currentFocus">CURRENT FOCUS</small></article>
+        <article><div>✚</div><h3 data-i18n="therapistsTitle">Therapists</h3><p data-i18n="therapistsText">Future tools could support remote review.</p><small data-i18n="futureIdea">FUTURE IDEA</small></article>
+        <article><div>▦</div><h3 data-i18n="clinicsTitle">Clinics</h3><p data-i18n="clinicsText">Future dashboards could organize progress.</p><small data-i18n="futureIdea">FUTURE IDEA</small></article>
+      </div>
+    </section>
+
+    <section class="story-section live-section" id="live-camera" aria-labelledby="live-title">
+      <div class="live-card">
+        <div class="live-controls">
+          <h2 id="live-title" data-i18n="liveTitle">Live joint tracking</h2>
+          <p data-i18n="liveHelp">See joint markers as you move. Keep your whole body in view.</p>
+          <p class="live-privacy" data-i18n="livePrivacy">Camera frames are processed on this computer and discarded.</p>
+          <div class="live-camera-picker">
+            <label for="live-camera-select" data-i18n="liveChooseCamera">Choose camera</label>
+            <select id="live-camera-select" aria-describedby="live-camera-hint">
+              <option value="" data-i18n="liveDefaultCamera">Default camera</option>
+            </select>
+            <p id="live-camera-hint" class="live-camera-hint" data-i18n="liveCameraHint">Start the camera and allow access to see camera names.</p>
+          </div>
+          <label class="live-background-option">
+            <input type="checkbox" id="live-hide-background">
+            <span data-i18n="liveHideBackground">Hide background</span>
+          </label>
+          <button class="secondary-button live-toggle" type="button" id="live-toggle" data-i18n="liveStart">Start camera</button>
+          <p class="live-status" id="live-status" role="status"></p>
+        </div>
+        <div class="live-preview">
+          <span id="live-placeholder" data-i18n="livePreview">Camera preview</span>
+          <video id="live-video" class="hidden" autoplay muted playsinline aria-hidden="true"></video>
+          <canvas id="live-joints" class="hidden" aria-hidden="true"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section class="prototype-section" id="workspace">
+      <div class="prototype-heading"><div><p class="eyebrow" data-i18n="workingPrototype">WORKING PROTOTYPE</p><h2 data-i18n="tryComparison">Try the comparison.</h2></div><p data-i18n="uploadPrivacy">Uploads stay on this computer.</p></div>
+      <div class="workspace-card">
+        <form id="analysis-form" novalidate>
+          <div class="section-heading"><div><p class="step-label" data-i18n="stepOne">STEP 1</p><h2 data-i18n="chooseMovement">Choose a movement</h2></div><p class="section-note" data-i18n="matchAngle">Match the exercise and camera angle.</p></div>
+          <div class="exercise-grid" id="exercise-grid">
+            {% for key, item in exercises.items() %}
+            <label class="exercise-card {% if loop.first %}selected{% endif %}" data-exercise-key="{{ key }}">
+              <input type="radio" name="exercise" value="{{ key }}" {% if loop.first %}checked{% endif %}>
+              <span class="exercise-icon" aria-hidden="true">{% if item.view == 'front' %}<svg viewBox="0 0 64 64"><circle cx="32" cy="11" r="6"/><path d="M32 19v18M18 27l14-6 14 6M32 37 21 54M32 37l11 17"/></svg>{% else %}<svg viewBox="0 0 64 64"><circle cx="37" cy="11" r="6"/><path d="m35 19-8 17 15 4M27 36 15 50M42 40l7 14M28 25l17 7"/></svg>{% endif %}</span>
+              <span class="exercise-name" data-exercise-name>{{ item.name }}</span><span class="exercise-description" data-exercise-description>{{ item.description }}</span><span class="view-tag" data-view-tag>{{ item.view }} camera</span>
+            </label>
+            {% endfor %}
+          </div>
+
+          <div class="section-heading upload-heading"><div><p class="step-label" data-i18n="stepTwo">STEP 2</p><h2 data-i18n="addVideos">Add two videos</h2></div><p class="section-note" data-i18n="fullBody">Show the full body. Record 1–5 repetitions.</p></div>
+          <div class="upload-grid">
+            <article class="video-card reference-card">
+              <div class="card-topline"><span data-i18n="expertExample">Expert example</span><span class="number">A</span></div><p class="card-explanation" data-i18n="expertHelp">The movement to match.</p>
+              <div class="mode-switch" role="group" aria-label="Reference video source"><button type="button" class="mode-button active" data-mode="builtin" data-i18n="useExample">Use example</button><button type="button" class="mode-button" data-mode="upload" data-i18n="uploadAnother">Upload another</button></div>
+              <input type="hidden" name="reference_mode" id="reference-mode" value="builtin">
+              <div class="preview-frame" id="reference-preview-frame"><video id="reference-preview" controls playsinline preload="none"></video><div class="video-placeholder" id="reference-placeholder"><span class="play-symbol">▶</span><strong data-i18n="exampleReady">Example ready</strong><small id="reference-help" data-i18n="matchingExample">Matching expert video selected.</small></div></div>
+              <label class="file-button hidden" id="reference-file-button"><input type="file" name="reference_video" id="reference-video" accept="video/mp4,video/quicktime,video/x-m4v,video/webm"><span data-i18n="chooseReference">Choose reference video</span></label><p class="file-name" id="reference-name" data-i18n="usingExample">Using project example</p>
+            </article>
+            <article class="video-card user-card">
+              <div class="card-topline"><span data-i18n="yourRecording">Your recording</span><span class="number">B</span></div><p class="card-explanation" data-i18n="yourHelp">The movement to review.</p>
+              <label class="drop-zone" id="user-drop-zone"><input type="file" name="user_video" id="user-video" accept="video/mp4,video/quicktime,video/x-m4v,video/webm" required><div class="preview-frame"><video id="user-preview" controls playsinline></video><div class="video-placeholder" id="user-placeholder"><span class="upload-symbol">↑</span><strong data-i18n="chooseVideo">Choose your video</strong><small data-i18n="clickOrDrag">Click or drag a file here</small></div></div></label><p class="file-name" id="user-name" data-i18n="fileTypes">MP4, MOV, M4V or WebM · up to 750 MB</p>
+            </article>
+          </div>
+          <div class="recording-guide"><strong data-i18n="beforeAnalyze">Before analyzing</strong><span><i>1</i><em data-i18n="showFullBody">Show full body</em></span><span><i>2</i><em data-i18n="matchReference">Match camera angle</em></span><span><i>3</i><em data-i18n="keepStill">Keep camera still</em></span></div>
+          <div class="submit-row"><p id="form-message" role="alert"></p><button class="analyze-button" id="analyze-button" type="submit"><span data-i18n="analyzeMovement">Analyze movement</span><b aria-hidden="true">→</b></button></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="progress-panel hidden" id="progress-panel" aria-live="polite"><div class="scanner" aria-hidden="true"><span></span><i></i><i></i><i></i><i></i><i></i></div><p class="step-label" data-i18n="analyzing">ANALYZING</p><h2 id="progress-title" data-i18n="readingVideos">Reading videos…</h2><p data-i18n="keepOpen">Keep this page open.</p><p class="elapsed" id="progress-elapsed">0:00</p><div class="progress-track"><span></span></div></section>
+
+    <section class="results hidden" id="results">
+      <div class="results-header"><div><p class="step-label" data-i18n="yourReview">YOUR REVIEW</p><h2 data-i18n="movementComparison">Movement comparison</h2></div><button class="secondary-button" id="new-analysis" type="button" data-i18n="analyzeAnother">Analyze another</button></div>
+      <div class="result-guide"><strong data-i18n="readTogether">Read together:</strong> <span data-i18n="resultGuide">scores, focused checks, findings and review video.</span></div>
+      <div class="score-grid">
+        <article class="score-card primary-score"><p data-i18n="tcnScore">TCN main score</p><div><strong id="score-value">—</strong><span>/ 100</span></div><small id="score-rating" data-i18n="patternComparison">Movement-pattern comparison</small></article>
+        <article class="score-card model-score"><p data-i18n="lstmScore">LSTM second score</p><div><strong id="lstm-score-value">—</strong><span>/ 100</span></div><small data-i18n="secondModel">Same movement, different model</small></article>
+        <article class="score-card"><p data-i18n="rangeMotion">Range of motion</p><strong class="status-value" id="range-status">—</strong><small id="range-detail" data-i18n="rangeHelp">Compared with the expert example</small></article>
+        <article class="score-card"><p data-i18n="kneePath">Knee path</p><strong class="status-value" id="knee-status">—</strong><small data-i18n="kneeHelp">Supported front-view exercises</small></article>
+      </div>
+      <div class="result-layout">
+        <article class="dashboard-card"><div class="card-label" data-i18n="poseReview">POSE REVIEW</div><video id="result-video" controls playsinline></video><p class="video-fallback" id="video-fallback"><span data-i18n="videoFallback">If it does not play,</span> <a id="video-download" href="#" download data-i18n="downloadHere">download it</a>.</p><p class="video-missing hidden" id="video-missing" data-i18n="noVideo">No review video was produced.</p></article>
+        <article class="findings-card"><div class="card-label" data-i18n="systemFound">WHAT THE SYSTEM FOUND</div><ul id="findings-list"></ul><div class="downloads"><a id="graph-link" href="#" target="_blank" data-i18n="angleGraph">Angle graph</a><a id="report-link" href="#" download data-i18n="textReport">Text report</a><a id="json-link" href="#" download data-i18n="technicalData">Technical data</a></div></article>
+      </div>
+      <p class="research-note"><strong data-i18n="prototypeLabel">Engineering prototype.</strong> <span data-i18n="resultDisclaimer">Visible 2D similarity only—not a diagnosis or safety decision.</span></p>
+    </section>
+
+    <section class="story-section evidence-section" id="evidence">
+      <div class="section-intro"><p class="eyebrow" data-i18n="evidenceEyebrow">EVIDENCE</p><h2 data-i18n="evidenceTitle">Research-based. Still being tested.</h2><p data-i18n="evidenceText">Published research supports the idea. Our prototype still needs testing with more people.</p></div>
+      <div class="evidence-grid">
+        <article><span>✓</span><h3 data-i18n="researchTitle">Research foundation</h3><p data-i18n="researchText">Pose estimation and rehabilitation-scoring studies.</p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10951609/" target="_blank" rel="noopener" data-i18n="readStudy">Read a study</a></article>
+        <article><span>✓</span><h3 data-i18n="workingTitle">Working prototype</h3><p data-i18n="workingText">Processes videos, draws joints and exports results.</p></article>
+        <article class="next-step-card"><span>→</span><h3 data-i18n="nextTitle">Next step</h3><p data-i18n="nextText">Test with more consenting participants.</p></article>
+      </div>
+    </section>
+
+    <section class="final-cta"><p class="eyebrow">REHAB MOTION LAB</p><h2 data-i18n="finalTitle">Make home exercise more visible.</h2><a class="light-button" href="#workspace" data-i18n="seePrototype">See the prototype</a></section>
+  </main>
+
+  <footer class="site-footer"><div class="footer-brand"><img src="{{ url_for('static', filename='rehab-motion-icon-v2.png') }}" alt=""><span><strong>Rehab Motion Lab</strong><small data-i18n="footerPrototype">Conrad Challenge prototype</small></span></div><p data-i18n="footerNote">Movement research · Not medical advice</p></footer>
+  <script>window.EXERCISES = {{ exercises | tojson }};</script><script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

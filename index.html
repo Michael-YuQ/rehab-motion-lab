@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Rehab Motion Lab — Conrad Challenge Health & Nutrition showcase website and interactive gamified home rehabilitation companion.">
+  <title>Rehab Motion Lab · Move Better. Recover Smarter.</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="./shared/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="./shared/brand/favicon-64.png">
+  <link rel="apple-touch-icon" href="./shared/brand/apple-touch-icon.png">
+  <link rel="stylesheet" href="./shared/tokens.css">
+  <link rel="stylesheet" href="./website/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Rehab Motion Lab home">
+        <span class="brand-mark"><img src="./shared/brand/logo.png" alt="Rehab Motion Lab logo"></span>
+        <span class="brand-text">
+          <strong>Rehab Motion Lab</strong>
+          <small data-i18n="slogan">Move Better. Recover Smarter.</small>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#story" data-i18n="navStory">Story</a>
+        <a href="#technology" data-i18n="navTech">Technology</a>
+        <a href="#demo" data-i18n="navDemo">Demo</a>
+        <a href="#business" data-i18n="navBusiness">Business</a>
+        <a href="#team" data-i18n="navTeam">Team</a>
+        <a href="#references" data-i18n="navRefs">References</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="lang-toggle" class="lang-btn" type="button" aria-label="Switch language">
+          <span class="lang-en active">EN</span> / <span class="lang-zh">中文</span>
+        </button>
+        <a class="cta-app" href="./app/">
+          <span data-i18n="launchApp">Launch H5 App</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section id="top" class="hero container">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="dot"></span> <span data-i18n="heroEyebrow">CONRAD CHALLENGE · HEALTH &amp; NUTRITION</span></span>
+        <h1 data-i18n-html="heroTitle">Safer rehab guidance, <span>right at home.</span></h1>
+        <p class="hero-lead" data-i18n="heroLead">
+          We built Rehab Motion Lab so recovering athletes and post-operative patients can turn any ordinary camera into measurable joint-angle feedback, gamified daily quests, and therapist-ready summaries.
+        </p>
+        <div class="hero-buttons">
+          <a class="btn primary" href="./app/">
+            <span data-i18n="heroPrimaryBtn">Launch Interactive H5 App</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a class="btn secondary" href="#demo" data-i18n="heroSecondaryBtn">Explore Prototype Demo</a>
+          <a class="btn ghost" href="#video" data-i18n="heroVideoBtn">Watch 5-Min Pitch</a>
+        </div>
+        <p class="safety-line" id="hero-safety-line"></p>
+      </div>
+
+      <div class="hero-visual">
+        <div class="visual-card">
+          <div class="visual-bar">
+            <span class="eyebrow"><span class="dot"></span> <span data-i18n="visualLabel">TWO VIDEOS · ONE CLEARER PICTURE</span></span>
+            <span class="pill-badge" data-i18n="visualBadge">Web + H5 Companion</span>
+          </div>
+          <img src="./shared/brand/hero-comparison.png" alt="Side-by-side home rehabilitation movement comparison with pose tracking overlay" width="1536" height="1024">
+          <div class="visual-caption">
+            <strong data-i18n="visualCaptionTitle">Compare against a clinical reference</strong>
+            <small data-i18n="visualCaptionSub">Joint angles · Rep-level depth &amp; valgus check · Instant feedback</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="value-strip">
+        <div><b>01 /</b> <span data-i18n="strip1">Ordinary webcam or phone — zero expensive wearables</span></div>
+        <div><b>02 /</b> <span data-i18n="strip2">Real-time browser pose + Siamese TCN/LSTM &amp; DTW check</span></div>
+        <div><b>03 /</b> <span data-i18n="strip3">Gamified H5 adherence quests + therapist escalation safety</span></div>
+      </div>
+    </div>
+
+    <section id="video" class="section container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow"><span class="dot"></span> <span data-i18n="videoEyebrow">INNOVATION VIDEO</span></span>
+          <h2 data-i18n="videoTitle">5-Minute Conrad Innovation Pitch &amp; Live Walkthrough</h2>
+        </div>
+        <p data-i18n="videoDesc">Structured around the official Conrad Challenge rubric: problem story, software-hardware architecture, real prototype validation, and go-to-market sustainability.</p>
+      </div>
+      <div class="video-stage">
+        <div class="video-placeholder">
+          <div class="video-play-icon" aria-hidden="true">▶</div>
+          <h3 data-i18n="videoSlotTitle">Final 5-Minute Innovation Video Slot</h3>
+          <p data-i18n="videoSlotDesc">Replace this embed container with the final hosted MP4 / YouTube pitch video before the December 25 Innovation Stage deadline.</p>
+          <div class="video-chapters">
+            <span>0:00–0:50 · Problem &amp; Story</span>
+            <span>0:50–2:15 · Rehab Motion Lab H5 + 3D Kit</span>
+            <span>2:15–3:35 · YOLO/MediaPipe + TCN/LSTM Demo</span>
+            <span>3:35–5:00 · Business Model &amp; Safety</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="story" class="section container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow"><span class="dot"></span> <span data-i18n="storyEyebrow">WHY WE BUILT IT</span></span>
+          <h2 data-i18n="storyTitle">Going home means losing clinical feedback.</h2>
+        </div>
+        <p data-i18n="storyDesc">Clinic visits last an hour, while recovery happens across hundreds of unsupervised repetitions at home.</p>
+      </div>
+
+      <div class="story-grid">
+        <div class="story-copy">
+          <div class="pain-cards">
+            <article>
+              <span>01</span>
+              <h3 data-i18n="pain1Title">No form feedback at home</h3>
+              <p data-i18n="pain1Desc">Follow-along videos show what an exercise looks like, but cannot tell whether a patient's knee caved inward or stopped at 54% depth.</p>
+            </article>
+            <article>
+              <span>02</span>
+              <h3 data-i18n="pain2Title">Tedious routines &amp; drop-off</h3>
+              <p data-i18n="pain2Desc">Weeks of repetitive exercises make adherence hard without visible progress, streaks, and encouraging milestones.</p>
+            </article>
+            <article>
+              <span>03</span>
+              <h3 data-i18n="pain3Title">Blind spots between visits</h3>
+              <p data-i18n="pain3Desc">Physical therapists rely on patient recall rather than objective range-of-motion logs and pain-stop records.</p>
+            </article>
+          </div>
+          <div class="stats-row" id="stats-row"></div>
+        </div>
+
+        <div class="story-media">
+          <img src="./shared/brand/why-us-rehab.jpg" alt="Athlete performing home rehabilitation exercise in front of a camera" width="1440" height="960">
+          <p class="story-quote" data-i18n="storyQuote">“Our goal is to make sports-injury and post-op home recovery more accessible, affordable, and personalized—complementing clinicians without ever replacing them.”</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="technology" class="section band-mint">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow"><span class="dot"></span> <span data-i18n="techEyebrow">SYSTEM ARCHITECTURE</span></span>
+            <h2 data-i18n="techTitle">Hardware kit, pose estimation, and sequence scoring in one loop.</h2>
+          </div>
+          <p data-i18n="techDesc">We combine a zero-server H5 app for daily adherence with an offline/local Python engine for full-video TCN, LSTM, and DTW evaluation.</p>
+        </div>
+
+        <div class="pipeline-grid">
+          <article class="pipe-card">
+            <span class="pipe-step">STEP 1 · HARDWARE &amp; CAPTURE</span>
+            <h3 data-i18n="pipe1Title">Ordinary Camera + 3D-Printed Kit</h3>
+            <p data-i18n="pipe1Desc">Works with any laptop or phone camera; optional Pro kit includes a wide-angle USB camera, USB-C adapter, and custom PETG dual-bay travel case.</p>
+          </article>
+          <article class="pipe-card">
+            <span class="pipe-step">STEP 2 · POSE &amp; ISOLATION</span>
+            <h3 data-i18n="pipe2Title">YOLO Pose (17-pt) &amp; MediaPipe (33-pt)</h3>
+            <p data-i18n="pipe2Desc">Extracts normalized T×K×C skeleton sequences, separates patient from caregiver in multi-person frames, and gates out low-visibility clips before scoring.</p>
+          </article>
+          <article class="pipe-card">
+            <span class="pipe-step">STEP 3 · SCORING &amp; ERROR CHECK</span>
+            <h3 data-i18n="pipe3Title">DTW Angle Alignment + TCN / LSTM</h3>
+            <p data-i18n="pipe3Desc">Measures hip/knee/wrist angle curves across repetitions, flags insufficient depth or knee valgus, and pairs sequence similarity with explainable notes.</p>
+          </article>
+          <article class="pipe-card">
+            <span class="pipe-step">STEP 4 · GAMIFIED H5 &amp; SAFETY</span>
+            <h3 data-i18n="pipe4Title">Daily Quests &amp; Clinician Escalation</h3>
+            <p data-i18n="pipe4Desc">Streaks, XP, and badges drive daily adherence, while a one-tap Pain/Stop control halts sessions and exports de-identified logs for therapist review.</p>
+          </article>
+        </div>
+
+        <div class="benchmark-panel">
+          <div class="benchmark-copy">
+            <span class="eyebrow"><span class="dot"></span> <span data-i18n="benchEyebrow">PROTOTYPE BENCHMARK</span></span>
+            <h3 data-i18n="benchTitle">TCN vs. Bidirectional LSTM Comparison</h3>
+            <p id="bench-note"></p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Model</th>
+                    <th>Pair Accuracy</th>
+                    <th>AUC</th>
+                    <th>Parameters</th>
+                    <th>CPU Latency</th>
+                  </tr>
+                </thead>
+                <tbody id="bench-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="benchmark-chart">
+            <img src="./shared/demos/lstm_vs_tcn.png" alt="Comparison chart between Siamese LSTM and Siamese TCN models">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="demo" class="section container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow"><span class="dot"></span> <span data-i18n="demoEyebrow">INTERACTIVE REAL OUTPUTS</span></span>
+          <h2 data-i18n="demoTitle">Inspect actual engine outputs before opening the H5 App.</h2>
+        </div>
+        <p data-i18n="demoDesc">Switch between real processed outputs exported from our Python engine—including rep-level range warnings and knee-valgus checks.</p>
+      </div>
+
+      <div class="demo-tabs" id="demo-tabs" role="tablist" aria-label="Demo comparison cases"></div>
+
+      <div class="demo-panel">
+        <div class="demo-summary">
+          <div class="demo-header">
+            <h3 id="demo-case-title">Loading…</h3>
+            <span id="demo-score-badge" class="pill-badge">—</span>
+          </div>
+          <p id="demo-case-subtitle" class="muted"></p>
+          <div class="demo-kpis" id="demo-kpis"></div>
+          <h4 data-i18n="demoFindingsTitle">System Findings &amp; Safety Notes</h4>
+          <ul id="demo-observations" class="findings-list"></ul>
+          <div class="demo-actions">
+            <a class="btn primary" href="./app/#review" data-i18n="demoOpenReview">Open Full Review in H5 App ↗</a>
+            <a class="btn secondary" href="./app/#live" data-i18n="demoOpenLive">Try Live Camera AI ↗</a>
+          </div>
+        </div>
+        <div class="demo-visual">
+          <img id="demo-graph-img" src="./shared/demos/squat_error/comparison_graph.png" alt="Joint angle comparison graph">
+        </div>
+      </div>
+    </section>
+
+    <section id="business" class="section band-warm">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow"><span class="dot"></span> <span data-i18n="bizEyebrow">MARKET &amp; COMMERCIALIZATION</span></span>
+            <h2 data-i18n="bizTitle">Accessible consumer pricing paired with clinic &amp; school-team distribution.</h2>
+          </div>
+          <p data-i18n="bizDesc">Designed around payer–user separation: patients and student athletes use the H5 companion daily, while parents, clinics, and athletic programs fund subscriptions and kits.</p>
+        </div>
+
+        <div class="table-wrap competitor-card">
+          <h3 data-i18n="compTitle">Competitive Landscape</h3>
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="compCol1">Alternative</th>
+                <th data-i18n="compCol2">Cost &amp; Access</th>
+                <th data-i18n="compCol3">Movement Feedback</th>
+                <th data-i18n="compCol4">Hardware Required</th>
+              </tr>
+            </thead>
+            <tbody id="competitor-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="pricing-grid" id="pricing-grid"></div>
+      </div>
+    </section>
+
+    <section id="team" class="section container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow"><span class="dot"></span> <span data-i18n="teamEyebrow">5-MEMBER TEAM</span></span>
+          <h2 data-i18n="teamTitle">Built across Algorithm R&amp;D, Business Operations, and Hardware.</h2>
+        </div>
+        <p data-i18n="teamDesc">Our cross-disciplinary team combines YOLO/MediaPipe computer vision, sequence modeling, full-stack H5 prototyping, 3D CAD fabrication, and commercialization.</p>
+      </div>
+      <div class="team-grid" id="team-grid"></div>
+    </section>
+
+    <section id="references" class="section band-mint">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow"><span class="dot"></span> <span data-i18n="refEyebrow">ACADEMIC FOUNDATION</span></span>
+            <h2 data-i18n="refTitle">Peer-reviewed literature grounding our pipeline.</h2>
+          </div>
+          <p data-i18n="refDesc">All citations below are verified against publisher or PubMed records. Literature supports the technical methodology while multi-patient clinical validation remains our next milestone.</p>
+        </div>
+        <ol class="ref-list" id="ref-list"></ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <div class="footer-top">
+      <div class="brand-mini">
+        <img src="./shared/brand/logo.png" alt="Rehab Motion Lab logo">
+        <div>
+          <strong>Rehab Motion Lab</strong>
+          <small data-i18n="footerTag">Conrad Challenge · Health &amp; Nutrition</small>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="./app/" data-i18n="launchApp">Launch H5 App ↗</a>
+        <a href="./docs/ARCHITECTURE.md" data-i18n="footerArch">Architecture Docs</a>
+      </div>
+    </div>
+    <p class="footer-disclaimer" id="footer-safety"></p>
+  </footer>
+
+  <script src="./shared/project-data.js"></script>
+  <script src="./website/main.js"></script>
+</body>
+</html>

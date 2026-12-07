@@ -1,0 +1,164 @@
+{
+  "standard_video": "CUH01__unsupported_squat__front.mp4",
+  "user_video": "CUH01__wall_supported_squat__front.mp4",
+  "standard_selected_side": "right",
+  "user_selected_side": "left",
+  "compared_metrics": [
+    "hip_angle",
+    "knee_angle",
+    "thigh_tilt",
+    "shin_tilt"
+  ],
+  "similarity_score": 90.0,
+  "similarity_method": "angle DTW fallback",
+  "rating": "Very close to the standard movement",
+  "angle_alignment_score": 90.0,
+  "weighted_mean_angle_error_deg": 4.99,
+  "standard_duration_sec": 12.96,
+  "user_duration_sec": 13.96,
+  "duration_ratio_user_to_standard": 1.077,
+  "standard_knee_range_deg": 35.4,
+  "user_knee_range_deg": 29.73,
+  "standard_hip_range_deg": 9.67,
+  "user_hip_range_deg": 18.79,
+  "observations": [
+    "The two videos have similar durations.",
+    "Error check: Rep 1 (about 2.12 s): range was 54% of the reference.",
+    "Error check: Rep 2 (about 5.6 s): range was 68% of the reference.",
+    "Error check: Rep 3 (about 9.36 s): left knee moved inward 7% of leg length more than the reference at the bottom.",
+    "Error check: Rep 3 (about 9.36 s): right knee moved inward 8% of leg length more than the reference at the bottom.",
+    "The score measures visible pose similarity. It is not a medical diagnosis or a rehabilitation-safety decision."
+  ],
+  "standard_keypoints_csv": "data/processed/keypoints/cuh01_unsupported_squat_front_f6c6be15_keypoints.csv",
+  "user_keypoints_csv": "data/processed/keypoints/cuh01_wall_supported_squat_front_1d098e0d_keypoints.csv",
+  "standard_annotated_video": "data/processed/annotated_videos/cuh01_unsupported_squat_front_f6c6be15_pose.mp4",
+  "user_annotated_video": "data/processed/annotated_videos/cuh01_wall_supported_squat_front_1d098e0d_pose.mp4",
+  "method": "YOLO Pose 2D keypoints with Siamese LSTM sequence similarity; short synchronized windows are also compared by the LSTM for the deviation curve; dynamic time warping is used only for the explanatory angle graph",
+  "error_detection": {
+    "exercise": "squat_front",
+    "description": "Bodyweight squat filmed from the front. Depth = how far the hips drop; knee caving is checked at the bottom.",
+    "expected_view": "front",
+    "reference_file": "cuh01_unsupported_squat_front_f6c6be15_keypoints.csv",
+    "user_file": "cuh01_wall_supported_squat_front_1d098e0d_keypoints.csv",
+    "quality": {
+      "reference": {
+        "detected_view": "front",
+        "hip_separation_over_leg_length": 0.275,
+        "primary_signal": "hip_height (both legs)",
+        "signal_coverage": 1.0,
+        "repetitions_found": 4
+      },
+      "user": {
+        "detected_view": "front",
+        "hip_separation_over_leg_length": 0.246,
+        "primary_signal": "hip_height (both legs)",
+        "signal_coverage": 1.0,
+        "repetitions_found": 3
+      }
+    },
+    "notes": [
+      "Repetition counts differ (reference 4, user 3); each user rep is compared with the reference median."
+    ],
+    "insufficient_range": {
+      "status": "insufficient_range",
+      "units": "leg_lengths",
+      "reference_range_median": 0.299,
+      "user_range_per_rep": [
+        0.162,
+        0.203,
+        0.327
+      ],
+      "percent_of_reference_per_rep": [
+        54,
+        68,
+        109
+      ],
+      "rep_times_sec": [
+        2.12,
+        5.6,
+        9.36
+      ],
+      "median_percent_of_reference": 68,
+      "threshold_percent": 80,
+      "events": [
+        {
+          "type": "insufficient_range",
+          "rep": 1,
+          "time_sec": 2.12,
+          "percent_of_reference": 54
+        },
+        {
+          "type": "insufficient_range",
+          "rep": 2,
+          "time_sec": 5.6,
+          "percent_of_reference": 68
+        }
+      ]
+    },
+    "knee_valgus": {
+      "status": "knee_valgus_likely",
+      "sides": {
+        "left": {
+          "status": "flagged",
+          "reference_inward_shift_median": -0.152,
+          "user_inward_shift_per_rep": [
+            -0.05,
+            -0.067,
+            -0.085
+          ],
+          "flagged_reps": [
+            3
+          ],
+          "reps_too_shallow_to_judge": [
+            1,
+            2
+          ]
+        },
+        "right": {
+          "status": "flagged",
+          "reference_inward_shift_median": -0.13,
+          "user_inward_shift_per_rep": [
+            -0.034,
+            -0.037,
+            -0.055
+          ],
+          "flagged_reps": [
+            3
+          ],
+          "reps_too_shallow_to_judge": [
+            1,
+            2
+          ]
+        }
+      },
+      "events": [
+        {
+          "type": "knee_valgus",
+          "leg": "left",
+          "rep": 3,
+          "time_sec": 9.36,
+          "inward_shift_leg_lengths": -0.085,
+          "extra_vs_reference_leg_lengths": 0.067
+        },
+        {
+          "type": "knee_valgus",
+          "leg": "right",
+          "rep": 3,
+          "time_sec": 9.36,
+          "inward_shift_leg_lengths": -0.055,
+          "extra_vs_reference_leg_lengths": 0.075
+        }
+      ],
+      "margin_leg_lengths": 0.04,
+      "note": "Compared with the reference knee path. In a normal squat the knees travel slightly outward of the hip-ankle line, so inward shift is judged relative to the reference, not to zero."
+    },
+    "thresholds_note": "Thresholds are uncalibrated starting values. Tune them on physiotherapist-labelled recordings from several participants before relying on these flags.",
+    "disclaimer": "Research prototype based on 2D pose. Not a diagnosis and not a safety decision.",
+    "findings": [
+      "Rep 1 (about 2.12 s): range was 54% of the reference.",
+      "Rep 2 (about 5.6 s): range was 68% of the reference.",
+      "Rep 3 (about 9.36 s): left knee moved inward 7% of leg length more than the reference at the bottom.",
+      "Rep 3 (about 9.36 s): right knee moved inward 8% of leg length more than the reference at the bottom."
+    ]
+  }
+}

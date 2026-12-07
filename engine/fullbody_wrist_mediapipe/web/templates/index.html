@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Explore movement with video pose analysis and an experimental LSTM reference comparison.">
+  <title>{% block title %}Rehab Motion Lab · Move Better. Recover Smarter.{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <script src="{{ url_for('static', filename='language.js') }}" defer></script>
+  {% block analysis_script %}<script src="{{ url_for('static', filename='app.js') }}" defer></script><script src="{{ url_for('static', filename='live-tracker.js') }}" defer></script>{% endblock %}
+</head>
+<body>
+{% block skip_link %}<a class="skip" href="#analyze">Skip to video upload</a>{% endblock %}
+<header class="header wrap">
+  <a class="brand rehab-brand" href="{{ url_for('index') }}" aria-label="Rehab Motion Lab home"><span class="custom-logo" aria-hidden="true"><img src="{{ url_for('static', filename='images/rehab-motion-logo.png') }}" alt="" width="2000" height="2000"></span><span class="brand-words"><strong>Rehab Motion Lab</strong><small>Move Better. Recover Smarter.</small></span></a>
+  <nav aria-label="Main navigation"><a href="{{ url_for('index') }}#how-it-works">How it works</a><a class="nav-why" href="{{ url_for('why_us') }}"{% if request.endpoint == "why_us" %} aria-current="page"{% endif %}>About Us</a><a class="nav-cta" href="{{ url_for('index') }}#analyze">Analyze a video <span aria-hidden="true">↗</span></a><button id="language-toggle" type="button" aria-pressed="false" aria-label="Chinese language · 中文" hidden><span lang="en">EN</span><span aria-hidden="true"> / </span><span lang="zh-CN">中文</span></button></nav>
+</header>
+<main>
+{% block main_content %}
+<section class="hero wrap">
+  <div class="hero-copy"><span class="eyebrow"><span class="dot"></span> MOVEMENT INSIGHTS, MADE PERSONAL</span>
+    <h1>Safer rehab guidance,<br><span>right at home.</span></h1>
+    <p class="lead">Your movement. Your chosen reference. Compare exercise videos, explore joint angles, and see movement differences clearly—all from one simple workspace.</p>
+    <div class="actions"><a class="button primary" href="#analyze">Analyze a Movement <span aria-hidden="true">↗</span></a><a class="text-link" href="#live-tracker">Try live tracking</a></div>
+    <div class="hero-note"><span aria-hidden="true">◉</span> Research prototype · Reference comparison, not a clinical assessment</div>
+  </div>
+  <div class="comparison-hero">
+    <div class="comparison-top"><span class="eyebrow"><span class="dot"></span> TWO VIDEOS. ONE CLEARER PICTURE.</span><span class="illustrative">Illustrative preview</span></div>
+    <img class="realistic-comparison" src="{{ url_for('static', filename='images/rehab-comparison-realistic.png') }}" alt="Two adults performing seated rehabilitation exercises side by side, with pose tracking and illustrative joint-angle monitoring results." width="1536" height="1024" fetchpriority="high">
+    <div class="comparison-bottom"><span class="comparison-symbol" aria-hidden="true">⌁</span><div><strong>See the difference in motion.</strong><small>Joint angles · Side-by-side playback · Deviation timeline</small></div><a href="#analyze" aria-label="Compare your videos">↗</a></div>
+  </div>
+</section>
+<div class="principles wrap"><span><b>01 /</b> Use videos you already have</span><span><b>02 /</b> See movement side by side</span><span><b>03 /</b> Explore measurable differences</span></div>
+{% include "live_tracker.html" %}
+<section class="analyze-section" id="analyze"><div class="wrap"><div class="section-heading"><div><span class="eyebrow">YOUR TURN</span><h2>Put your movement in focus.</h2></div><p>Upload your movement and a reference video. We’ll compare their movement patterns and show where they differ.</p></div>
+<div class="workspace"><form id="upload-form" class="upload-card"><div class="step-title"><span>01</span><h3>Choose your movement video</h3></div>
+  <label class="dropzone" id="dropzone" for="video-file"><svg width="42" height="42" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M20 27V9m-7 7 7-7 7 7M8 26v6h24v-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><strong id="file-title" data-dynamic>Drop your video here</strong><span id="file-detail" data-dynamic>or <u>browse files</u></span><small>MP4, MOV or AVI · Up to 250 MB</small><input id="video-file" name="video" type="file" accept=".mp4,.mov,.avi" aria-label="Choose exercise video"></label>
+  <div id="reference-upload"><div class="step-title second"><span>02</span><h3>Choose your reference video</h3></div>
+  <label class="dropzone" id="reference-dropzone" for="reference-file"><strong id="reference-title" data-dynamic>Drop your reference video here</strong><span id="reference-detail" data-dynamic>or <u>browse files</u></span><small>MP4, MOV or AVI · Up to 250 MB</small><input id="reference-file" name="reference" type="file" accept=".mp4,.mov,.avi" aria-label="Choose reference video"></label>
+  <p class="field-help">Use the same exercise and a similar camera angle and frame rate. Reference: at least 214 frames (8 seconds at 30 fps). Your movement: at least 64 frames (3 seconds at 30 fps).</p></div>
+  <div class="step-title second"><span>03</span><h3>Choose your analysis</h3></div><label class="sr-only" for="mode">Analysis method</label><select id="mode" name="mode"><option value="lstm">Compare two videos with LSTM</option><option value="body">Full-body joint angles</option><option value="wrist">Wrist movement</option><option value="yolo">YOLO joint angles</option></select><p id="mode-help" data-dynamic class="field-help">Upload both videos. A new LSTM learns from your reference recording and measures how your movement differs over time.</p>
+  <button id="submit" data-dynamic class="button primary full" type="submit">Analyze video <span aria-hidden="true">↗</span></button><p class="local-note">Processed on this computer. Uploads and results stay in the local project folder.</p><p id="form-error" class="error" role="alert" hidden></p>
+</form><div class="results-card" id="result-panel"><div class="card-bar"><span>YOUR ANALYSIS</span><span id="status-badge" data-dynamic class="pill">READY WHEN YOU ARE</span></div>
+ <div id="empty-state" class="empty-state"><div class="empty-icon" aria-hidden="true">⌁</div><h3>A little movement.<br>A lot to discover.</h3><p>Your annotated video, angle charts, and measurements will appear here.</p><div class="result-tags"><span>Pose tracking</span><span>Angle timelines</span><span>CSV exports</span></div></div>
+ <div id="progress-panel" hidden aria-live="polite"><h3 id="progress-title" data-dynamic>Uploading your video…</h3><p id="progress-detail" data-dynamic>Keep this page open while your upload completes.</p><progress id="progress" max="100"></progress><p class="field-help">Analysis runs one video at a time. Longer videos may take a few minutes.</p></div>
+ <div id="result-content" hidden><h3 id="result-name"></h3><p id="result-reference" class="field-help" hidden></p><p id="result-warning" class="soft-note" hidden></p><video id="result-video" controls playsinline preload="metadata" hidden aria-label="Your annotated movement video"></video><div id="metrics" class="metrics"></div><div id="lstm-result" class="lstm-result" hidden></div><img id="deviation-chart" alt="LSTM deviation over time against the uploaded reference" hidden><img id="result-chart" alt="Joint angles over the uploaded video timeline" hidden><details><summary>Joint measurements</summary><div class="table-scroll"><table><thead><tr><th>Joint</th><th>Min</th><th>Max</th><th>Range</th><th>Coverage</th></tr></thead><tbody id="joint-rows"></tbody></table></div></details><h4>Download your results</h4><div id="downloads" class="downloads"></div></div>
+ <div id="failure" hidden role="alert"><h3>We couldn’t finish this analysis.</h3><p id="failure-message"></p><a id="log-link" target="_blank" rel="noopener">View analysis log ↗</a><button id="retry" type="button" class="button secondary">Try again</button></div>
+</div></div></div></section>
+<section id="how-it-works" class="section wrap"><span class="eyebrow">SIMPLE STEPS. MEANINGFUL DETAIL.</span><h2>From movement to understanding.</h2><div class="how-grid"><article><span class="step-number">01 /</span><h3>Record naturally</h3><p>Place your camera somewhere steady, use good lighting, and keep the joints you want to analyze in view.</p></article><article><span class="step-number">02 /</span><h3>Let motion become data</h3><p>Our program detects body landmarks and calculates joint angles frame by frame. The LSTM option learns from your uploaded reference and compares the two movement sequences.</p></article><article><span class="step-number">03 /</span><h3>Explore your analysis</h3><p>Watch the annotated video, inspect angle timelines, and download your measurements for further research.</p></article></div></section>
+<div class="research-note wrap"><span class="note-symbol">i</span><p><strong>Built for exploration, with care.</strong> Rehab Motion Lab is a research prototype. Video-based angles are 2D estimates affected by camera position and visibility. Results are not a diagnosis or a substitute for a qualified clinician’s assessment.</p></div>
+{% endblock %}
+</main><footer class="wrap"><a class="brand footer-brand" href="{{ url_for('index') }}"><span class="custom-logo" aria-hidden="true"><img src="{{ url_for('static', filename='images/rehab-motion-logo.png') }}" alt="" width="2000" height="2000"></span><span>Rehab Motion Lab</span></a><p>Movement in focus. People at the center.</p><span>RESEARCH PROTOTYPE</span></footer>
+</body></html>

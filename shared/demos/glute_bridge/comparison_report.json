@@ -1,0 +1,32 @@
+{
+  "standard_video": "CUH01__double_leg_bridge__side_left.mp4",
+  "user_video": "STOCK001__glute_bridge__side_left.mp4",
+  "standard_selected_side": "left",
+  "user_selected_side": "left",
+  "compared_metrics": [
+    "hip_angle",
+    "knee_angle",
+    "thigh_tilt",
+    "shin_tilt"
+  ],
+  "similarity_score": 85.7,
+  "rating": "Very close to the standard movement",
+  "weighted_mean_angle_error_deg": 7.17,
+  "standard_duration_sec": 14.96,
+  "user_duration_sec": 6.64,
+  "duration_ratio_user_to_standard": 0.444,
+  "standard_knee_range_deg": 19.9,
+  "user_knee_range_deg": 18.69,
+  "standard_hip_range_deg": 42.37,
+  "user_hip_range_deg": 39.44,
+  "observations": [
+    "Your knee range of motion is close to the standard video.",
+    "Your video is shorter; the movement may be faster or contain a different number of repetitions.",
+    "The score measures visible pose similarity. It is not a medical diagnosis or a rehabilitation-safety decision."
+  ],
+  "standard_keypoints_csv": "data/processed/keypoints/cuh01_double_leg_bridge_side_left_356e1836_keypoints.csv",
+  "user_keypoints_csv": "data/processed/keypoints/stock001_glute_bridge_side_left_a5880ceb_keypoints.csv",
+  "standard_annotated_video": "data/processed/annotated_videos/cuh01_double_leg_bridge_side_left_356e1836_pose.mp4",
+  "user_annotated_video": "data/processed/annotated_videos/stock001_glute_bridge_side_left_a5880ceb_pose.mp4",
+  "method": "YOLO Pose 2D keypoints with dynamic-time-warped angle comparison"
+}

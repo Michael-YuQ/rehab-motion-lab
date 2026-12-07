@@ -1,0 +1,32 @@
+{
+  "evaluation": "Same augmented pairs for both models; not independent participant validation",
+  "source_sequences": 20,
+  "pairs": 1000,
+  "seed": 2026,
+  "models": [
+    {
+      "positive_mean": 0.9894151091575623,
+      "negative_mean": -0.02310764417052269,
+      "separation": 1.0125226974487305,
+      "threshold": 0.48315373063087463,
+      "augmented_pair_accuracy": 0.947,
+      "auc": 0.9835459999999999,
+      "cpu_ms_per_pair": 0.7519793749997916,
+      "parameters": 151648,
+      "model": "LSTM",
+      "model_file_mb": 0.5862855911254883
+    },
+    {
+      "positive_mean": 0.9973306655883789,
+      "negative_mean": -0.05639608949422836,
+      "separation": 1.0537267923355103,
+      "threshold": 0.47046729922294617,
+      "augmented_pair_accuracy": 0.976,
+      "auc": 1.0,
+      "cpu_ms_per_pair": 0.8846785829991859,
+      "parameters": 97952,
+      "model": "TCN",
+      "model_file_mb": 0.3993234634399414
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Rehab Motion Lab",
+  "short_name": "RehabLab",
+  "description": "Gamified home rehabilitation companion with browser pose tracking and clinician-ready progress logs.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#fffaf4",
+  "theme_color": "#23634c",
+  "icons": [
+    {
+      "src": "../shared/brand/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "../shared/brand/favicon-64.png",
+      "sizes": "64x64",
+      "type": "image/png"
+    }
+  ]
+}

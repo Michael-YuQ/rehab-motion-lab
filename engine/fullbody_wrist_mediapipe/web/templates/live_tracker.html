@@ -1,0 +1,42 @@
+<section id="live-tracker" class="section wrap" aria-labelledby="live-heading">
+  <div class="section-heading">
+    <div><h2 id="live-heading">Live joint tracker</h2></div>
+    <p>Step into view and move at your own pace. See estimated joint angles update as you move.</p>
+  </div>
+  <div class="live-workspace">
+    <div>
+      <div id="live-preview" class="live-preview" hidden>
+        <video id="live-video" muted playsinline aria-label="Live camera feed"></video>
+        <canvas id="live-overlay" aria-hidden="true"></canvas>
+      </div>
+      <label class="live-camera-control" for="live-camera">
+        <span>Camera source</span>
+        <select id="live-camera" aria-describedby="live-camera-help" disabled>
+          <option value="">System default camera</option>
+        </select>
+      </label>
+      <p id="live-camera-help" class="field-help">Start the camera to allow access, then select your built-in camera or external webcam.</p>
+      <div class="live-actions">
+        <button id="live-refresh-cameras" type="button" class="button secondary">Refresh cameras</button>
+        <button id="live-start" type="button" class="button primary">Start camera</button>
+        <button id="live-stop" type="button" class="button secondary" hidden>Stop camera</button>
+      </div>
+      <p id="live-status" class="field-help" role="status" data-dynamic></p>
+      <p class="field-help">Camera frames are processed in your browser. An internet connection loads the tracking model.</p>
+    </div>
+    <div class="live-measurements">
+      <h3>Live joint angles</h3>
+      <p class="field-help">Angles are 2D estimates and depend on the camera view.</p>
+      <table>
+        <thead><tr><th scope="col">Joint</th><th scope="col">Left</th><th scope="col">Right</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Shoulder</th><td id="live-left-shoulder">—</td><td id="live-right-shoulder">—</td></tr>
+          <tr><th scope="row">Elbow</th><td id="live-left-elbow">—</td><td id="live-right-elbow">—</td></tr>
+          <tr><th scope="row">Hip</th><td id="live-left-hip">—</td><td id="live-right-hip">—</td></tr>
+          <tr><th scope="row">Knee</th><td id="live-left-knee">—</td><td id="live-right-knee">—</td></tr>
+          <tr><th scope="row">Ankle</th><td id="live-left-ankle">—</td><td id="live-right-ankle">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

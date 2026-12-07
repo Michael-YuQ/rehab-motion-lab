@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#23634c">
+  <meta name="description" content="Rehab Motion Lab H5 App — daily rehab quests, live browser pose tracking, real TCN/LSTM/DTW review, and therapist progress view.">
+  <title>Rehab Motion Lab · H5 App</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="../shared/brand/favicon-32.png">
+  <link rel="apple-touch-icon" href="../shared/brand/apple-touch-icon.png">
+  <link rel="stylesheet" href="../shared/tokens.css">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-topbar">
+      <div class="topbar-left">
+        <a class="back-site" href="../" data-i18n="backHome">← Overview</a>
+        <div class="app-brand">
+          <img src="../shared/brand/logo.png" alt="Rehab Motion Lab logo">
+          <div>
+            <strong>Rehab Motion Lab</strong>
+            <small data-i18n="appSubtitle">Gamified H5 Companion</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <button id="app-lang-toggle" class="mini-btn" type="button">
+          <span class="lang-en active">EN</span>/<span class="lang-zh">中文</span>
+        </button>
+        <button id="pain-stop-btn" class="stop-btn" type="button" data-i18n="painStopBtn">Pain / Stop</button>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <!-- TAB 1: TRAIN (GAMIFIED QUESTS) -->
+      <section id="tab-train" class="tab-panel active" aria-labelledby="nav-train">
+        <div class="quest-banner">
+          <div class="quest-stats">
+            <div>
+              <span class="eyebrow"><span class="dot"></span> <span data-i18n="questEyebrow">TODAY'S REHAB QUEST</span></span>
+              <h1 id="quest-level-title">Level 1 · Consistency Builder</h1>
+            </div>
+            <div class="streak-pill">
+              <strong id="streak-count">1</strong>
+              <span data-i18n="streakDays">day streak</span>
+            </div>
+          </div>
+
+          <div class="xp-bar-wrap">
+            <div class="xp-bar"><div id="xp-fill" class="xp-fill" style="width: 30%"></div></div>
+            <small id="xp-label">40 / 100 XP</small>
+          </div>
+
+          <div class="badge-row" id="badge-row"></div>
+        </div>
+
+        <div class="panel-header">
+          <h2 data-i18n="chooseExercise">Choose Your Exercise</h2>
+          <p data-i18n="chooseExerciseSub">Pick one prescribed movement to practice with live guidance or check against the clinical reference.</p>
+        </div>
+
+        <div class="exercise-list" id="exercise-list"></div>
+
+        <div class="selected-card" id="selected-exercise-card"></div>
+
+        <div class="safety-banner" id="train-safety-banner"></div>
+      </section>
+
+      <!-- TAB 2: LIVE AI (BROWSER MEDIAPIPE POSE) -->
+      <section id="tab-live" class="tab-panel" aria-labelledby="nav-live" hidden>
+        <div class="panel-header">
+          <span class="eyebrow"><span class="dot"></span> <span data-i18n="liveEyebrow">ON-DEVICE MEDIAPIPE WASM</span></span>
+          <h2 id="live-exercise-heading">Live Pose &amp; Rep Counter</h2>
+          <p data-i18n="livePrivacy">Camera frames run 100% locally in your browser and are never uploaded.</p>
+        </div>
+
+        <div class="live-card">
+          <div class="live-toolbar">
+            <div class="camera-picker">
+              <label for="live-camera-select" data-i18n="cameraLabel">Camera</label>
+              <select id="live-camera-select">
+                <option value="">System default camera</option>
+              </select>
+            </div>
+            <div class="live-buttons">
+              <button id="live-start-btn" class="btn-solid" type="button" data-i18n="startCamera">Start Camera</button>
+              <button id="live-stop-btn" class="btn-outline" type="button" hidden data-i18n="stopCamera">Stop</button>
+              <button id="live-complete-btn" class="btn-outline" type="button" data-i18n="saveLiveSession">Complete &amp; Log</button>
+            </div>
+          </div>
+
+          <div class="live-hud">
+            <div class="hud-metric">
+              <span data-i18n="repProgress">Reps</span>
+              <strong id="live-rep-count">0 / 8</strong>
+            </div>
+            <div class="hud-metric">
+              <span data-i18n="trackedAngle">Tracked Angle</span>
+              <strong id="live-primary-angle">—</strong>
+            </div>
+            <div class="hud-metric">
+              <span data-i18n="assessGate">Quality Gate</span>
+              <strong id="live-gate-status" class="gate-pill">Ready</strong>
+            </div>
+          </div>
+
+          <div class="rom-meter" aria-label="Range of motion progress">
+            <div id="rom-meter-fill" class="rom-meter-fill" style="width: 0%"></div>
+          </div>
+
+          <p id="live-status-text" class="live-status" role="status">Press Start Camera to test live joint tracking.</p>
+
+          <div class="live-stage" id="live-stage">
+            <video id="live-video" playsinline muted autoplay></video>
+            <canvas id="live-canvas"></canvas>
+            <div id="live-placeholder" class="live-placeholder">
+              <strong data-i18n="cameraStandby">Camera Preview Standby</strong>
+              <small id="live-camera-tip"></small>
+            </div>
+          </div>
+
+          <details class="joints-drawer" open>
+            <summary data-i18n="jointAnglesTitle">Live 10-Joint Angle Telemetry</summary>
+            <div class="table-scroll">
+              <table class="joints-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="colJoint">Joint</th>
+                    <th data-i18n="colLeft">Left</th>
+                    <th data-i18n="colRight">Right</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td data-i18n="jShoulder">Shoulder</td><td id="ang-l-shoulder">—</td><td id="ang-r-shoulder">—</td></tr>
+                  <tr><td data-i18n="jElbow">Elbow</td><td id="ang-l-elbow">—</td><td id="ang-r-elbow">—</td></tr>
+                  <tr><td data-i18n="jHip">Hip</td><td id="ang-l-hip">—</td><td id="ang-r-hip">—</td></tr>
+                  <tr><td data-i18n="jKnee">Knee</td><td id="ang-l-knee">—</td><td id="ang-r-knee">—</td></tr>
+                  <tr><td data-i18n="jAnkle">Ankle</td><td id="ang-l-ankle">—</td><td id="ang-r-ankle">—</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- TAB 3: REVIEW (REAL PRE-COMPUTED COMPARISON OUTPUTS) -->
+      <section id="tab-review" class="tab-panel" aria-labelledby="nav-review" hidden>
+        <div class="panel-header">
+          <span class="eyebrow"><span class="dot"></span> <span data-i18n="reviewEyebrow">TCN · LSTM · DTW ENGINE OUTPUTS</span></span>
+          <h2 data-i18n="reviewTitle">Expert Reference Review</h2>
+          <p data-i18n="reviewSub">Inspect real comparison reports exported from our Python YOLO/TCN/LSTM/DTW pipeline without needing a backend server.</p>
+        </div>
+
+        <div class="case-switcher" id="review-case-switcher"></div>
+
+        <div class="review-card">
+          <div class="review-top">
+            <div>
+              <h3 id="review-title">—</h3>
+              <p id="review-subtitle" class="muted"></p>
+            </div>
+            <span id="review-badge" class="pill-badge">—</span>
+          </div>
+
+          <div class="review-kpis" id="review-kpis"></div>
+
+          <img id="review-graph" class="review-graph" src="../shared/demos/squat_error/comparison_graph.png" alt="Joint angle comparison chart">
+
+          <h4 data-i18n="repChecklistTitle">Repetition &amp; Error Findings</h4>
+          <ul id="review-findings" class="findings-list"></ul>
+
+          <div class="review-actions">
+            <a id="review-json-download" class="btn-outline" href="../shared/demos/squat_error/comparison_report.json" download="comparison_report.json" data-i18n="downloadJson">Download Report JSON</a>
+          </div>
+
+          <div class="local-engine-box">
+            <strong data-i18n="localFlaskTitle">Want to upload your own MP4 video?</strong>
+            <p data-i18n="localFlaskDesc">Run the consolidated local Python Flask engine (`engine/leg_tcn_lstm/web_app/app.py` on port 5055 or `engine/fullbody_wrist_mediapipe/web_app.py` on port 5050) for full offline YOLO/MediaPipe video inference.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: PROGRESS & THERAPIST / FAMILY VIEW -->
+      <section id="tab-progress" class="tab-panel" aria-labelledby="nav-progress" hidden>
+        <div class="panel-header row-between">
+          <div>
+            <span class="eyebrow"><span class="dot"></span> <span data-i18n="progressEyebrow">ADHERENCE &amp; SAFETY LOG</span></span>
+            <h2 data-i18n="progressTitle">Progress &amp; Clinician Report</h2>
+          </div>
+          <div class="role-toggle" role="group" aria-label="View mode">
+            <button type="button" class="role-btn active" data-role="patient" data-i18n="rolePatient">Patient</button>
+            <button type="button" class="role-btn" data-role="therapist" data-i18n="roleTherapist">Therapist / Family</button>
+          </div>
+        </div>
+
+        <div id="patient-view" class="progress-view">
+          <div class="summary-grid" id="patient-summary-grid"></div>
+          <div class="card-block">
+            <h3 data-i18n="weeklyTitle">7-Day Adherence Calendar</h3>
+            <div class="week-grid" id="week-grid"></div>
+          </div>
+          <div class="card-block">
+            <h3 data-i18n="selfCheckTitle">Daily Comfort &amp; Fatigue Check-In</h3>
+            <div class="checkin-form">
+              <label>
+                <span data-i18n="painLevelLabel">Pain (0 = none, 10 = severe):</span>
+                <input id="pain-slider" type="range" min="0" max="10" value="1">
+                <strong id="pain-value">1 / 10</strong>
+              </label>
+              <label>
+                <span data-i18n="fatigueLabel">Fatigue / Note:</span>
+                <input id="session-note-input" type="text" placeholder="e.g., Mild tightness after 2 sets">
+              </label>
+              <button id="save-checkin-btn" class="btn-solid" type="button" data-i18n="saveCheckinBtn">Save Daily Check-In</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="therapist-view" class="progress-view" hidden>
+          <div class="card-block clinician-card">
+            <div class="row-between">
+              <h3 data-i18n="clinicianSummaryTitle">De-Identified Clinician &amp; Family Summary</h3>
+              <button id="export-log-btn" class="btn-outline" type="button" data-i18n="exportSummaryBtn">Export JSON</button>
+            </div>
+            <p class="muted" data-i18n="clinicianDisclaimer">Contains anonymous session counts, ROM flags, and pain-stop timestamps only—no PII or raw video uploaded.</p>
+            <div class="summary-grid" id="clinician-summary-grid"></div>
+            <h4 data-i18n="recentLogsTitle">Recent Session &amp; Safety Events</h4>
+            <ul id="clinician-log-list" class="findings-list"></ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="App navigation">
+      <button id="nav-train" type="button" class="nav-item active" data-tab="train">
+        <span aria-hidden="true">◎</span>
+        <small data-i18n="tabTrain">Train</small>
+      </button>
+      <button id="nav-live" type="button" class="nav-item" data-tab="live">
+        <span aria-hidden="true">◉</span>
+        <small data-i18n="tabLive">Live AI</small>
+      </button>
+      <button id="nav-review" type="button" class="nav-item" data-tab="review">
+        <span aria-hidden="true">▤</span>
+        <small data-i18n="tabReview">Review</small>
+      </button>
+      <button id="nav-progress" type="button" class="nav-item" data-tab="progress">
+        <span aria-hidden="true">✦</span>
+        <small data-i18n="tabProgress">Progress</small>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Pain / Discomfort Safety Escalation Modal -->
+  <div id="safety-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="safety-modal-title">
+    <div class="modal-card">
+      <span class="pill-badge danger" data-i18n="safetyModalTag">SAFETY ESCALATION</span>
+      <h2 id="safety-modal-title" data-i18n="safetyModalTitle">Session Paused — Pain or Discomfort Reported</h2>
+      <p id="safety-modal-body"></p>
+      <div class="modal-actions">
+        <button id="confirm-pain-log-btn" class="stop-btn" type="button" data-i18n="confirmPainLog">Log Stop Event for Therapist</button>
+        <button id="close-safety-modal-btn" class="btn-outline" type="button" data-i18n="closeModal">Resume Viewing</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../shared/project-data.js"></script>
+  <script src="./live-pose.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

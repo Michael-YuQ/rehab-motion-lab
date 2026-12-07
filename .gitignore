@@ -1,0 +1,34 @@
+# Python & virtual environments
+.venv/
+.venv-mediapipe/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# macOS / OS artifacts
+.DS_Store
+._*
+Thumbs.db
+
+# Large model weights (>5 MB)
+**/yolo*.pt
+*.onnx
+
+# Raw participant / third-party videos & local runtime outputs
+*.mp4
+*.mov
+*.avi
+*.m4v
+*.webm
+*.zip
+data/web_uploads/
+data/raw/
+data/inbox/
+data/processed/
+outputs/
+results/
+
+# Secrets & local configs
+.env
+*.key
