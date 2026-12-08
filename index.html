@@ -2,83 +2,141 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Rehab Motion Lab — Conrad Challenge Health & Nutrition showcase website and interactive gamified home rehabilitation companion.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fbf9f4">
+  <meta name="description" content="Rehab Motion Lab — camera-based home rehabilitation guidance, real engine outputs, and a gamified H5 companion. Conrad Challenge · Health &amp; Nutrition.">
   <title>Rehab Motion Lab · Move Better. Recover Smarter.</title>
   <link rel="icon" type="image/png" sizes="32x32" href="./shared/brand/favicon-32.png">
   <link rel="icon" type="image/png" sizes="64x64" href="./shared/brand/favicon-64.png">
   <link rel="apple-touch-icon" href="./shared/brand/apple-touch-icon.png">
+
+  <!-- Fonts load non-blocking: if Google Fonts is unreachable, the system stack renders immediately. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" media="print" onload="this.media='all'"
+        href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  </noscript>
+
+  <script>document.documentElement.classList.add('js');</script>
   <link rel="stylesheet" href="./shared/tokens.css">
   <link rel="stylesheet" href="./website/styles.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
 
-  <header class="site-header">
+  <header class="site-header" id="site-header">
     <div class="container header-inner">
       <a class="brand" href="#top" aria-label="Rehab Motion Lab home">
-        <span class="brand-mark"><img src="./shared/brand/logo.png" alt="Rehab Motion Lab logo"></span>
+        <span class="brand-mark"><img src="./shared/brand/logo.png" alt="" width="44" height="44"></span>
         <span class="brand-text">
           <strong>Rehab Motion Lab</strong>
           <small data-i18n="slogan">Move Better. Recover Smarter.</small>
         </span>
       </a>
 
-      <nav class="site-nav" aria-label="Primary navigation">
+      <nav class="site-nav" aria-label="Primary">
         <a href="#story" data-i18n="navStory">Story</a>
         <a href="#technology" data-i18n="navTech">Technology</a>
-        <a href="#demo" data-i18n="navDemo">Demo</a>
+        <a href="#video" data-i18n="navVideo">Pitch</a>
+        <a href="#demo" data-i18n="navDemo">Live Data</a>
         <a href="#business" data-i18n="navBusiness">Business</a>
         <a href="#team" data-i18n="navTeam">Team</a>
         <a href="#references" data-i18n="navRefs">References</a>
       </nav>
 
       <div class="header-actions">
-        <button id="lang-toggle" class="lang-btn" type="button" aria-label="Switch language">
-          <span class="lang-en active">EN</span> / <span class="lang-zh">中文</span>
+        <button id="lang-toggle" class="lang-switch" type="button" aria-label="Switch language">
+          <span class="lang-en">EN</span>
+          <span class="lang-zh">中文</span>
         </button>
-        <a class="cta-app" href="./app/">
+        <a class="header-cta" href="./app/">
           <span data-i18n="launchApp">Launch H5 App</span>
-          <span aria-hidden="true">↗</span>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H6M12 4v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
       </div>
     </div>
   </header>
 
   <main id="main-content">
-    <section id="top" class="hero container">
-      <div class="hero-copy">
-        <span class="eyebrow"><span class="dot"></span> <span data-i18n="heroEyebrow">CONRAD CHALLENGE · HEALTH &amp; NUTRITION</span></span>
-        <h1 data-i18n-html="heroTitle">Safer rehab guidance, <span>right at home.</span></h1>
-        <p class="hero-lead" data-i18n="heroLead">
-          We built Rehab Motion Lab so recovering athletes and post-operative patients can turn any ordinary camera into measurable joint-angle feedback, gamified daily quests, and therapist-ready summaries.
-        </p>
-        <div class="hero-buttons">
-          <a class="btn primary" href="./app/">
-            <span data-i18n="heroPrimaryBtn">Launch Interactive H5 App</span>
-            <span aria-hidden="true">↗</span>
-          </a>
-          <a class="btn secondary" href="#demo" data-i18n="heroSecondaryBtn">Explore Prototype Demo</a>
-          <a class="btn ghost" href="#video" data-i18n="heroVideoBtn">Watch 5-Min Pitch</a>
-        </div>
-        <p class="safety-line" id="hero-safety-line"></p>
-      </div>
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="top">
+      <div class="hero-aura" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="dot"></span> <span data-i18n="heroEyebrow">CONRAD CHALLENGE · HEALTH &amp; NUTRITION</span></span>
+          <h1 data-i18n-html="heroTitle">Safer rehab guidance, <em>right at home.</em></h1>
+          <p class="hero-lead" data-i18n="heroLead">We built Rehab Motion Lab so recovering athletes and post-operative patients can turn any ordinary camera into measurable joint-angle feedback, gamified daily quests, and therapist-ready summaries.</p>
 
-      <div class="hero-visual">
-        <div class="visual-card">
-          <div class="visual-bar">
-            <span class="eyebrow"><span class="dot"></span> <span data-i18n="visualLabel">TWO VIDEOS · ONE CLEARER PICTURE</span></span>
-            <span class="pill-badge" data-i18n="visualBadge">Web + H5 Companion</span>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="./app/">
+              <span class="btn-sheen" aria-hidden="true"></span>
+              <span data-i18n="heroPrimaryBtn">Launch Interactive H5 App</span>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M12 4H6M12 4v6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="#demo" data-i18n="heroSecondaryBtn">Explore Live Engine Data</a>
           </div>
-          <img src="./shared/brand/hero-comparison.png" alt="Side-by-side home rehabilitation movement comparison with pose tracking overlay" width="1536" height="1024">
-          <div class="visual-caption">
-            <strong data-i18n="visualCaptionTitle">Compare against a clinical reference</strong>
-            <small data-i18n="visualCaptionSub">Joint angles · Rep-level depth &amp; valgus check · Instant feedback</small>
-          </div>
+
+          <ul class="hero-trust">
+            <li><b>01</b><span data-i18n="trust1">Ordinary webcam or phone — no wearables</span></li>
+            <li><b>02</b><span data-i18n="trust2">On-device pose tracking, zero video upload</span></li>
+            <li><b>03</b><span data-i18n="trust3">One-tap Pain / Stop safety escalation</span></li>
+          </ul>
+
+          <p class="safety-line" id="hero-safety-line"></p>
+        </div>
+
+        <div class="hero-stage">
+          <figure class="hud-panel" id="hero-hud" data-tilt>
+            <header class="hud-head">
+              <span class="hud-chip"><i class="pulse-dot"></i> <span data-i18n="hudLabel">BIOMECH COMPARISON · ILLUSTRATIVE</span></span>
+              <span class="hud-chip mono" data-i18n="hudBadge">Reference vs. Your Movement</span>
+            </header>
+
+            <div class="hud-frame">
+              <img src="./shared/brand/hero-comparison.png" alt="Side-by-side reference and user rehabilitation movement with pose overlays and an illustrative joint-angle comparison" width="1536" height="1024">
+
+              <!-- Pulsing joint markers placed on the skeleton lines already present in the image. -->
+              <span class="joint j-ref-shoulder" style="--x:13.9%;--y:17.4%" aria-hidden="true"></span>
+              <span class="joint j-ref-hip" style="--x:16.1%;--y:35.9%" aria-hidden="true"></span>
+              <span class="joint j-ref-knee" style="--x:27.4%;--y:35.5%" aria-hidden="true"></span>
+              <span class="joint j-ref-ankle" style="--x:40.6%;--y:37.2%" aria-hidden="true"></span>
+              <span class="joint j-usr-shoulder" style="--x:62.7%;--y:17.8%" aria-hidden="true"></span>
+              <span class="joint j-usr-hip" style="--x:65.0%;--y:35.6%" aria-hidden="true"></span>
+              <span class="joint j-usr-knee" style="--x:77.5%;--y:35.3%" aria-hidden="true"></span>
+              <span class="joint j-usr-ankle" style="--x:89.1%;--y:41.0%" aria-hidden="true"></span>
+            </div>
+
+            <figcaption class="hud-caption">
+              <strong data-i18n="hudCaptionTitle">Compare against a clinical reference</strong>
+              <small data-i18n="hudCaptionSub">Joint angles · Rep-level depth &amp; valgus check · Instant feedback</small>
+            </figcaption>
+
+            <!-- Floating glass capsules: values read from the brand asset and shared/project-data.js. -->
+            <div class="capsule cap-tl">
+              <span class="cap-k" data-i18n="capRefKnee">Reference knee</span>
+              <strong class="num">168°</strong>
+            </div>
+            <div class="capsule cap-tr">
+              <span class="cap-k" data-i18n="capYourKnee">Your knee</span>
+              <strong class="num">161°</strong>
+            </div>
+            <div class="capsule cap-bl">
+              <span class="cap-k" data-i18n="capDelta">Angle difference</span>
+              <strong class="num">7°</strong>
+            </div>
+            <div class="capsule cap-br">
+              <span class="cap-k" data-i18n="capBench">TCN pair benchmark</span>
+              <strong class="num" id="cap-bench-value">97.6%</strong>
+            </div>
+          </figure>
         </div>
       </div>
     </section>
 
+    <!-- ================= VALUE STRIP ================= -->
     <div class="container">
       <div class="value-strip">
         <div><b>01 /</b> <span data-i18n="strip1">Ordinary webcam or phone — zero expensive wearables</span></div>
@@ -87,29 +145,7 @@
       </div>
     </div>
 
-    <section id="video" class="section container">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow"><span class="dot"></span> <span data-i18n="videoEyebrow">INNOVATION VIDEO</span></span>
-          <h2 data-i18n="videoTitle">5-Minute Conrad Innovation Pitch &amp; Live Walkthrough</h2>
-        </div>
-        <p data-i18n="videoDesc">Structured around the official Conrad Challenge rubric: problem story, software-hardware architecture, real prototype validation, and go-to-market sustainability.</p>
-      </div>
-      <div class="video-stage">
-        <div class="video-placeholder">
-          <div class="video-play-icon" aria-hidden="true">▶</div>
-          <h3 data-i18n="videoSlotTitle">Final 5-Minute Innovation Video Slot</h3>
-          <p data-i18n="videoSlotDesc">Replace this embed container with the final hosted MP4 / YouTube pitch video before the December 25 Innovation Stage deadline.</p>
-          <div class="video-chapters">
-            <span>0:00–0:50 · Problem &amp; Story</span>
-            <span>0:50–2:15 · Rehab Motion Lab H5 + 3D Kit</span>
-            <span>2:15–3:35 · YOLO/MediaPipe + TCN/LSTM Demo</span>
-            <span>3:35–5:00 · Business Model &amp; Safety</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
+    <!-- ================= STORY ================= -->
     <section id="story" class="section container">
       <div class="section-head">
         <div>
@@ -122,18 +158,18 @@
       <div class="story-grid">
         <div class="story-copy">
           <div class="pain-cards">
-            <article>
-              <span>01</span>
+            <article class="reveal">
+              <span class="num">01</span>
               <h3 data-i18n="pain1Title">No form feedback at home</h3>
               <p data-i18n="pain1Desc">Follow-along videos show what an exercise looks like, but cannot tell whether a patient's knee caved inward or stopped at 54% depth.</p>
             </article>
-            <article>
-              <span>02</span>
+            <article class="reveal">
+              <span class="num">02</span>
               <h3 data-i18n="pain2Title">Tedious routines &amp; drop-off</h3>
               <p data-i18n="pain2Desc">Weeks of repetitive exercises make adherence hard without visible progress, streaks, and encouraging milestones.</p>
             </article>
-            <article>
-              <span>03</span>
+            <article class="reveal">
+              <span class="num">03</span>
               <h3 data-i18n="pain3Title">Blind spots between visits</h3>
               <p data-i18n="pain3Desc">Physical therapists rely on patient recall rather than objective range-of-motion logs and pain-stop records.</p>
             </article>
@@ -141,14 +177,15 @@
           <div class="stats-row" id="stats-row"></div>
         </div>
 
-        <div class="story-media">
-          <img src="./shared/brand/why-us-rehab.jpg" alt="Athlete performing home rehabilitation exercise in front of a camera" width="1440" height="960">
-          <p class="story-quote" data-i18n="storyQuote">“Our goal is to make sports-injury and post-op home recovery more accessible, affordable, and personalized—complementing clinicians without ever replacing them.”</p>
-        </div>
+        <figure class="story-media reveal">
+          <img src="./shared/brand/why-us-rehab.jpg" alt="Athlete performing a home rehabilitation exercise in front of a camera" width="1440" height="960" loading="lazy">
+          <blockquote class="story-quote" data-i18n="storyQuote">“Our goal is to make sports-injury and post-op home recovery more accessible, affordable, and personalized—complementing clinicians without ever replacing them.”</blockquote>
+        </figure>
       </div>
     </section>
 
-    <section id="technology" class="section band-mint">
+    <!-- ================= TECHNOLOGY (BENTO) ================= -->
+    <section id="technology" class="section band-soft">
       <div class="container">
         <div class="section-head">
           <div>
@@ -158,56 +195,176 @@
           <p data-i18n="techDesc">We combine a zero-server H5 app for daily adherence with an offline/local Python engine for full-video TCN, LSTM, and DTW evaluation.</p>
         </div>
 
-        <div class="pipeline-grid">
-          <article class="pipe-card">
-            <span class="pipe-step">STEP 1 · HARDWARE &amp; CAPTURE</span>
+        <div class="bento">
+          <!-- 1. Hardware kit (large) -->
+          <article class="bento-card bento-a reveal">
+            <div class="bento-head">
+              <span class="bento-step" data-i18n="bento1Step">STEP 1 · HARDWARE &amp; CAPTURE</span>
+              <div class="bento-badges">
+                <span class="tag" data-i18n="bento1Tag1">3D-printed PETG</span>
+                <span class="tag" data-i18n="bento1Tag2">Wide-angle USB</span>
+                <span class="tag" data-i18n="bento1Tag3">USB-C adapter</span>
+              </div>
+            </div>
             <h3 data-i18n="pipe1Title">Ordinary Camera + 3D-Printed Kit</h3>
             <p data-i18n="pipe1Desc">Works with any laptop or phone camera; optional Pro kit includes a wide-angle USB camera, USB-C adapter, and custom PETG dual-bay travel case.</p>
+
+            <div class="kit-visual" aria-hidden="true">
+              <svg viewBox="0 0 520 200" class="kit-svg" role="presentation">
+                <defs>
+                  <linearGradient id="caseBody" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#1e5c45"/><stop offset="1" stop-color="#123528"/>
+                  </linearGradient>
+                  <linearGradient id="lensGlass" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#a8f5c2" stop-opacity=".9"/><stop offset="1" stop-color="#2c7a5c" stop-opacity=".9"/>
+                  </linearGradient>
+                </defs>
+                <rect x="16" y="34" width="250" height="132" rx="20" fill="url(#caseBody)"/>
+                <rect x="16" y="34" width="250" height="132" rx="20" fill="none" stroke="rgba(168,245,194,.35)"/>
+                <rect x="34" y="52" width="98" height="96" rx="12" fill="rgba(10,25,20,.55)" stroke="rgba(168,245,194,.28)"/>
+                <rect x="146" y="52" width="102" height="96" rx="12" fill="rgba(10,25,20,.55)" stroke="rgba(168,245,194,.28)"/>
+                <circle cx="83" cy="100" r="30" fill="none" stroke="url(#lensGlass)" stroke-width="3"/>
+                <circle cx="83" cy="100" r="17" fill="url(#lensGlass)" opacity=".55"/>
+                <circle cx="75" cy="92" r="5" fill="#fff" opacity=".8"/>
+                <path d="M166 78h62M166 96h62M166 114h40" stroke="rgba(168,245,194,.55)" stroke-width="3" stroke-linecap="round"/>
+                <path d="M300 100h58" stroke="#123528" stroke-width="2" stroke-dasharray="5 6" opacity=".45"/>
+                <rect x="366" y="58" width="138" height="84" rx="14" fill="#fff" stroke="rgba(18,53,40,.18)"/>
+                <rect x="378" y="70" width="114" height="44" rx="8" fill="#0a1914"/>
+                <path d="M390 104l18-18 14 12 22-24 26 30" fill="none" stroke="#a8f5c2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="408" cy="86" r="3.4" fill="#a8f5c2"/><circle cx="444" cy="74" r="3.4" fill="#a8f5c2"/>
+                <path d="M392 128h86" stroke="rgba(18,53,40,.3)" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+            </div>
+
+            <ul class="kit-specs" id="kit-specs"></ul>
           </article>
-          <article class="pipe-card">
-            <span class="pipe-step">STEP 2 · POSE &amp; ISOLATION</span>
+
+          <!-- 2. Dual pose models -->
+          <article class="bento-card bento-b reveal">
+            <div class="bento-head">
+              <span class="bento-step" data-i18n="bento2Step">STEP 2 · POSE &amp; ISOLATION</span>
+              <span class="tag tag-dark">17-pt + 33-pt</span>
+            </div>
             <h3 data-i18n="pipe2Title">YOLO Pose (17-pt) &amp; MediaPipe (33-pt)</h3>
             <p data-i18n="pipe2Desc">Extracts normalized T×K×C skeleton sequences, separates patient from caregiver in multi-person frames, and gates out low-visibility clips before scoring.</p>
+            <div class="skeleton-visual" aria-hidden="true">
+              <svg viewBox="0 0 220 120" class="skeleton-svg" role="presentation">
+                <g stroke="#a8f5c2" stroke-width="2.2" stroke-linecap="round" fill="none">
+                  <path d="M110 22v30M110 52l-24 26M110 52l24 26M86 78l-8 30M134 78l8 30M110 30l-30 16M110 30l30 16M80 46l-6 22M140 46l6 22"/>
+                </g>
+                <g fill="#eafff1">
+                  <circle cx="110" cy="16" r="6"/><circle cx="110" cy="30" r="3.4"/><circle cx="110" cy="52" r="3.6"/>
+                  <circle cx="86" cy="78" r="3.4"/><circle cx="134" cy="78" r="3.4"/><circle cx="78" cy="108" r="3.4"/>
+                  <circle cx="142" cy="108" r="3.4"/><circle cx="80" cy="46" r="3.2"/><circle cx="140" cy="46" r="3.2"/>
+                  <circle cx="74" cy="68" r="3"/><circle cx="146" cy="68" r="3"/>
+                </g>
+              </svg>
+              <ul class="legend">
+                <li><i class="lg lg-mint"></i><span data-i18n="bento2Legend1">MediaPipe 33 landmarks</span></li>
+                <li><i class="lg lg-pine"></i><span data-i18n="bento2Legend2">YOLO Pose 17 keypoints</span></li>
+              </ul>
+            </div>
           </article>
-          <article class="pipe-card">
-            <span class="pipe-step">STEP 3 · SCORING &amp; ERROR CHECK</span>
+
+          <!-- 3. Scoring -->
+          <article class="bento-card bento-c reveal">
+            <div class="bento-head">
+              <span class="bento-step" data-i18n="bento3Step">STEP 3 · SCORING &amp; ERROR CHECK</span>
+              <span class="tag tag-dark">DTW · TCN · LSTM</span>
+            </div>
             <h3 data-i18n="pipe3Title">DTW Angle Alignment + TCN / LSTM</h3>
             <p data-i18n="pipe3Desc">Measures hip/knee/wrist angle curves across repetitions, flags insufficient depth or knee valgus, and pairs sequence similarity with explainable notes.</p>
+            <div class="curve-visual" aria-hidden="true">
+              <svg viewBox="0 0 260 96" class="curve-svg" role="presentation">
+                <path d="M4 78h252" stroke="rgba(18,53,40,.18)" stroke-width="1"/>
+                <path d="M6 70C34 68 52 30 86 26s52 38 86 40 46-30 82-42" fill="none" stroke="#1e5c45" stroke-width="2.6" stroke-linecap="round"/>
+                <path d="M6 74C30 74 54 44 88 40s54 26 86 28 48-18 80-30" fill="none" stroke="#df7a44" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="6 5"/>
+                <circle cx="88" cy="26" r="4" fill="#1e5c45"/><circle cx="174" cy="66" r="4" fill="#df7a44"/>
+              </svg>
+            </div>
           </article>
-          <article class="pipe-card">
-            <span class="pipe-step">STEP 4 · GAMIFIED H5 &amp; SAFETY</span>
-            <h3 data-i18n="pipe4Title">Daily Quests &amp; Clinician Escalation</h3>
-            <p data-i18n="pipe4Desc">Streaks, XP, and badges drive daily adherence, while a one-tap Pain/Stop control halts sessions and exports de-identified logs for therapist review.</p>
+
+          <!-- 4. Privacy + safety (wide) -->
+          <article class="bento-card bento-d reveal">
+            <div class="bento-wide">
+              <div class="bento-wide-copy">
+                <div class="bento-head">
+                  <span class="bento-step" data-i18n="bento4Step">STEP 4 · GAMIFIED H5 &amp; SAFETY</span>
+                  <div class="bento-badges">
+                    <span class="tag" data-i18n="bento4Tag1">100% on-device</span>
+                    <span class="tag" data-i18n="bento4Tag2">No video upload</span>
+                    <span class="tag tag-amber" data-i18n="bento4Tag3">Pain / Stop escalation</span>
+                  </div>
+                </div>
+                <h3 data-i18n="pipe4Title">Daily Quests &amp; Clinician Escalation</h3>
+                <p data-i18n="pipe4Desc">Streaks, XP, and badges drive daily adherence, while a one-tap Pain/Stop control halts sessions and exports de-identified logs for therapist review.</p>
+              </div>
+              <div class="safety-visual" aria-hidden="true">
+                <div class="shield">
+                  <svg viewBox="0 0 48 48" role="presentation">
+                    <path d="M24 5 41 11v13c0 10-7.4 17.4-17 19.8C14.4 41.4 7 34 7 24V11z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+                    <path d="M17 24.5l5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <div class="safety-visual-text">
+                  <strong data-i18n="bento4VisualTitle">Frames never leave the browser</strong>
+                  <span data-i18n="bento4VisualSub">Pose landmarks are computed locally; only de-identified angle logs are exported.</span>
+                </div>
+              </div>
+            </div>
           </article>
         </div>
 
-        <div class="benchmark-panel">
+        <!-- Benchmark -->
+        <div class="benchmark-panel reveal">
           <div class="benchmark-copy">
             <span class="eyebrow"><span class="dot"></span> <span data-i18n="benchEyebrow">PROTOTYPE BENCHMARK</span></span>
             <h3 data-i18n="benchTitle">TCN vs. Bidirectional LSTM Comparison</h3>
-            <p id="bench-note"></p>
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Model</th>
-                    <th>Pair Accuracy</th>
-                    <th>AUC</th>
-                    <th>Parameters</th>
-                    <th>CPU Latency</th>
-                  </tr>
-                </thead>
-                <tbody id="bench-tbody"></tbody>
-              </table>
-            </div>
+            <p id="bench-note" class="bench-note"></p>
+            <div class="bench-cards" id="bench-cards"></div>
           </div>
-          <div class="benchmark-chart">
-            <img src="./shared/demos/lstm_vs_tcn.png" alt="Comparison chart between Siamese LSTM and Siamese TCN models">
-          </div>
+          <figure class="benchmark-chart">
+            <img src="./shared/demos/lstm_vs_tcn.png" alt="Comparison chart between the Siamese LSTM and Siamese TCN models" loading="lazy">
+          </figure>
         </div>
       </div>
     </section>
 
+    <!-- ================= CINEMA VIDEO STAGE ================= -->
+    <section id="video" class="section section-dark">
+      <div class="container">
+        <div class="section-head section-head-dark">
+          <div>
+            <span class="eyebrow"><span class="dot"></span> <span data-i18n="videoEyebrow">INNOVATION VIDEO</span></span>
+            <h2 data-i18n="videoTitle">5-Minute Conrad Innovation Pitch &amp; Live Walkthrough</h2>
+          </div>
+          <p data-i18n="videoDesc">Structured around the official Conrad Challenge rubric: problem story, software-hardware architecture, real prototype validation, and go-to-market sustainability.</p>
+        </div>
+
+        <div class="cinema" id="cinema">
+          <div class="cinema-screen" id="cinema-screen">
+            <div class="cinema-placeholder" id="cinema-placeholder">
+              <button type="button" class="play-orb" id="cinema-play" aria-label="Play pitch video">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+              </button>
+              <h3 data-i18n="videoSlotTitle">Final 5-Minute Innovation Video Slot</h3>
+              <p data-i18n="videoSlotDesc">Replace VIDEO_EMBED_URL in website/main.js with the final hosted MP4 / YouTube link before the December 25 Innovation Stage deadline.</p>
+              <div class="cinema-meta">
+                <span class="mono">05:00</span>
+                <span class="mono">1080p</span>
+                <span class="mono" data-i18n="videoMetaLang">EN · Subtitles</span>
+              </div>
+            </div>
+            <div class="cinema-embed" id="cinema-embed" hidden></div>
+          </div>
+
+          <div class="cinema-chapters" id="cinema-chapters" role="tablist" aria-label="Video chapters"></div>
+          <p class="cinema-chapter-detail" id="cinema-chapter-detail"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LIVE DATA DASHBOARD ================= -->
     <section id="demo" class="section container">
       <div class="section-head">
         <div>
@@ -217,29 +374,59 @@
         <p data-i18n="demoDesc">Switch between real processed outputs exported from our Python engine—including rep-level range warnings and knee-valgus checks.</p>
       </div>
 
-      <div class="demo-tabs" id="demo-tabs" role="tablist" aria-label="Demo comparison cases"></div>
+      <div class="case-tabs" id="demo-tabs" role="tablist" aria-label="Demo comparison cases"></div>
 
-      <div class="demo-panel">
-        <div class="demo-summary">
-          <div class="demo-header">
-            <h3 id="demo-case-title">Loading…</h3>
+      <div class="dash" id="dash">
+        <div class="dash-gauge">
+          <div class="ring-wrap">
+            <svg viewBox="0 0 220 220" class="ring" aria-hidden="true">
+              <circle class="ring-track" cx="110" cy="110" r="92"/>
+              <circle class="ring-value" id="dash-ring" cx="110" cy="110" r="92"/>
+            </svg>
+            <div class="ring-center">
+              <strong class="num" id="dash-score">—</strong>
+              <span data-i18n="dashScoreLabel">Similarity / 100</span>
+            </div>
+          </div>
+          <div class="gauge-meta">
+            <h3 id="demo-case-title">—</h3>
+            <p id="demo-case-subtitle" class="muted"></p>
             <span id="demo-score-badge" class="pill-badge">—</span>
-          </div>
-          <p id="demo-case-subtitle" class="muted"></p>
-          <div class="demo-kpis" id="demo-kpis"></div>
-          <h4 data-i18n="demoFindingsTitle">System Findings &amp; Safety Notes</h4>
-          <ul id="demo-observations" class="findings-list"></ul>
-          <div class="demo-actions">
-            <a class="btn primary" href="./app/#review" data-i18n="demoOpenReview">Open Full Review in H5 App ↗</a>
-            <a class="btn secondary" href="./app/#live" data-i18n="demoOpenLive">Try Live Camera AI ↗</a>
+            <p class="rating-line"><span data-i18n="dashRatingLabel">Engine rating</span> · <strong id="dash-rating">—</strong></p>
+            <dl class="gauge-stats" id="dash-durations"></dl>
           </div>
         </div>
-        <div class="demo-visual">
-          <img id="demo-graph-img" src="./shared/demos/squat_error/comparison_graph.png" alt="Joint angle comparison graph">
+
+        <div class="dash-body">
+          <div class="dash-kpis" id="demo-kpis"></div>
+
+          <div class="dash-block">
+            <h4 data-i18n="dashTimelineTitle">Rep-level error timeline</h4>
+            <div class="event-timeline" id="demo-events"></div>
+          </div>
+
+          <div class="dash-block">
+            <h4 data-i18n="demoFindingsTitle">System Findings &amp; Safety Notes</h4>
+            <ul id="demo-observations" class="findings-list"></ul>
+          </div>
+
+          <div class="dash-actions">
+            <a class="btn btn-primary" href="./app/#review"><span data-i18n="demoOpenReview">Open Full Review in H5 App</span> <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-ghost" href="./app/#live"><span data-i18n="demoOpenLive">Try Live Camera AI</span> <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
+
+        <figure class="dash-graph">
+          <button type="button" class="graph-zoom" id="dash-zoom" aria-label="Enlarge joint angle chart">
+            <img id="demo-graph-img" src="./shared/demos/squat_error/comparison_graph.png" alt="Joint angle comparison graph exported from the local Python engine" loading="lazy">
+            <span class="zoom-hint"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.6 10.6 14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> <span data-i18n="zoomHint">Click to enlarge</span></span>
+          </button>
+          <figcaption id="dash-graph-caption"></figcaption>
+        </figure>
       </div>
     </section>
 
+    <!-- ================= BUSINESS ================= -->
     <section id="business" class="section band-warm">
       <div class="container">
         <div class="section-head">
@@ -250,25 +437,27 @@
           <p data-i18n="bizDesc">Designed around payer–user separation: patients and student athletes use the H5 companion daily, while parents, clinics, and athletic programs fund subscriptions and kits.</p>
         </div>
 
-        <div class="table-wrap competitor-card">
-          <h3 data-i18n="compTitle">Competitive Landscape</h3>
-          <table>
-            <thead>
-              <tr>
-                <th data-i18n="compCol1">Alternative</th>
-                <th data-i18n="compCol2">Cost &amp; Access</th>
-                <th data-i18n="compCol3">Movement Feedback</th>
-                <th data-i18n="compCol4">Hardware Required</th>
-              </tr>
-            </thead>
-            <tbody id="competitor-tbody"></tbody>
-          </table>
+        <div class="matrix-card">
+          <div class="matrix-head">
+            <h3 data-i18n="compTitle">Competitive Landscape</h3>
+            <p class="muted" data-i18n="compSub">Our column is highlighted. Every cell describes the current alternative, not a clinical claim.</p>
+          </div>
+          <div class="matrix-scroll" id="matrix-scroll"></div>
+          <div class="matrix-cards" id="matrix-cards"></div>
+        </div>
+
+        <div class="payer-note">
+          <span class="payer-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h7" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="18" cy="16.5" r="3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          </span>
+          <p data-i18n="payerNote">Users and payers are different people: the patient or student athlete trains daily, while parents, clinics, and school athletic programs pay for the subscription and kit.</p>
         </div>
 
         <div class="pricing-grid" id="pricing-grid"></div>
       </div>
     </section>
 
+    <!-- ================= TEAM ================= -->
     <section id="team" class="section container">
       <div class="section-head">
         <div>
@@ -280,7 +469,8 @@
       <div class="team-grid" id="team-grid"></div>
     </section>
 
-    <section id="references" class="section band-mint">
+    <!-- ================= REFERENCES ================= -->
+    <section id="references" class="section band-soft">
       <div class="container">
         <div class="section-head">
           <div>
@@ -289,27 +479,39 @@
           </div>
           <p data-i18n="refDesc">All citations below are verified against publisher or PubMed records. Literature supports the technical methodology while multi-patient clinical validation remains our next milestone.</p>
         </div>
-        <ol class="ref-list" id="ref-list"></ol>
+        <div class="ref-accordion" id="ref-list"></div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer container">
-    <div class="footer-top">
-      <div class="brand-mini">
-        <img src="./shared/brand/logo.png" alt="Rehab Motion Lab logo">
-        <div>
-          <strong>Rehab Motion Lab</strong>
-          <small data-i18n="footerTag">Conrad Challenge · Health &amp; Nutrition</small>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="brand-mini">
+          <img src="./shared/brand/logo.png" alt="" width="40" height="40">
+          <div>
+            <strong>Rehab Motion Lab</strong>
+            <small data-i18n="footerTag">Conrad Challenge · Health &amp; Nutrition</small>
+          </div>
         </div>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="./app/" data-i18n="launchApp">Launch H5 App ↗</a>
+          <a href="./docs/ARCHITECTURE.md" data-i18n="footerArch">Architecture Docs</a>
+          <a href="#top" data-i18n="footerTop">Back to top ↑</a>
+        </nav>
       </div>
-      <div class="footer-links">
-        <a href="./app/" data-i18n="launchApp">Launch H5 App ↗</a>
-        <a href="./docs/ARCHITECTURE.md" data-i18n="footerArch">Architecture Docs</a>
-      </div>
+      <p class="footer-disclaimer" id="footer-safety"></p>
     </div>
-    <p class="footer-disclaimer" id="footer-safety"></p>
   </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightbox-caption">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close">×</button>
+    <figure>
+      <img id="lightbox-img" src="./shared/demos/squat_error/comparison_graph.png" alt="">
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
 
   <script src="./shared/project-data.js"></script>
   <script src="./website/main.js"></script>

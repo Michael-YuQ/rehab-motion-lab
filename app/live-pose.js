@@ -1,6 +1,11 @@
 /**
  * Pure-browser MediaPipe Pose Landmarker (WASM) controller for the Rehab Motion Lab H5 App.
- * Runs 100% on-device with visibility gating and exercise-aware repetition counting.
+ *
+ * Real on-device inference is preserved end-to-end:
+ *   camera → getUserMedia → PoseLandmarker.detectForVideo → 10 joint angles → rep counter
+ *
+ * The controller only owns the tracking loop and the skeleton overlay. All HUD chrome
+ * (ROM gauge, gate LED, telemetry chips) is driven through the callbacks below.
  */
 (function (global) {
   'use strict';
@@ -17,6 +22,8 @@
     ['ankle', [25, 27, 31], [26, 28, 32]],
   ];
 
+  const GAUGE_LENGTH = 264; // length of the half-circle ROM arc path
+
   function createLivePoseController(options) {
     const {
       videoEl,
@@ -25,14 +32,18 @@
       startBtn,
       stopBtn,
       placeholderEl,
+      stageEl = null,
       statusEl,
       repEl,
       angleEl,
       gateEl,
-      romFillEl,
+      gateWrapEl = null,
+      romFillEl = null,
+      gaugeEl = null,
       getExercise,
       getLang,
       onRepCompleted,
+      onTelemetry,
     } = options;
 
     const ctx = canvasEl.getContext('2d');
@@ -62,13 +73,33 @@
       return a != null ? a : b;
     }
 
+    function setGate(ok, label) {
+      if (gateEl) {
+        gateEl.textContent = label;
+        gateEl.classList.toggle('warn', !ok);
+      }
+      if (gateWrapEl) gateWrapEl.classList.toggle('warn', !ok);
+    }
+
+    function setRom(pct) {
+      if (romFillEl) romFillEl.style.width = `${pct}%`;
+      if (gaugeEl) gaugeEl.style.strokeDashoffset = String(GAUGE_LENGTH * (1 - pct / 100));
+    }
+
+    function pulseRep() {
+      if (!repEl) return;
+      repEl.classList.remove('pulse');
+      void repEl.offsetWidth; // restart the animation
+      repEl.classList.add('pulse');
+    }
+
     function resetReps() {
       repCount = 0;
       repPhase = 'up';
       const ex = getExercise();
-      repEl.textContent = `0 / ${ex.targetReps}`;
-      romFillEl.style.width = '0%';
-      angleEl.textContent = '—';
+      if (repEl) repEl.textContent = `0 / ${ex.targetReps}`;
+      setRom(0);
+      if (angleEl) angleEl.textContent = '—';
     }
 
     function updateTelemetry(points) {
@@ -77,6 +108,8 @@
         const lDeg = computeAngle(points, leftIdx);
         const rDeg = computeAngle(points, rightIdx);
         readings[name] = { left: lDeg, right: rDeg };
+
+        // Legacy telemetry table cells (kept for backward compatibility).
         const lCell = document.getElementById(`ang-l-${name}`);
         const rCell = document.getElementById(`ang-r-${name}`);
         if (lCell) lCell.textContent = lDeg != null ? `${lDeg}°` : '—';
@@ -91,29 +124,31 @@
       else primary = avg(readings.knee.left, readings.knee.right);
 
       if (primary == null) {
-        angleEl.textContent = '—';
-        gateEl.textContent = lang === 'zh' ? '不可评估（请入镜）' : 'Not Assessable';
-        gateEl.classList.add('warn');
-        romFillEl.style.width = '0%';
+        if (angleEl) angleEl.textContent = '—';
+        setGate(false, lang === 'zh' ? '不可评估（请后退入镜）' : 'Not Assessable (Step Back)');
+        setRom(0);
+        if (onTelemetry) onTelemetry({ readings, primary: null, pct: 0, assessable: false });
         return;
       }
 
-      angleEl.textContent = `${primary}°`;
-      gateEl.textContent = lang === 'zh' ? '追踪正常' : 'Assessable';
-      gateEl.classList.remove('warn');
+      if (angleEl) angleEl.textContent = `${primary}°`;
+      setGate(true, lang === 'zh' ? '可评估 · 追踪正常' : 'Assessable');
 
       const span = Math.max(15, ex.upThresholdDeg - ex.downThresholdDeg);
       const pct = Math.max(0, Math.min(100, Math.round(((ex.upThresholdDeg - primary) / span) * 100)));
-      romFillEl.style.width = `${pct}%`;
+      setRom(pct);
 
       if (repPhase === 'up' && primary <= ex.downThresholdDeg) {
         repPhase = 'down';
       } else if (repPhase === 'down' && primary >= ex.upThresholdDeg) {
         repPhase = 'up';
         repCount += 1;
-        repEl.textContent = `${repCount} / ${ex.targetReps}`;
+        if (repEl) repEl.textContent = `${repCount} / ${ex.targetReps}`;
+        pulseRep();
         if (onRepCompleted) onRepCompleted(repCount, ex);
       }
+
+      if (onTelemetry) onTelemetry({ readings, primary, pct, assessable: true });
     }
 
     function drawFrame(points, connections) {
@@ -121,25 +156,53 @@
       updateTelemetry(points);
       if (!points.length) return;
 
-      ctx.lineWidth = Math.max(2.5, canvasEl.width / 260);
+      const w = canvasEl.width;
+      const h = canvasEl.height;
+      const lw = Math.max(3, w / 210);
+
+      // Glowing gradient limbs.
+      const grad = ctx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, '#a8f5c2');
+      grad.addColorStop(0.55, '#8ff0b6');
+      grad.addColorStop(1, '#6fe3a0');
+
       ctx.lineCap = 'round';
-      ctx.strokeStyle = '#d8ffc1';
-      ctx.fillStyle = '#ffffff';
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = lw;
+      ctx.strokeStyle = grad;
+      ctx.shadowColor = 'rgba(168, 245, 194, 0.85)';
+      ctx.shadowBlur = lw * 4;
 
       ctx.beginPath();
       for (const { start, end } of connections) {
         const [a, b] = [points[start], points[end]];
         if (!present(a) || !present(b)) continue;
-        ctx.moveTo(a.x * canvasEl.width, a.y * canvasEl.height);
-        ctx.lineTo(b.x * canvasEl.width, b.y * canvasEl.height);
+        ctx.moveTo(a.x * w, a.y * h);
+        ctx.lineTo(b.x * w, b.y * h);
       }
       ctx.stroke();
 
+      // Keypoints with a soft halo and a bright core.
+      ctx.shadowBlur = lw * 5;
       for (const pt of points.filter(present)) {
+        const x = pt.x * w;
+        const y = pt.y * h;
+
+        const halo = ctx.createRadialGradient(x, y, 0, x, y, lw * 3.4);
+        halo.addColorStop(0, 'rgba(168, 245, 194, 0.55)');
+        halo.addColorStop(1, 'rgba(168, 245, 194, 0)');
+        ctx.fillStyle = halo;
         ctx.beginPath();
-        ctx.arc(pt.x * canvasEl.width, pt.y * canvasEl.height, ctx.lineWidth, 0, Math.PI * 2);
+        ctx.arc(x, y, lw * 3.4, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#f2fff6';
+        ctx.beginPath();
+        ctx.arc(x, y, lw * 1.15, 0, Math.PI * 2);
         ctx.fill();
       }
+
+      ctx.shadowBlur = 0;
     }
 
     async function refreshCameras() {
@@ -164,6 +227,7 @@
       current.stream?.getTracks().forEach((t) => t.stop());
       videoEl.srcObject = null;
       placeholderEl.hidden = false;
+      stageEl?.classList.remove('is-live');
       ctx.clearRect(0, 0, canvasEl.width, canvasEl.height);
     }
 
@@ -175,6 +239,7 @@
       cur.detector?.close();
       stopBtn.hidden = true;
       startBtn.disabled = false;
+      setGate(true, getLang() === 'zh' ? '待机' : 'Ready');
       statusEl.textContent = getLang() === 'zh' ? '摄像头已关闭。' : 'Camera is off.';
     }
 
@@ -228,8 +293,7 @@
 
       startBtn.disabled = true;
       stopBtn.hidden = false;
-      statusEl.textContent =
-        getLang() === 'zh' ? '正在请求摄像头权限…' : 'Requesting camera permission…';
+      statusEl.textContent = getLang() === 'zh' ? '正在请求摄像头权限…' : 'Requesting camera permission…';
 
       try {
         const stream = await navigator.mediaDevices.getUserMedia({
@@ -246,6 +310,7 @@
 
         videoEl.srcObject = stream;
         placeholderEl.hidden = true;
+        stageEl?.classList.add('is-live');
         await videoEl.play();
         if (session !== cur) return;
 
@@ -295,9 +360,11 @@
 
     return {
       stop,
+      start,
       resetReps,
-      getReps: () => repCount,
       refreshCameras,
+      getReps: () => repCount,
+      isRunning: () => Boolean(session),
     };
   }
 

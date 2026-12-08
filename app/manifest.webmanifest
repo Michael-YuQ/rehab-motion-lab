@@ -4,8 +4,8 @@
   "description": "Gamified home rehabilitation companion with browser pose tracking and clinician-ready progress logs.",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#fffaf4",
-  "theme_color": "#23634c",
+  "background_color": "#fbf9f4",
+  "theme_color": "#0a1914",
   "icons": [
     {
       "src": "../shared/brand/apple-touch-icon.png",
