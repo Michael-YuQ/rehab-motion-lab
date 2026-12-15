@@ -310,7 +310,7 @@
         },
       },
       {
-        name: 'Zi Chi (迟子程)',
+        name: 'Zi Chi',
         role: { en: 'Financial Modeling & Commercial Strategy', zh: '市场测算与商业模式设计' },
         dept: { en: 'Business Operations', zh: '商业运营部' },
         detail: {
