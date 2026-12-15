@@ -110,8 +110,24 @@
   $('#rail-ring').innerHTML = ring('rail-ring-value', 'rail-ring-pct');
   $('#quest-ring').innerHTML = ring('quest-ring-value', 'quest-ring-pct');
   $('#adherence-ring').innerHTML = ring('adherence-ring-value', 'adherence-pct');
+  $('#celebrate-ring').innerHTML = ring('celebrate-ring-value', 'celebrate-score-num');
   $('#joint-grid').innerHTML = joints.map(j => `<tr><th scope="row"></th>
     <td id="jc-l-${j}">—</td><td id="jc-r-${j}">—</td></tr>`).join('');
+
+  const guide = window.createLiveGuideAndCurve({
+    guideCanvas: $('#guide-canvas'),
+    curveCanvas: $('#live-curve-canvas'),
+    playBtn: $('#guide-play-btn'),
+    paceBtn: $('#guide-pace-btn'),
+    phaseEl: $('#guide-phase-text'),
+    targetEl: $('#guide-target-text'),
+    scoreEl: $('#live-score-value'),
+    hudScoreEl: $('#hud-live-score'),
+    deltaEl: $('#live-delta-value'),
+    depthEl: $('#live-depth-value'),
+    getExercise: selected,
+    getLang: () => lang,
+  });
 
   // The tracking loop only writes telemetry and the status of the active camera.
   const live = window.createLivePoseController({
@@ -120,7 +136,7 @@
     stageEl: $('#live-stage'), statusEl: $('#live-status-text'), repEl: $('#live-rep-count'),
     angleEl: $('#live-primary-angle'), gateEl: $('#live-gate-status'), gateWrapEl: $('#live-gate-wrap'),
     romFillEl: $('#rom-meter-fill'), getExercise: selected, getLang: () => lang,
-    onTelemetry({ readings }) {
+    onTelemetry({ readings, primary, assessable, symDiff }) {
       for (const joint of joints) {
         for (const side of ['left','right']) {
           const cell = document.getElementById('jc-' + side[0] + '-' + joint);
@@ -129,9 +145,11 @@
           if (cell.textContent !== text) cell.textContent = text;
         }
       }
+      guide.pushSample(assessable ? primary : null, symDiff);
     },
-    onRepCompleted(count, exercise) {
+    onRepCompleted(count, exercise, repInfo) {
       $('#live-complete-btn').disabled = false;
+      guide.recordRep(repInfo);
       if (count === exercise.targetReps) {
         $('#live-status-text').textContent = zh() ? `已完成 ${count} 次目标动作，可以打卡了。` :
           `You reached your ${count}-rep goal. Log this session when ready.`;
@@ -166,6 +184,7 @@
     cancelCountdown();
     live.stop();
     live.resetReps();
+    guide.reset();
     $('#live-complete-btn').disabled = true;
     $('#live-status-text').textContent = t().ready;
   }
@@ -214,11 +233,13 @@
     $('#quick-checkin-btn').textContent = zh() ? `手动打卡 · +${ex.xp} XP` : `Quick log · +${ex.xp} XP`;
     $('#train-safety-banner').textContent = safety[lang].badge + ' · ' + safety[lang].stopRule;
     $('#live-exercise-heading').textContent = ex.name[lang];
+    $('#guide-view-badge').textContent = ex.viewLabel[lang];
     $('#rom-label').textContent = t().angle[ex.liveAngleKey];
     $$('#joint-grid th').forEach((cell,i) => cell.textContent = t().joints[i]);
+    guide.refresh();
   }
 
-  function completeSession(reps) {
+  function completeSession(reps, summary = null) {
     if (!reps) return;
     refreshDate();
     const ex = selected();
@@ -230,11 +251,38 @@
       state.trainingDays.push(dayKey());
       state.trainingDays = state.trainingDays.filter(d => d >= dayKey(-6));
     }
-    const saved = logEvent('session', {reps, xp: ex.xp});
+    const hasScore = summary && summary.score != null;
+    const saved = logEvent('session', {
+      reps,
+      xp: ex.xp,
+      ...(hasScore ? { score: summary.score, meanErrorDeg: summary.meanErrorDeg, avgDepthPct: summary.avgDepthPct } : {}),
+    });
     renderDaily();
     $('#celebrate-body').textContent = !saved ? t().blocked : zh() ?
       `${ex.name[lang]}完成 ${reps} 次，训练记录已保存在本机。` :
       `${ex.name[lang]} · ${reps} ${reps === 1 ? 'rep' : 'reps'} saved on this device.`;
+
+    const scoreWrap = $('#celebrate-score-wrap');
+    const curveEl = $('#celebrate-curve');
+    if (hasScore) {
+      scoreWrap.hidden = false;
+      $('#celebrate-score-num').textContent = String(summary.score);
+      setRing('celebrate-ring-value', summary.score);
+      $('#celebrate-rating').textContent = summary.rating || '';
+      const errStr = summary.meanErrorDeg != null ? (zh() ? `平均角度误差 ${summary.meanErrorDeg}°` : `Mean diff ${summary.meanErrorDeg}°`) : '';
+      const depthStr = summary.avgDepthPct != null ? (zh() ? `幅度达标 ${summary.avgDepthPct}%` : `Depth ${summary.avgDepthPct}%`) : '';
+      $('#celebrate-sub').textContent = [errStr, depthStr].filter(Boolean).join(' · ');
+      if (summary.samples?.length >= 2) {
+        curveEl.hidden = false;
+        requestAnimationFrame(() => guide.drawSummaryChart(curveEl, summary, lang));
+      } else {
+        curveEl.hidden = true;
+      }
+    } else {
+      scoreWrap.hidden = true;
+      curveEl.hidden = true;
+    }
+
     $('#celebrate-stats').innerHTML = metrics(['+' + ex.xp, state.streak, Math.floor(state.xp / 100) + 1], t().celebrate);
     $('#celebrate-modal').showModal();
   }
@@ -264,7 +312,8 @@
     else if (log.type === 'session') {
       const reps = log.reps ?? log.detail?.match(/\d+/)?.[0] ?? ex?.targetReps ?? '—';
       const xp = log.xp ?? ex?.xp ?? '—';
-      detail = zh() ? `完成 ${reps} 次动作 · 获得 ${xp} XP` : `${reps} reps · +${xp} XP`;
+      const scorePart = log.score != null ? (zh() ? ` · 评分 ${log.score}/100` : ` · Score ${log.score}/100`) : '';
+      detail = zh() ? `完成 ${reps} 次动作${scorePart} · 获得 ${xp} XP` : `${reps} reps${scorePart} · +${xp} XP`;
     } else if (log.kind === 'checkin' || log.type === 'checkin' || log.detail?.includes('/10')) {
       const note = log.note ?? log.detail?.split(' · ').slice(1).join(' · ');
       const localNote = !note || ['Daily check-in','日常自我评估'].includes(note) ? t().defaultNote : note;
@@ -325,7 +374,7 @@
       logs: state.logs.map(l => ({
         type: l.type, time: l.example || l.time === 'Sample session' ? null : l.time,
         example: Boolean(l.example || l.time === 'Sample session'), exerciseId: l.exerciseId,
-        reps: l.reps, xp: l.xp, pain: l.pain,
+        reps: l.reps, xp: l.xp, pain: l.pain, score: l.score ?? null,
       })),
     };
     const a = document.createElement('a');
@@ -354,6 +403,8 @@
     if (writeHash) history.pushState(null,'','#' + tab);
     updateTitle();
     renderDaily();
+    if (tab === 'live') guide.start();
+    else guide.stop();
     if (tab === 'review') report.show(currentCase);
     if (tab === 'progress') renderProgress();
     window.scrollTo({top:0,behavior:'instant'});
@@ -395,8 +446,16 @@
   $('#quick-checkin-btn').onclick = () => completeSession(selected().targetReps);
   $('#live-complete-btn').onclick = () => {
     const count = live.getReps();
+    const summary = guide.getSessionSummary();
     resetLive();
-    completeSession(count);
+    completeSession(count, summary);
+  };
+  window.__rehabLiveDebug = {
+    guide,
+    completeWithSummary: (reps) => {
+      const summary = guide.getSessionSummary();
+      completeSession(reps, summary);
+    },
   };
   $('#close-celebrate-btn').onclick = () => {
     $('#celebrate-modal').close();

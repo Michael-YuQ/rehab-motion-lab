@@ -17,6 +17,7 @@
   <script defer src="../shared/ui.js"></script>
   <script defer src="../shared/report.js"></script>
   <script defer src="./live-pose.js"></script>
+  <script defer src="./live-guide.js"></script>
   <script defer src="./app.js"></script>
 </head>
 <body>
@@ -102,6 +103,7 @@
               <div class="camera-hud">
                 <div class="hud-top">
                   <div class="hud-count"><span data-zh="次数">Reps</span><strong id="live-rep-count"></strong></div>
+                  <div class="hud-score"><span data-zh="实时评分">Score</span><strong id="hud-live-score">—</strong></div>
                   <span id="live-gate-wrap"><span id="live-gate-status" data-zh="待机">Ready</span></span>
                 </div>
                 <div id="live-placeholder"><i data-icon="live"></i><span data-zh="摄像头待机">Camera standby</span></div>
@@ -119,6 +121,42 @@
               <button class="btn outline" id="live-complete-btn" data-zh="完成打卡" disabled>Log session</button>
             </div>
             <p id="live-status-text" role="status"></p>
+          </div>
+          <div class="guide-card">
+            <div class="guide-head">
+              <div>
+                <span class="guide-badge" id="guide-view-badge"></span>
+                <h3 data-zh="动作引导示范">Movement guide</h3>
+              </div>
+              <div class="guide-controls">
+                <button type="button" class="guide-chip" id="guide-pace-btn">1×</button>
+                <button type="button" class="guide-chip" id="guide-play-btn" data-zh="暂停">Pause</button>
+              </div>
+            </div>
+            <div class="guide-stage">
+              <canvas id="guide-canvas" role="img" aria-label="Animated stick-figure movement guide"></canvas>
+            </div>
+            <div class="guide-meta">
+              <strong id="guide-phase-text"></strong>
+              <span id="guide-target-text"></span>
+            </div>
+          </div>
+          <div class="live-curve-card">
+            <div class="curve-head">
+              <div>
+                <h3 data-zh="动作对比与差异曲线">Live Comparison &amp; Difference</h3>
+                <div class="curve-legend">
+                  <span><i class="leg-ref"></i><em data-zh="参考动作">Reference</em></span>
+                  <span><i class="leg-user"></i><em data-zh="实时动作">Your motion</em></span>
+                </div>
+              </div>
+              <dl class="curve-metrics">
+                <div><dt data-zh="实时评分">Score</dt><dd id="live-score-value">—</dd></div>
+                <div><dt data-zh="平均误差">Mean diff</dt><dd id="live-delta-value">—</dd></div>
+                <div><dt data-zh="幅度达标">Depth</dt><dd id="live-depth-value">—</dd></div>
+              </dl>
+            </div>
+            <canvas id="live-curve-canvas" role="img" aria-label="Live comparison and angle difference curves"></canvas>
           </div>
           <div class="telemetry">
             <h3 data-zh="10 处关节实时角度">Live joint angles</h3>
@@ -203,6 +241,15 @@
     <i data-icon="medal"></i>
     <h2 id="celebrate-title" data-zh="训练已完成">Session logged</h2>
     <p id="celebrate-body"></p>
+    <div id="celebrate-score-wrap" class="celebrate-score" hidden>
+      <div id="celebrate-ring"></div>
+      <div>
+        <span class="celebrate-label" data-zh="本关评分">Level score</span>
+        <strong id="celebrate-rating"></strong>
+        <p id="celebrate-sub"></p>
+      </div>
+    </div>
+    <canvas id="celebrate-curve" hidden></canvas>
     <div class="three-up" id="celebrate-stats"></div>
     <button class="btn" id="close-celebrate-btn" data-zh="查看进度">View progress</button>
   </dialog>

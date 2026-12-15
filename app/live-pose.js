@@ -49,6 +49,8 @@
     let cameras = [];
     let repCount = 0;
     let repPhase = 'up';
+    let repMinAngle = Infinity;
+    let repMaxAngle = -Infinity;
 
     function present(pt) {
       return pt && (pt.visibility ?? 1) >= 0.5;
@@ -86,6 +88,8 @@
     function resetReps() {
       repCount = 0;
       repPhase = 'up';
+      repMinAngle = Infinity;
+      repMaxAngle = -Infinity;
       const ex = getExercise();
       if (repEl) repEl.textContent = `0 / ${ex.targetReps}`;
       setRom(0);
@@ -104,15 +108,23 @@
       const ex = getExercise();
       const lang = getLang();
       let primary = null;
-      if (ex.liveAngleKey === 'hipAvg') primary = avg(readings.hip.left, readings.hip.right);
-      else if (ex.liveAngleKey === 'elbowAvg') primary = avg(readings.elbow.left, readings.elbow.right);
-      else primary = avg(readings.knee.left, readings.knee.right);
+      let symDiff = null;
+      if (ex.liveAngleKey === 'hipAvg') {
+        primary = avg(readings.hip.left, readings.hip.right);
+        if (readings.hip.left != null && readings.hip.right != null) symDiff = Math.abs(readings.hip.left - readings.hip.right);
+      } else if (ex.liveAngleKey === 'elbowAvg') {
+        primary = avg(readings.elbow.left, readings.elbow.right);
+        if (readings.elbow.left != null && readings.elbow.right != null) symDiff = Math.abs(readings.elbow.left - readings.elbow.right);
+      } else {
+        primary = avg(readings.knee.left, readings.knee.right);
+        if (readings.knee.left != null && readings.knee.right != null) symDiff = Math.abs(readings.knee.left - readings.knee.right);
+      }
 
       if (primary == null) {
         if (angleEl) angleEl.textContent = '—';
         setGate(false, lang === 'zh' ? '请调整机位' : 'Adjust position');
         setRom(0);
-        if (onTelemetry) onTelemetry({ readings, primary: null, pct: 0, assessable: false });
+        if (onTelemetry) onTelemetry({ readings, primary: null, pct: 0, assessable: false, symDiff: null });
         return;
       }
 
@@ -123,16 +135,23 @@
       const pct = Math.max(0, Math.min(100, Math.round(((ex.upThresholdDeg - primary) / span) * 100)));
       setRom(pct);
 
+      repMinAngle = Math.min(repMinAngle, primary);
+      repMaxAngle = Math.max(repMaxAngle, primary);
+
       if (repPhase === 'up' && primary <= ex.downThresholdDeg) {
         repPhase = 'down';
       } else if (repPhase === 'down' && primary >= ex.upThresholdDeg) {
         repPhase = 'up';
         repCount += 1;
+        const depthPct = Math.min(115, Math.max(0, Math.round(((ex.upThresholdDeg - repMinAngle) / span) * 100)));
+        const repInfo = { rep: repCount, minAngle: repMinAngle, maxAngle: repMaxAngle, depthPct };
+        repMinAngle = primary;
+        repMaxAngle = primary;
         if (repEl) repEl.textContent = `${repCount} / ${ex.targetReps}`;
-        if (onRepCompleted) onRepCompleted(repCount, ex);
+        if (onRepCompleted) onRepCompleted(repCount, ex, repInfo);
       }
 
-      if (onTelemetry) onTelemetry({ readings, primary, pct, assessable: true });
+      if (onTelemetry) onTelemetry({ readings, primary, pct, assessable: true, symDiff });
     }
 
     function drawFrame(points, connections) {
