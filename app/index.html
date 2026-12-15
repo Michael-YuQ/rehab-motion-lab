@@ -3,445 +3,208 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0a1914">
-  <meta name="description" content="Rehab Motion Lab H5 App — daily rehab quests, live on-device pose tracking, real TCN/LSTM/DTW review, and therapist progress view.">
-  <title>Rehab Motion Lab · H5 App</title>
+  <meta name="theme-color" content="#FAF9F6">
+  <meta name="description" content="Rehab Motion Lab home exercise companion. Track joint angles on your device, review example reports and log progress.">
+  <title>Rehab Motion Lab · Train</title>
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" type="image/png" sizes="32x32" href="../shared/brand/favicon-32.png">
+  <link rel="icon" href="../shared/brand/favicon-32.png" type="image/png">
   <link rel="apple-touch-icon" href="../shared/brand/apple-touch-icon.png">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" media="print" onload="this.media='all'"
-        href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
-  <noscript>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
-  </noscript>
-
-  <script>document.documentElement.classList.add('js');</script>
+  <link rel="preload" as="font" href="../shared/brand/fonts/inter-latin.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../shared/tokens.css">
+  <link rel="stylesheet" href="../shared/report.css">
   <link rel="stylesheet" href="./styles.css">
+  <script defer src="../shared/project-data.js"></script>
+  <script defer src="../shared/ui.js"></script>
+  <script defer src="../shared/report.js"></script>
+  <script defer src="./live-pose.js"></script>
+  <script defer src="./app.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#app-main">Skip to content</a>
+  <a class="skip-link" href="#app-main" data-zh="跳到正文">Skip to content</a>
+  <aside class="app-rail">
+    <a href="../" class="brand"><img src="../shared/brand/apple-touch-icon.png" width="42" height="42" alt="">Rehab Motion Lab</a>
+    <nav class="app-nav" data-label="navigation">
+      <button id="nav-train" class="nav-item" data-tab="train"><i data-icon="train"></i><span data-zh="训练">Train</span></button>
+      <button id="nav-live" class="nav-item" data-tab="live"><i data-icon="live"></i><span data-zh="实时 AI">Live AI</span></button>
+      <button id="nav-review" class="nav-item" data-tab="review"><i data-icon="review"></i><span data-zh="复盘">Review</span></button>
+      <button id="nav-progress" class="nav-item" data-tab="progress"><i data-icon="progress"></i><span data-zh="进度">Progress</span></button>
+    </nav>
+    <div class="rail-quest">
+      <div id="rail-ring"></div>
+      <div><strong data-zh="今日任务">Today’s goal</strong><p id="rail-quest-sub"></p></div>
+    </div>
+    <div class="rail-note"><i data-icon="shield"></i>
+      <p data-zh="若感到疼痛、肿胀或头晕，请立即停止训练并咨询专业人员。">Stop if you feel pain, swelling or dizziness. Check with your clinician before continuing.</p>
+    </div>
+  </aside>
 
   <div class="app-shell">
-    <!-- ============ STUDIO RAIL (desktop sidebar / mobile bottom dock) ============ -->
-    <aside class="studio-rail">
-      <div class="rail-brand">
-        <a class="rail-logo" href="../" aria-label="Back to Rehab Motion Lab overview">
-          <img src="../shared/brand/logo.png" alt="" width="40" height="40">
-        </a>
-        <div>
-          <strong>Rehab Motion Lab</strong>
-          <small data-i18n="appSubtitle">Gamified H5 Companion</small>
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <div class="top-title"><a href="../" class="back-site" data-label="back"><i data-icon="back"></i></a><h1 id="page-title"></h1></div>
+        <div class="top-actions">
+          <button id="app-lang-toggle" class="lang-switch" type="button" data-label="lang"><span class="lang-en">EN</span><span class="lang-zh">中文</span></button>
+          <button id="pain-stop-btn" class="pain-button"><i data-icon="stop"></i><span data-zh="疼痛停练">Pain / Stop</span></button>
         </div>
       </div>
+    </header>
 
-      <nav class="rail-nav" aria-label="App sections">
-        <button id="nav-train" type="button" class="nav-item active" data-tab="train">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.4V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span data-i18n="tabTrain">Train</span>
-        </button>
-        <button id="nav-live" type="button" class="nav-item" data-tab="live">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="6.2" width="12.6" height="11.6" rx="2.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.8 10.4 20.8 7.6v8.8l-5-2.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
-          <span data-i18n="tabLive">Live AI</span>
-        </button>
-        <button id="nav-review" type="button" class="nav-item" data-tab="review">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5h16M6.5 16V9.5M12 16V5M17.5 16v-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          <span data-i18n="tabReview">Review</span>
-        </button>
-        <button id="nav-progress" type="button" class="nav-item" data-tab="progress">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18.5 9.6 13l3.4 3.2L19 8.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 12.6V8.6h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span data-i18n="tabProgress">Progress</span>
-        </button>
-      </nav>
-
-      <div class="rail-summary">
-        <span class="rail-label" data-i18n="railQuestLabel">Today's quest</span>
-        <div class="rail-quest">
-          <div class="rail-ring">
-            <svg viewBox="0 0 64 64" aria-hidden="true">
-              <circle cx="32" cy="32" r="26" class="rr-track"/>
-              <circle cx="32" cy="32" r="26" class="rr-value" id="rail-ring-value"/>
-            </svg>
-            <strong class="num" id="rail-ring-pct">0%</strong>
+    <main class="wrap app-main" id="app-main">
+      <section id="tab-train" class="tab-panel" aria-labelledby="nav-train">
+        <div class="daily">
+          <div class="daily-info">
+            <div class="daily-goal">
+              <div id="quest-ring"></div>
+              <div><h2 data-zh="今日进度">Daily goal</h2><p id="quest-ring-sub"></p></div>
+            </div>
+            <div class="daily-metrics">
+              <div><span class="metric-label" data-zh="连续打卡">Streak</span><div><strong id="streak-count"></strong> <small id="streak-unit"></small></div></div>
+              <div class="xp"><span class="metric-label" id="quest-level-title"></span><div><strong id="xp-label"></strong> <small>/ 100 XP</small></div><div class="xp-track"><div id="xp-fill"></div></div></div>
+            </div>
           </div>
-          <div>
-            <strong id="rail-quest-title">Level 1</strong>
-            <small id="rail-quest-sub">0 / 2 sessions</small>
-          </div>
+          <img src="../shared/brand/training-day.jpg" width="1024" height="576" alt="">
         </div>
-        <div class="rail-xp"><div class="rail-xp-bar"><i id="rail-xp-fill"></i></div><span class="num" id="rail-xp-label">0 / 100 XP</span></div>
-      </div>
 
-      <div class="rail-safety">
-        <span class="rail-label" data-i18n="railSafetyLabel">Safety</span>
-        <p data-i18n="railSafetyText">Stop immediately if you feel pain, swelling, dizziness, or sharp joint discomfort.</p>
-      </div>
-    </aside>
-
-    <!-- ============ MAIN COLUMN ============ -->
-    <div class="app-column">
-      <header class="app-topbar">
-        <div class="topbar-left">
-          <a class="back-site" href="../">
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span data-i18n="backHome">Overview</span>
-          </a>
-          <div class="app-brand">
-            <img src="../shared/brand/logo.png" alt="" width="30" height="30">
-            <div>
-              <strong>Rehab Motion Lab</strong>
-              <small data-i18n="appSubtitle">Gamified H5 Companion</small>
+        <div class="workout">
+          <div class="library">
+            <h2 data-zh="选择训练动作">Choose an exercise</h2>
+            <div id="exercise-list" role="group" data-label="exercises"></div>
+          </div>
+          <div id="selected-exercise-card">
+            <div aria-live="polite">
+              <h2 id="exercise-name"></h2>
+              <p id="exercise-desc"></p>
+              <div class="camera-advice">
+                <i data-icon="camera"></i>
+                <div><strong id="camera-position"></strong><p id="train-camera-tip"></p></div>
+              </div>
+            </div>
+            <div class="train-actions">
+              <button id="go-live-btn" class="btn"><span data-zh="开始实时跟练">Start live session</span><i data-icon="forward"></i></button>
+              <button id="go-review-btn" class="btn outline" data-zh="查看示例复盘">Review examples</button>
+              <button id="quick-checkin-btn" class="plain-link"></button>
             </div>
           </div>
         </div>
+        <div class="fine-print"><i data-icon="info"></i><p id="train-safety-banner"></p></div>
+      </section>
 
-        <div class="topbar-right">
-          <button id="app-lang-toggle" class="lang-switch" type="button" aria-label="Switch language">
-            <span class="lang-en">EN</span>
-            <span class="lang-zh">中文</span>
-          </button>
-          <button id="pain-stop-btn" class="stop-btn" type="button">
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2 14.4 13H1.6z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 6.4v3M8 11.1v.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-            <span data-i18n="painStopBtn">Pain / Stop</span>
-          </button>
+      <section id="tab-live" class="tab-panel" aria-labelledby="nav-live" hidden>
+        <div class="live-heading">
+          <h2 id="live-exercise-heading"></h2>
+          <p id="live-camera-tip"></p>
         </div>
-      </header>
-
-      <main class="app-main" id="app-main">
-        <!-- ================= TAB 1: TRAIN ================= -->
-        <section id="tab-train" class="tab-panel active" aria-labelledby="nav-train">
-          <div class="quest-card">
-            <div class="quest-ring">
-              <svg viewBox="0 0 200 200" aria-hidden="true">
-                <circle cx="100" cy="100" r="84" class="qr-track"/>
-                <circle cx="100" cy="100" r="84" class="qr-value" id="quest-ring-value"/>
-              </svg>
-              <div class="quest-ring-center">
-                <strong class="num" id="quest-ring-pct">0%</strong>
-                <span data-i18n="questRingLabel">Today</span>
-              </div>
-            </div>
-
-            <div class="quest-main">
-              <div class="quest-top">
-                <div>
-                  <span class="eyebrow eyebrow-dark"><span class="dot"></span> <span data-i18n="questEyebrow">TODAY'S REHAB QUEST</span></span>
-                  <h1 id="quest-level-title">Level 1 · Consistency Builder</h1>
-                  <p class="quest-sub" id="quest-ring-sub">0 / 2 sessions completed today</p>
-                </div>
-                <div class="streak-badge">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6c1.4 3.4 4.6 5 4.6 9.2a4.6 4.6 0 0 1-9.2 0c0-1.9.9-3 1.8-4.2.4 1.5 1.1 2.2 2 2.5C11 7.4 11.2 4.9 12 2.6Z" fill="currentColor"/></svg>
-                  <strong class="num" id="streak-count">1</strong>
-                  <span data-i18n="streakDays">day streak</span>
-                </div>
-              </div>
-
-              <div class="xp-bar-wrap">
-                <div class="xp-bar"><div id="xp-fill" class="xp-fill"></div></div>
-                <small class="num" id="xp-label">40 / 100 XP</small>
-              </div>
-
-              <div class="badge-row" id="badge-row"></div>
-            </div>
-          </div>
-
-          <div class="panel-header">
-            <h2 data-i18n="chooseExercise">Choose Your Exercise</h2>
-            <p data-i18n="chooseExerciseSub">Pick one prescribed movement to practice with live guidance or check against the clinical reference.</p>
-          </div>
-
-          <div class="exercise-list" id="exercise-list"></div>
-
-          <div class="selected-card" id="selected-exercise-card"></div>
-
-          <div class="safety-banner" id="train-safety-banner"></div>
-        </section>
-
-        <!-- ================= TAB 2: LIVE AI ================= -->
-        <section id="tab-live" class="tab-panel" aria-labelledby="nav-live" hidden>
-          <div class="panel-header">
-            <span class="eyebrow"><span class="dot"></span> <span data-i18n="liveEyebrow">ON-DEVICE MEDIAPIPE WASM</span></span>
-            <h2 id="live-exercise-heading">Live Pose &amp; Rep Counter</h2>
-            <p data-i18n="livePrivacy">Camera frames run 100% locally in your browser and are never uploaded.</p>
-          </div>
-
-          <div class="live-card">
-            <div class="live-toolbar">
-              <div class="camera-picker">
-                <label for="live-camera-select" data-i18n="cameraLabel">Camera</label>
-                <select id="live-camera-select">
-                  <option value="">System default camera</option>
-                </select>
-              </div>
-              <div class="live-buttons">
-                <button id="live-start-btn" class="btn-solid" type="button" data-i18n="startCamera">Start Camera</button>
-                <button id="live-stop-btn" class="btn-outline-dark" type="button" hidden data-i18n="stopCamera">Stop</button>
-                <button id="live-complete-btn" class="btn-outline-dark" type="button" data-i18n="saveLiveSession">Complete &amp; Log</button>
-              </div>
-            </div>
-
+        <div class="live-grid">
+          <div class="capture">
             <div class="live-stage" id="live-stage">
               <video id="live-video" playsinline muted autoplay></video>
-              <canvas id="live-canvas"></canvas>
-
-              <div class="live-vignette" aria-hidden="true"></div>
-
-              <!-- Floating HUD -->
-              <div class="hud-top">
-                <div class="hud-reps">
-                  <span class="hud-k" data-i18n="repProgress">Reps</span>
-                  <strong class="num" id="live-rep-count">0 / 8</strong>
+              <canvas id="live-canvas" aria-hidden="true"></canvas>
+              <div class="camera-hud">
+                <div class="hud-top">
+                  <div class="hud-count"><span data-zh="次数">Reps</span><strong id="live-rep-count"></strong></div>
+                  <span id="live-gate-wrap"><span id="live-gate-status" data-zh="待机">Ready</span></span>
                 </div>
-                <div class="hud-gate" id="live-gate-wrap">
-                  <i class="gate-led"></i>
-                  <span id="live-gate-status">Ready</span>
+                <div id="live-placeholder"><i data-icon="live"></i><span data-zh="摄像头待机">Camera standby</span></div>
+                <div class="hud-base">
+                  <div><span id="rom-label"></span><strong id="live-primary-angle">—</strong></div>
+                  <div class="rom-track"><div id="rom-meter-fill"></div></div>
                 </div>
               </div>
-
-              <div class="hud-gauge">
-                <svg viewBox="0 0 200 112" aria-hidden="true">
-                  <path class="gauge-track" d="M16 100 A84 84 0 0 1 184 100"/>
-                  <path class="gauge-value" id="rom-gauge-value" d="M16 100 A84 84 0 0 1 184 100"/>
-                </svg>
-                <div class="gauge-center">
-                  <strong class="num" id="live-primary-angle">—</strong>
-                  <span data-i18n="trackedAngle">Tracked Angle</span>
-                </div>
-              </div>
-
-              <div class="hud-progress" aria-hidden="true">
-                <div id="rom-meter-fill" class="rom-meter-fill"></div>
-              </div>
-
-              <div id="live-placeholder" class="live-placeholder">
-                <div class="standby-orb" aria-hidden="true">
-                  <svg viewBox="0 0 24 24"><rect x="3.2" y="6.2" width="12.6" height="11.6" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M15.8 10.4 20.8 7.6v8.8l-5-2.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
-                </div>
-                <strong data-i18n="cameraStandby">Camera Preview Standby</strong>
-                <small id="live-camera-tip"></small>
-              </div>
-
-              <div class="countdown" id="live-countdown" hidden aria-live="assertive">
-                <strong class="num" id="countdown-num">3</strong>
-                <span data-i18n="countdownLabel">Get in position</span>
-              </div>
+              <div id="live-countdown" hidden role="status"><strong id="countdown-num"></strong><span data-zh="请就位">Get in position</span></div>
             </div>
-
-            <p id="live-status-text" class="live-status" role="status">Press Start Camera to test live joint tracking.</p>
-
-            <details class="joints-drawer" open>
-              <summary>
-                <span data-i18n="jointAnglesTitle">Live 10-Joint Angle Telemetry</span>
-                <i class="drawer-chevron" aria-hidden="true"></i>
-              </summary>
-              <div class="joint-grid" id="joint-grid"></div>
-            </details>
+            <div class="camera-tools">
+              <select id="live-camera-select" data-label="camera"><option value="" data-zh="默认摄像头">Default camera</option></select>
+              <button class="btn" id="live-start-btn" data-zh="开启摄像头">Start camera</button>
+              <button class="btn" id="live-stop-btn" data-zh="关闭摄像头" hidden>Stop camera</button>
+              <button class="btn outline" id="live-complete-btn" data-zh="完成打卡" disabled>Log session</button>
+            </div>
+            <p id="live-status-text" role="status"></p>
           </div>
-        </section>
-
-        <!-- ================= TAB 3: REVIEW ================= -->
-        <section id="tab-review" class="tab-panel" aria-labelledby="nav-review" hidden>
-          <div class="panel-header">
-            <span class="eyebrow"><span class="dot"></span> <span data-i18n="reviewEyebrow">TCN · LSTM · DTW ENGINE OUTPUTS</span></span>
-            <h2 data-i18n="reviewTitle">Expert Reference Review</h2>
-            <p data-i18n="reviewSub">Inspect real comparison reports exported from our Python YOLO/TCN/LSTM/DTW pipeline without needing a backend server.</p>
+          <div class="telemetry">
+            <h3 data-zh="10 处关节实时角度">Live joint angles</h3>
+            <table>
+              <thead><tr><th scope="col" data-zh="关节">Joint</th><th scope="col" data-zh="左侧">Left</th><th scope="col" data-zh="右侧">Right</th></tr></thead>
+              <tbody id="joint-grid"></tbody>
+            </table>
           </div>
+        </div>
+        <div class="fine-print"><i data-icon="lock"></i><p data-zh="MediaPipe 在浏览器内处理摄像头画面，不上传视频。关键点不可见时暂停计数。">MediaPipe processes camera frames in your browser. Video stays on your device. Counting pauses when key joints aren’t visible.</p></div>
+      </section>
 
-          <div class="case-switcher" id="review-case-switcher"></div>
+      <section id="tab-review" class="tab-panel" aria-labelledby="nav-review" hidden>
+        <div class="review-heading">
+          <div><h2 data-zh="专家复盘">Movement review</h2><p data-zh="以下为三组预录示例，选自本地引擎的真实分析报告。">Explore three recorded examples from the local analysis engine.</p></div>
+          <a id="review-json-download" class="plain-link" download="comparison_report.json"><i data-icon="download"></i><span data-zh="下载原始 JSON">Download JSON</span></a>
+        </div>
+        <div id="review-report"></div>
+        <details class="local-analysis">
+          <summary><span data-zh="如何分析自己的视频？">How can I analyze my own video?</span><i data-icon="add"></i></summary>
+          <p data-zh="使用本地 Python 与 Flask 引擎分析 MP4 视频。下肢分析服务端口为 5055，全身和手腕分析服务端口为 5050。视频仅在本机处理。">Run the local Python and Flask tools to analyze an MP4 on your own computer. The lower-limb service uses port 5055. The full-body and wrist service uses port 5050.</p>
+          <a href="../engine/README.md" class="plain-link"><span data-zh="本地引擎说明">Local engine guide</span><i data-icon="upRight"></i></a>
+        </details>
+      </section>
 
-          <div class="review-card">
-            <div class="review-hero">
-              <div class="review-ring">
-                <svg viewBox="0 0 200 200" aria-hidden="true">
-                  <circle cx="100" cy="100" r="84" class="qr-track"/>
-                  <circle cx="100" cy="100" r="84" class="qr-value" id="review-ring-value"/>
-                </svg>
-                <div class="quest-ring-center">
-                  <strong class="num" id="review-score">—</strong>
-                  <span data-i18n="reviewScoreLabel">Similarity</span>
-                </div>
-              </div>
-              <div class="review-meta">
-                <span id="review-badge" class="pill-badge">—</span>
-                <h3 id="review-title">—</h3>
-                <p id="review-subtitle" class="muted"></p>
-                <p class="rating-line"><span data-i18n="dashRatingLabel">Engine rating</span> · <strong id="review-rating">—</strong></p>
-              </div>
-            </div>
-
-            <div class="review-kpis" id="review-kpis"></div>
-
-            <div class="dash-block">
-              <h4 data-i18n="reviewTimelineTitle">Rep-level error timeline</h4>
-              <div class="event-timeline" id="review-events"></div>
-            </div>
-
-            <figure class="review-graph">
-              <button type="button" class="graph-zoom" id="review-zoom" aria-label="Enlarge joint angle chart">
-                <img id="review-graph" src="../shared/demos/squat_error/comparison_graph.png" alt="Joint angle comparison chart exported from the local engine" loading="lazy">
-                <span class="zoom-hint"><span data-i18n="zoomHint">Click to enlarge</span></span>
-              </button>
-              <figcaption id="review-graph-caption"></figcaption>
-            </figure>
-
-            <div class="dash-block">
-              <h4 data-i18n="repChecklistTitle">Repetition &amp; Error Findings</h4>
-              <ul id="review-findings" class="findings-list"></ul>
-            </div>
-
-            <div class="review-actions">
-              <a id="review-json-download" class="btn-solid" href="../shared/demos/squat_error/comparison_report.json" download="comparison_report.json" data-i18n="downloadJson">Download Report JSON</a>
-            </div>
-
-            <details class="local-engine-box">
-              <summary>
-                <span data-i18n="localFlaskTitle">Want to upload your own MP4 video?</span>
-                <i class="drawer-chevron" aria-hidden="true"></i>
-              </summary>
-              <p data-i18n="localFlaskDesc">Run the consolidated local Python Flask engine (engine/leg_tcn_lstm/web_app/app.py on port 5055 or engine/fullbody_wrist_mediapipe/web_app.py on port 5050) for full offline YOLO/MediaPipe video inference.</p>
-            </details>
+      <section id="tab-progress" class="tab-panel" aria-labelledby="nav-progress" hidden>
+        <div class="progress-header">
+          <h2 data-zh="训练记录">Training history</h2>
+          <div class="role-toggle" role="group" data-label="views">
+            <button class="role-btn" data-role="patient" data-zh="患者">Patient</button>
+            <button class="role-btn" data-role="therapist" data-zh="治疗师 / 家属">Therapist / Family</button>
           </div>
-        </section>
-
-        <!-- ================= TAB 4: PROGRESS ================= -->
-        <section id="tab-progress" class="tab-panel" aria-labelledby="nav-progress" hidden>
-          <div class="panel-header row-between">
-            <div>
-              <span class="eyebrow"><span class="dot"></span> <span data-i18n="progressEyebrow">ADHERENCE &amp; SAFETY LOG</span></span>
-              <h2 data-i18n="progressTitle">Progress &amp; Clinician Report</h2>
+        </div>
+        <div id="patient-view">
+          <div class="summary-grid three-up" id="patient-summary-grid"></div>
+          <div class="patient-layout">
+            <div class="achievements">
+              <div class="week">
+                <h3 data-zh="近 7 天打卡">Last 7 days</h3>
+                <div id="week-grid"></div>
+              </div>
+              <div class="badges">
+                <h3 data-zh="训练成就">Achievements</h3>
+                <div id="badge-wall"></div>
+              </div>
             </div>
-            <div class="role-toggle" role="group" aria-label="View mode">
-              <span class="role-thumb" id="role-thumb" aria-hidden="true"></span>
-              <button type="button" class="role-btn active" data-role="patient" data-i18n="rolePatient">Patient</button>
-              <button type="button" class="role-btn" data-role="therapist" data-i18n="roleTherapist">Therapist / Family</button>
-            </div>
+            <form id="check-form">
+              <h3 data-zh="每日自评">Daily check-in</h3>
+              <label for="pain-slider"><span data-zh="疼痛程度">Pain level</span><output id="pain-value" for="pain-slider">1 / 10</output></label>
+              <input id="pain-slider" type="range" min="0" max="10" step="1" value="1">
+              <div class="pain-scale"><span data-zh="无痛">None</span><span data-zh="中度">Moderate</span><span data-zh="剧痛">Severe</span></div>
+              <label for="session-note-input" data-zh="疲劳程度或备注">Fatigue or notes</label>
+              <input id="session-note-input" type="text" maxlength="300" autocomplete="off">
+              <button type="submit" id="save-checkin-btn" class="btn" data-zh="保存今日自评">Save check-in</button>
+              <p id="save-status" role="status"></p>
+            </form>
           </div>
-
-          <div class="role-stage">
-            <!-- Patient view -->
-            <div id="patient-view" class="progress-view">
-              <div class="summary-grid" id="patient-summary-grid"></div>
-
-              <div class="card-block">
-                <h3 data-i18n="weeklyTitle">7-Day Adherence Calendar</h3>
-                <div class="week-grid" id="week-grid"></div>
-              </div>
-
-              <div class="card-block">
-                <h3 data-i18n="badgeWallTitle">Achievement Wall</h3>
-                <div class="badge-wall" id="badge-wall"></div>
-              </div>
-
-              <div class="card-block">
-                <h3 data-i18n="selfCheckTitle">Daily Comfort &amp; Fatigue Check-In</h3>
-                <div class="checkin-form">
-                  <div class="pain-field">
-                    <div class="pain-head">
-                      <span data-i18n="painLevelLabel">Pain (0 = none, 10 = severe):</span>
-                      <strong class="num" id="pain-value">1 / 10</strong>
-                    </div>
-                    <input id="pain-slider" type="range" min="0" max="10" step="1" value="1">
-                    <div class="pain-scale" aria-hidden="true">
-                      <span data-i18n="painScale0">No pain</span>
-                      <span data-i18n="painScale5">Moderate</span>
-                      <span data-i18n="painScale10">Severe</span>
-                    </div>
-                    <div class="pain-face" id="pain-face" aria-hidden="true"></div>
-                  </div>
-
-                  <label class="note-field">
-                    <span data-i18n="fatigueLabel">Fatigue / Note:</span>
-                    <input id="session-note-input" type="text" placeholder="e.g., Mild tightness after 2 sets">
-                  </label>
-
-                  <button id="save-checkin-btn" class="btn-solid" type="button" data-i18n="saveCheckinBtn">Save Daily Check-In</button>
-                </div>
-              </div>
-            </div>
-
-            <!-- Therapist / family view -->
-            <div id="therapist-view" class="progress-view" hidden>
-              <div class="card-block clinician-card">
-                <div class="row-between">
-                  <h3 data-i18n="clinicianSummaryTitle">De-Identified Clinician &amp; Family Summary</h3>
-                  <button id="export-log-btn" class="btn-outline" type="button" data-i18n="exportSummaryBtn">Export JSON</button>
-                </div>
-                <p class="muted" data-i18n="clinicianDisclaimer">Contains anonymous session counts, ROM flags, and pain-stop timestamps only—no PII or raw video uploaded.</p>
-
-                <div class="clinician-top">
-                  <div class="adherence-ring">
-                    <svg viewBox="0 0 200 200" aria-hidden="true">
-                      <circle cx="100" cy="100" r="84" class="qr-track"/>
-                      <circle cx="100" cy="100" r="84" class="qr-value" id="adherence-ring-value"/>
-                    </svg>
-                    <div class="quest-ring-center">
-                      <strong class="num" id="adherence-pct">0%</strong>
-                      <span data-i18n="adherenceLabel">7-day adherence</span>
-                    </div>
-                  </div>
-                  <div class="summary-grid" id="clinician-summary-grid"></div>
-                </div>
-
-                <p class="muted" id="flagged-reviewed-line"></p>
-
-                <h4 data-i18n="recentLogsTitle">Recent Session &amp; Safety Events</h4>
-                <ul id="clinician-log-list" class="log-list"></ul>
-              </div>
-            </div>
+        </div>
+        <div id="therapist-view" hidden>
+          <div class="summary-grid three-up" id="clinician-summary-grid"></div>
+          <div class="clinician">
+            <div id="adherence-ring"></div>
+            <div><h3 data-zh="近 7 天训练依从率">7-day adherence</h3><p id="flagged-reviewed-line"></p></div>
+            <button id="export-log-btn" class="btn outline"><i data-icon="download"></i><span data-zh="导出匿名摘要">Export JSON</span></button>
           </div>
-        </section>
-      </main>
-    </div>
+          <p class="export-note" data-zh="导出的摘要仅包含训练与安全事件数据，不包含自由填写的备注、个人姓名或视频。">The exported summary includes session and safety data. Private notes, names and video are excluded.</p>
+          <h3 data-zh="近期训练与安全记录">Recent sessions and safety events</h3>
+          <ul id="clinician-log-list"></ul>
+        </div>
+      </section>
+    </main>
   </div>
-
-  <!-- ============ SAFETY SHEET ============ -->
-  <div id="safety-modal" class="sheet-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="safety-modal-title">
-    <div class="sheet">
-      <span class="sheet-grab" aria-hidden="true"></span>
-      <span class="pill-badge danger" data-i18n="safetyModalTag">SAFETY ESCALATION</span>
-      <h2 id="safety-modal-title" data-i18n="safetyModalTitle">Session Paused — Pain or Discomfort Reported</h2>
-      <p id="safety-modal-body"></p>
-      <ul class="sheet-points">
-        <li data-i18n="safetyPoint1">Stop the exercise now and sit or lie down comfortably.</li>
-        <li data-i18n="safetyPoint2">Do not resume until a clinician has reviewed the symptom.</li>
-      </ul>
-      <div class="sheet-actions">
-        <button id="confirm-pain-log-btn" class="stop-btn stop-btn-lg" type="button" data-i18n="confirmPainLog">Log Stop Event for Therapist</button>
-        <button id="close-safety-modal-btn" class="btn-outline" type="button" data-i18n="closeModal">Resume Viewing</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ============ CELEBRATION ============ -->
-  <div id="celebrate-modal" class="sheet-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="celebrate-title">
-    <div class="sheet celebrate-sheet">
-      <span class="sheet-grab" aria-hidden="true"></span>
-      <div class="celebrate-orb" aria-hidden="true">
-        <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15 24.5l6.2 6.2L33.4 18" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </div>
-      <h2 id="celebrate-title" data-i18n="celebrateTitle">Session logged</h2>
-      <p id="celebrate-body"></p>
-      <div class="celebrate-stats" id="celebrate-stats"></div>
-      <div class="sheet-actions">
-        <button id="close-celebrate-btn" class="btn-solid" type="button" data-i18n="celebrateClose">View progress</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ============ LIGHTBOX ============ -->
-  <div class="lightbox" id="app-lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="app-lightbox-caption">
-    <button type="button" class="lightbox-close" id="app-lightbox-close" aria-label="Close">×</button>
-    <figure>
-      <img id="app-lightbox-img" src="../shared/demos/squat_error/comparison_graph.png" alt="">
-      <figcaption id="app-lightbox-caption"></figcaption>
-    </figure>
-  </div>
-
-  <script src="../shared/project-data.js"></script>
-  <script src="./live-pose.js"></script>
-  <script src="./app.js"></script>
+  <dialog id="safety-modal" aria-labelledby="safety-modal-title">
+    <i data-icon="stop"></i>
+    <h2 id="safety-modal-title" data-zh="训练已暂停">Session paused</h2>
+    <p data-zh="请立即停止动作，选择舒适的位置坐下或躺下。请在专业人员复核症状后再恢复训练。">Stop exercising and sit or lie down comfortably. Wait for a clinician to review your symptoms before resuming.</p>
+    <p id="safety-modal-body"></p>
+    <button id="confirm-pain-log-btn" class="btn danger"></button>
+    <button id="close-safety-modal-btn" class="btn outline" data-zh="关闭">Close</button>
+  </dialog>
+  <dialog id="celebrate-modal" aria-labelledby="celebrate-title">
+    <i data-icon="medal"></i>
+    <h2 id="celebrate-title" data-zh="训练已完成">Session logged</h2>
+    <p id="celebrate-body"></p>
+    <div class="three-up" id="celebrate-stats"></div>
+    <button class="btn" id="close-celebrate-btn" data-zh="查看进度">View progress</button>
+  </dialog>
 </body>
 </html>

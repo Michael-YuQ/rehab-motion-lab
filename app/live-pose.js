@@ -5,14 +5,14 @@
  *   camera → getUserMedia → PoseLandmarker.detectForVideo → 10 joint angles → rep counter
  *
  * The controller only owns the tracking loop and the skeleton overlay. All HUD chrome
- * (ROM gauge, gate LED, telemetry chips) is driven through the callbacks below.
+ * (ROM meter, visibility indicator, joint table) is driven through the callbacks below.
  */
 (function (global) {
   'use strict';
 
-  const MEDIAPIPE_PKG = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21';
-  const MODEL_URL =
-    'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task';
+  // Resolve the pinned JS, WASM and model relative to this script, including on Pages.
+  const files = new URL('./vendor/mediapipe/', document.currentScript.src);
+  const MODEL_URL = new URL('pose_landmarker_lite.task', files).href;
 
   const JOINTS = [
     ['shoulder', [13, 11, 23], [14, 12, 24]],
@@ -21,8 +21,6 @@
     ['knee', [23, 25, 27], [24, 26, 28]],
     ['ankle', [25, 27, 31], [26, 28, 32]],
   ];
-
-  const GAUGE_LENGTH = 264; // length of the half-circle ROM arc path
 
   function createLivePoseController(options) {
     const {
@@ -39,11 +37,11 @@
       gateEl,
       gateWrapEl = null,
       romFillEl = null,
-      gaugeEl = null,
       getExercise,
       getLang,
       onRepCompleted,
       onTelemetry,
+      onRunningChange,
     } = options;
 
     const ctx = canvasEl.getContext('2d');
@@ -83,14 +81,6 @@
 
     function setRom(pct) {
       if (romFillEl) romFillEl.style.width = `${pct}%`;
-      if (gaugeEl) gaugeEl.style.strokeDashoffset = String(GAUGE_LENGTH * (1 - pct / 100));
-    }
-
-    function pulseRep() {
-      if (!repEl) return;
-      repEl.classList.remove('pulse');
-      void repEl.offsetWidth; // restart the animation
-      repEl.classList.add('pulse');
     }
 
     function resetReps() {
@@ -109,11 +99,6 @@
         const rDeg = computeAngle(points, rightIdx);
         readings[name] = { left: lDeg, right: rDeg };
 
-        // Legacy telemetry table cells (kept for backward compatibility).
-        const lCell = document.getElementById(`ang-l-${name}`);
-        const rCell = document.getElementById(`ang-r-${name}`);
-        if (lCell) lCell.textContent = lDeg != null ? `${lDeg}°` : '—';
-        if (rCell) rCell.textContent = rDeg != null ? `${rDeg}°` : '—';
       }
 
       const ex = getExercise();
@@ -125,14 +110,14 @@
 
       if (primary == null) {
         if (angleEl) angleEl.textContent = '—';
-        setGate(false, lang === 'zh' ? '不可评估（请后退入镜）' : 'Not Assessable (Step Back)');
+        setGate(false, lang === 'zh' ? '请调整机位' : 'Adjust position');
         setRom(0);
         if (onTelemetry) onTelemetry({ readings, primary: null, pct: 0, assessable: false });
         return;
       }
 
       if (angleEl) angleEl.textContent = `${primary}°`;
-      setGate(true, lang === 'zh' ? '可评估 · 追踪正常' : 'Assessable');
+      setGate(true, lang === 'zh' ? '追踪中' : 'Tracking');
 
       const span = Math.max(15, ex.upThresholdDeg - ex.downThresholdDeg);
       const pct = Math.max(0, Math.min(100, Math.round(((ex.upThresholdDeg - primary) / span) * 100)));
@@ -144,7 +129,6 @@
         repPhase = 'up';
         repCount += 1;
         if (repEl) repEl.textContent = `${repCount} / ${ex.targetReps}`;
-        pulseRep();
         if (onRepCompleted) onRepCompleted(repCount, ex);
       }
 
@@ -160,19 +144,11 @@
       const h = canvasEl.height;
       const lw = Math.max(3, w / 210);
 
-      // Glowing gradient limbs.
-      const grad = ctx.createLinearGradient(0, 0, w, h);
-      grad.addColorStop(0, '#a8f5c2');
-      grad.addColorStop(0.55, '#8ff0b6');
-      grad.addColorStop(1, '#6fe3a0');
-
+      // Dual strokes stay legible against light and dark clothing.
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
-      ctx.lineWidth = lw;
-      ctx.strokeStyle = grad;
-      ctx.shadowColor = 'rgba(168, 245, 194, 0.85)';
-      ctx.shadowBlur = lw * 4;
-
+      ctx.lineWidth = lw + 2;
+      ctx.strokeStyle = 'rgba(18,23,21,.68)';
       ctx.beginPath();
       for (const { start, end } of connections) {
         const [a, b] = [points[start], points[end]];
@@ -182,27 +158,18 @@
       }
       ctx.stroke();
 
-      // Keypoints with a soft halo and a bright core.
-      ctx.shadowBlur = lw * 5;
+      ctx.lineWidth = lw;
+      ctx.strokeStyle = 'rgba(255,255,255,.92)';
+      ctx.stroke();
+      ctx.lineWidth = Math.max(1.5, lw * .45);
+      ctx.strokeStyle = '#163B2F';
+      ctx.fillStyle = '#fff';
       for (const pt of points.filter(present)) {
-        const x = pt.x * w;
-        const y = pt.y * h;
-
-        const halo = ctx.createRadialGradient(x, y, 0, x, y, lw * 3.4);
-        halo.addColorStop(0, 'rgba(168, 245, 194, 0.55)');
-        halo.addColorStop(1, 'rgba(168, 245, 194, 0)');
-        ctx.fillStyle = halo;
         ctx.beginPath();
-        ctx.arc(x, y, lw * 3.4, 0, Math.PI * 2);
+        ctx.arc(pt.x * w, pt.y * h, lw * 1.12, 0, Math.PI * 2);
         ctx.fill();
-
-        ctx.fillStyle = '#f2fff6';
-        ctx.beginPath();
-        ctx.arc(x, y, lw * 1.15, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.stroke();
       }
-
-      ctx.shadowBlur = 0;
     }
 
     async function refreshCameras() {
@@ -213,8 +180,8 @@
         const currentVal = session?.activeDeviceId || cameraSelectEl.value;
         const lang = getLang();
         cameraSelectEl.replaceChildren(
-          new Option(lang === 'zh' ? '系统默认摄像头' : 'System default camera', ''),
-          ...cameras.map((c, idx) => new Option(c.label || `Camera ${idx + 1}`, c.deviceId))
+          new Option(lang === 'zh' ? '默认摄像头' : 'Default camera', ''),
+          ...cameras.map((c, idx) => new Option(c.label || (lang === 'zh' ? '摄像头 ' : 'Camera ') + (idx + 1), c.deviceId))
         );
         cameraSelectEl.value = cameras.some((c) => c.deviceId === currentVal) ? currentVal : '';
       } catch {
@@ -237,7 +204,13 @@
       session = null;
       release(cur);
       cur.detector?.close();
+      repPhase = 'up';
+      angleEl.textContent = '—';
+      setRom(0);
+      onTelemetry?.({ readings: {}, primary: null, pct: 0, assessable: false });
+      onRunningChange?.(false);
       stopBtn.hidden = true;
+      startBtn.hidden = false;
       startBtn.disabled = false;
       setGate(true, getLang() === 'zh' ? '待机' : 'Ready');
       statusEl.textContent = getLang() === 'zh' ? '摄像头已关闭。' : 'Camera is off.';
@@ -257,8 +230,9 @@
           const pts = result.landmarks?.[0] ?? [];
           drawFrame(pts, cur.connections);
           const visible = pts.length > 0;
-          if (cur.visible !== visible) {
+          if (cur.visible !== visible || cur.language !== getLang()) {
             cur.visible = visible;
+            cur.language = getLang();
             statusEl.textContent = visible
               ? getLang() === 'zh'
                 ? '正在实时追踪关节动作…'
@@ -291,7 +265,9 @@
       session = cur;
       if (prev) release(prev);
 
+      startBtn.hidden = true;
       startBtn.disabled = true;
+      onRunningChange?.(true);
       stopBtn.hidden = false;
       statusEl.textContent = getLang() === 'zh' ? '正在请求摄像头权限…' : 'Requesting camera permission…';
 
@@ -315,11 +291,12 @@
         if (session !== cur) return;
 
         if (!cur.detector) {
+          cur.loading = true;
           statusEl.textContent =
             getLang() === 'zh' ? '正在加载浏览器端 MediaPipe 模型…' : 'Loading browser MediaPipe pose model…';
-          const { FilesetResolver, PoseLandmarker } = await import(`${MEDIAPIPE_PKG}/+esm`);
+          const { FilesetResolver, PoseLandmarker } = await import(new URL('vision_bundle.mjs', files).href);
           if (session !== cur) return;
-          const vision = await FilesetResolver.forVisionTasks(`${MEDIAPIPE_PKG}/wasm`);
+          const vision = await FilesetResolver.forVisionTasks(new URL('wasm', files).href);
           if (session !== cur) return;
           const detector = await PoseLandmarker.createFromOptions(vision, {
             baseOptions: { modelAssetPath: MODEL_URL },
@@ -330,6 +307,7 @@
             detector.close();
             return;
           }
+          cur.loading = false;
           cur.detector = detector;
           cur.connections = PoseLandmarker.POSE_CONNECTIONS;
         }
@@ -343,7 +321,9 @@
             ? getLang() === 'zh'
               ? '摄像头权限被拒绝，请在浏览器地址栏允许访问后重试。'
               : 'Camera permission denied. Allow camera access and retry.'
-            : getLang() === 'zh'
+            : cur.loading
+              ? getLang() === 'zh' ? '无法加载姿态模型，请重试。' : 'Could not load the pose model. Please retry.'
+              : getLang() === 'zh'
               ? '未能打开摄像头，请检查连接或设备占用情况。'
               : 'Could not open camera. Check device connection.';
       }
