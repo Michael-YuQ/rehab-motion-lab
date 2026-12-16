@@ -1,9 +1,9 @@
 /* Shared measurements, rep timeline and graph. */
-.motion-report { background: white; border-radius: var(--radius); padding-inline: clamp(24px,3.25vw,48px); min-width: 0; container-type: inline-size }
-.case-tabs { display: flex; align-items: stretch; gap: clamp(18px,4vw,48px); border-bottom: var(--rule) }
-.case-chip { font-size: 15px; padding: 23px 0 19px; color: var(--secondary); font-weight: 490; border-bottom: 2px solid transparent; margin-bottom: -1px; letter-spacing: -.02em }
-.case-chip[aria-pressed="true"] { color: var(--pine); border-color: var(--pine); font-weight: 610 }
-.case-chip:hover { color: var(--pine) }
+.motion-report { background: white; border: 1px solid rgba(0,0,0,.06); border-radius: 28px; padding: clamp(12px,2vw,20px) clamp(20px,3.25vw,48px); min-width: 0; container-type: inline-size }
+.case-tabs { display: flex; align-items: stretch; width: max-content; max-width: 100%; gap: 4px; padding: 4px; border: 0; border-radius: 980px; background: #F5F5F7 }
+.case-chip { font-size: 13px; padding: 10px 16px; color: var(--secondary); font-weight: 490; border: 0; border-radius: 980px; margin: 0; letter-spacing: -.02em }
+.case-chip[aria-pressed="true"] { color: #0071E3; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.1); font-weight: 610 }
+.case-chip:hover { color: #0071E3 }
 .load-message { padding: 50px 0 }
 .report-overview { display: grid; align-items: center; grid-template-columns: auto minmax(180px,.92fr) minmax(380px,1.35fr); gap: 24px; padding: 40px 0 }
 .report-score { display: grid; place-items: center; --size: 132px; --stroke: 1.75 }
@@ -50,12 +50,12 @@
 @container (max-width: 642px) {
   .report-detail { grid-template-columns: 1fr; gap: 26px; padding: 24px 0 }
   .report-detail h4 { margin-bottom: 12px }
-  .case-tabs { gap: 0; justify-content: space-between }
-  .case-chip { font-size: 13px; padding: 17px 0 }
+  .case-tabs { gap: 2px; justify-content: space-between }
+  .case-chip { font-size: 12px; padding: 9px 12px }
 }
 @container (max-width: 425px) {
   .case-tabs { gap: 10px }
-  .case-chip { font-size: clamp(11px,3.63cqi,13px); text-wrap: balance; line-height: 1.35 }
+  .case-chip { font-size: clamp(10px,3.2cqi,12px); text-wrap: balance; line-height: 1.35; padding-inline: 8px }
   .case-chip:lang(zh) { font-size: 14px }
   .report-overview { gap: 14px; padding: 24px 0 }
   .report-score { --size: 96px; --stroke: 2.25 }
@@ -73,5 +73,5 @@
   .report-safety { margin-top: 16px; padding: 16px 0 22px }
 }
 @media (max-width: 600px) {
-  .motion-report { padding-inline: 17px }
+  .motion-report { padding-inline: 17px; border-radius: 22px }
 }

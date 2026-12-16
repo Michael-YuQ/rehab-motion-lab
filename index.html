@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#FAF9F6">
+  <meta name="theme-color" content="#FFFFFF">
   <meta name="description" content="Rehab Motion Lab turns a familiar camera into a home exercise companion. Track movement, compare joint angles and share a training summary with your therapist.">
   <title>Rehab Motion Lab · Home rehabilitation</title>
   <link rel="icon" href="./shared/brand/favicon-32.png" type="image/png">
@@ -21,111 +21,181 @@
   <a class="skip-link" href="#main-content" data-zh="跳到正文">Skip to content</a>
   <header class="site-header" id="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#top"><img src="./shared/brand/apple-touch-icon.png" alt="" width="42" height="42">Rehab Motion Lab</a>
+      <a class="brand" href="#top">Rehab Motion Lab</a>
       <nav class="site-nav" id="primary-nav" data-label="nav">
-        <a href="#story" data-zh="缘起">Story</a>
+        <a href="#highlights" data-zh="亮点">Highlights</a>
         <a href="#technology" data-zh="硬件与技术">Technology</a>
         <a href="#video" data-zh="影片">Film</a>
-        <a href="#demo" data-zh="动作数据">Motion data</a>
-        <a href="#business" data-zh="定价">Plans</a>
+        <a href="#demo" data-zh="实测数据">Motion data</a>
+        <a href="#business" data-zh="方案">Plans</a>
         <a href="#team" data-zh="团队">Team</a>
       </nav>
       <div class="header-actions">
         <button class="lang-switch" id="lang-toggle" type="button" data-label="lang"><span class="lang-en">EN</span><span class="lang-zh">中文</span></button>
-        <a class="btn header-cta" href="./app/"><span data-zh="打开 H5 应用">Launch H5 App</span><i data-icon="upRight"></i></a>
+        <a class="btn header-cta" href="./app/" data-label="launch"><span data-zh="打开 H5 应用">Launch H5 App</span><span data-zh="打开 H5">Open H5</span></a>
         <button type="button" class="menu-btn" aria-expanded="false" aria-controls="primary-nav" data-label="menu"><i data-icon="menu"></i></button>
       </div>
     </div>
   </header>
   <main id="main-content">
     <section class="container hero" aria-labelledby="hero-title">
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <p class="hero-kicker" data-zh="居家康复 · 摄像头动作分析">Camera-based rehabilitation</p>
-          <h1 id="hero-title"><span data-zh="在家康复，">Rehab at home,</span><br><span data-zh="看清每个动作。">in clear view.</span></h1>
-          <p class="hero-lead" data-zh="用手机或电脑摄像头记录每次训练，对照关节角度，把进展分享给治疗师。">Use your camera to track each rep, compare joint angles and share your progress with a therapist.</p>
-          <div class="actions">
-            <a class="btn" href="./app/"><span data-zh="开始训练">Start training</span><i data-icon="upRight"></i></a>
-            <a class="plain-link" href="#demo"><span data-zh="查看动作数据">Explore the data</span><i data-icon="down"></i></a>
-          </div>
-          <p class="hero-note" data-zh="康复训练辅助原型，不提供医疗诊断。">Exercise support prototype. For non-diagnostic use only.</p>
+      <p class="hero-kicker" data-zh="康莱德创新挑战赛 · 健康与营养赛道">CONRAD CHALLENGE · HEALTH &amp; NUTRITION</p>
+      <h1 id="hero-title"><span data-zh="居家康复，">Rehab at home.</span><span data-zh="精准入微。">Precision in view.</span></h1>
+      <p class="hero-lead"><span data-zh="用手机或电脑摄像头，实时追踪 10 处关节角度。">Track 10 joint angles with your phone or laptop camera.</span>
+        <span data-zh="跟着示范练习，和治疗师一起回顾每次进展。">Follow the guide and share your progress with your therapist.</span></p>
+      <div class="actions">
+        <a class="btn" href="./app/" data-zh="开始体验 H5 应用">Try the H5 App</a>
+        <a class="plain-link" href="#demo" data-zh="查看实测数据">Explore the data</a>
+      </div>
+      <p class="hero-note" data-zh="康复训练辅助原型，不提供医疗诊断。">An exercise support prototype. For non-diagnostic use only.</p>
+      <figure class="hero-media">
+        <img src="./shared/brand/hero-comparison.png" width="1536" height="1024" fetchpriority="high" data-alt="hero" alt="Reference and recorded knee extensions with a joint angle chart">
+      </figure>
+    </section>
+
+    <section id="highlights" class="section stone" aria-labelledby="highlights-title">
+      <div class="container section-head">
+        <h2 id="highlights-title" data-zh="先看亮点。">Get the highlights.</h2>
+        <a class="plain-link" href="#video" data-zh="观看影片预览">Watch the preview</a>
+      </div>
+      <div class="highlight-track" id="highlight-track" tabindex="0" role="group" aria-labelledby="highlights-title">
+        <article class="highlight-card">
+          <h3><strong data-zh="一台普通摄像头。">One everyday camera.</strong>
+            <span data-zh="实时追踪 10 处关节。">Ten joints tracked in real time.</span></h3>
+          <img src="./shared/brand/film-cover.jpg" alt="" loading="lazy" width="1024" height="576">
+        </article>
+        <article class="highlight-card">
+          <h3><strong data-zh="跟着动态火柴人练。">Follow the animated guide.</strong>
+            <span data-zh="上下两条曲线，实时看清动作偏差。">Two live charts show how your movement compares.</span></h3>
+          <img src="./shared/brand/hero-comparison.png" alt="" loading="lazy" width="1536" height="1024">
+        </article>
+        <article class="highlight-card">
+          <h3><strong data-zh="广角镜头，轻松带走。">A wider view, packed to go.</strong>
+            <span data-zh="定制 3D 打印 PETG 便携套件。">A custom 3D-printed PETG case for the wide-angle kit.</span></h3>
+          <img src="./shared/brand/hardware-kit-angle.jpg" alt="" loading="lazy" width="1920" height="1440">
+        </article>
+        <article class="highlight-card">
+          <h3><strong data-zh="感到疼痛，一键停练。">One tap to stop for pain.</strong>
+            <span data-zh="把停练记录和训练周报一起交给治疗师。">Share the details in your weekly therapist report.</span></h3>
+          <img src="./shared/brand/why-us-rehab.jpg" alt="" loading="lazy" width="1440" height="960">
+        </article>
+      </div>
+      <div class="gallery-controls" role="group" data-label="galleryControls">
+        <button type="button" id="highlight-prev" data-label="previous"><i data-icon="back"></i></button>
+        <div class="gallery-pagination" id="highlight-pagination" role="group" data-label="galleryPages"></div>
+        <button type="button" id="highlight-play" class="play-toggle"></button>
+        <button type="button" id="highlight-next" data-label="next"><i data-icon="forward"></i></button>
+      </div>
+    </section>
+
+    <section id="story" class="section container" aria-labelledby="story-title">
+      <h2 id="story-title"><span data-zh="离开诊室，回到家。">Between visits.</span>
+        <span class="muted" data-zh="每一次练习，都值得看清。">Every rep matters.</span></h2>
+      <p class="intro"><strong data-zh="最后一次深蹲，和第一次一样深吗？">Was the last squat as deep as the first?</strong>
+        <span data-zh="从关节角度到哪一次感到不适，记录下这些细节，下次复诊就不必全靠回忆。">A record of joint angles and moments of discomfort gives you and your therapist specific details to discuss.</span></p>
+      <div id="stats-row" class="three-up"></div>
+      <figure class="story-photo"><img src="./shared/brand/why-us-rehab.jpg" width="1440" height="960" data-alt="story" alt="Glute bridge at home with a phone camera" loading="lazy"></figure>
+    </section>
+
+    <section id="technology" class="section dark" aria-labelledby="kit-title">
+      <div class="container">
+        <div class="center-head">
+          <p class="eyebrow" data-zh="Pro 居家套装">Pro Home Kit</p>
+          <h2 id="kit-title"><span data-zh="软硬一体。">Camera and software.</span>
+            <span class="muted" data-zh="专为居家训练打造。">At home together.</span></h2>
         </div>
-        <figure class="hero-media">
-          <img src="./shared/brand/hero-comparison.png" width="1536" height="1024" fetchpriority="high" data-alt="hero" alt="Illustrative reference movement and recorded movement with knee angles and a comparison chart">
+        <figure class="kit-gallery">
+          <div class="kit-image">
+            <img id="kit-photo" src="./shared/brand/hardware-kit-angle.jpg" width="1920" height="1440" alt="Pro Home Kit" loading="lazy">
+          </div>
+          <figcaption>
+            <div role="group" data-label="views" class="view-switch">
+              <button type="button" data-view="angle" aria-pressed="true" data-zh="斜视图">Angle</button>
+              <button type="button" data-view="top" aria-pressed="false" data-zh="俯视图">Top view</button>
+            </div>
+            <p class="intro"><strong data-zh="用手边的设备就能开始。">Start with your own camera.</strong>
+              <span data-zh="需要更宽的视野时，选配 Pro 广角 USB 摄像头。定制的 3D 打印 PETG 盒为镜头和 USB-C 转接头分别留了位置。">For a wider view, the optional Pro kit pairs a USB webcam with a USB-C adapter. Each has its own compartment in a custom 3D-printed PETG case.</span></p>
+          </figcaption>
         </figure>
-      </div>
-      <div class="specs three-up">
-        <div><i data-icon="camera"></i><div><h3 data-zh="普通摄像头即可">One familiar camera</h3><p data-zh="手机或电脑均可，无需穿戴设备。">Use your phone or laptop, with no wearables.</p></div></div>
-        <div><i data-icon="activity"></i><div><h3 data-zh="实时关节追踪">Live joint tracking</h3><p data-zh="在设备端实时测量 10 处关节角度。">Measure 10 joint angles on your device.</p></div></div>
-        <div><i data-icon="shield"></i><div><h3 data-zh="一键疼痛停练">One-tap pain stop</h3><p data-zh="随时停止训练，留存记录供治疗师复核。">Pause and log discomfort for your therapist.</p></div></div>
-      </div>
-    </section>
 
-    <section id="story" class="section">
-      <div class="container">
-        <div class="split story-grid">
-          <div class="story-copy">
-            <h2 data-zh="离开诊室后，动作还做得对吗？">What happens between visits?</h2>
-            <div class="story-points">
-              <div><h3 data-zh="难以察觉动作偏差">Small changes go unnoticed</h3><p data-zh="跟练时看得见示范，却很难发现自己蹲得不够深，或判断膝盖是否向内偏移。">A demonstration shows a squat. It can’t tell you how far you lowered your hips or whether your knees drifted inward.</p></div>
-              <div><h3 data-zh="重复训练难坚持">Progress can be hard to see</h3><p data-zh="相同的动作一练就是几周。没有清晰的训练记录，很难知道自己坚持了多久。">The same exercises can fill weeks of recovery. Without a record, each session can feel like starting over.</p></div>
-              <div><h3 data-zh="复诊时只剩模糊的回忆">Details fade before the next visit</h3><p data-zh="哪一次开始不适、哪一天提前停练，这些细节往往比一句“练过了”更有用。">A therapist needs more than a total rep count. It helps to know when discomfort interrupted a session.</p></div>
-            </div>
-          </div>
-          <figure><img src="./shared/brand/why-us-rehab.jpg" width="1440" height="960" data-alt="story" alt="Glute bridge at home with a phone camera" loading="lazy"></figure>
-        </div>
-        <div id="stats-row" class="three-up"></div>
-      </div>
-    </section>
-
-    <section id="technology" class="section stone">
-      <div class="container">
-        <div class="section-head">
-          <h2 data-zh="一枚镜头，一套居家训练工具。">A home kit built around one camera.</h2>
-          <p data-zh="用现有设备即可开始。可选的 Pro 套装将广角 USB 摄像头与 USB-C 转接头分隔收纳，装入定制的 3D 打印 PETG 便携盒。">Start with your own device or use the Pro Home Kit. Its 3D-printed PETG case has separate compartments for a wide-angle USB camera and a USB-C adapter.</p>
-        </div>
-        <div class="split kit-grid">
-          <figure class="kit-gallery">
-            <div class="kit-image">
-              <img id="kit-photo" src="./shared/brand/hardware-kit-angle.jpg" width="1920" height="1440" alt="Pro Home Kit" loading="lazy">
-            </div>
-            <figcaption>
-              <strong data-zh="Pro 套装实拍">Pro Home Kit</strong>
-              <div role="group" data-label="views" class="view-switch">
-                <button type="button" data-view="angle" aria-pressed="true" data-zh="斜视图">Angle</button>
-                <button type="button" data-view="top" aria-pressed="false" data-zh="俯视图">Top view</button>
-              </div>
-            </figcaption>
-          </figure>
-          <ol class="steps">
-            <li><h3 data-zh="普通摄像头采集">Capture the movement</h3><p data-zh="按动作选择正面或侧面机位，让需要观察的关节清晰入镜。">Choose a front or side view and keep the relevant joints in frame.</p></li>
-            <li><h3 data-zh="分离患者与陪护，提取姿态">Identify the person exercising</h3><p data-zh="本地引擎区分患者与陪护。YOLO Pose 提取 17 个关键点，浏览器端的 MediaPipe 追踪 33 个关键点。">The local pipeline separates patients from caregivers. YOLO Pose extracts 17 keypoints. MediaPipe tracks 33 landmarks in the browser.</p></li>
-            <li><h3 data-zh="对齐角度，逐次比较">Compare each repetition</h3><p data-zh="本地引擎用 DTW 对齐动作节奏，用孪生 TCN 或 LSTM 比较序列，并检查幅度与膝关节轨迹。">DTW aligns movements at different speeds. Siamese TCN or LSTM models compare sequences alongside depth and knee-path checks.</p></li>
-            <li><h3 data-zh="端侧处理，随时停练">Keep the camera feed private</h3><p data-zh="实时画面留在浏览器内。感到不适时一键停练，并可导出匿名记录供治疗师复核。">Live video stays in your browser. Stop at any time and export a de-identified log for your therapist.</p></li>
-          </ol>
-        </div>
+        <h2 class="steps-title" data-zh="从画面到反馈，四步看懂。">How movement becomes feedback.</h2>
+        <ol class="steps">
+          <li>
+            <svg viewBox="0 0 240 128" aria-hidden="true">
+              <g class="faint"><path d="M8 64h224M120 2v124"/><circle cx="120" cy="64" r="58"/></g>
+              <path d="M39 42V28q0-9 9-9h19m106 0h19q9 0 9 9v14m0 44v14q0 9-9 9h-19m-106 0H48q-9 0-9-9V86"/>
+              <circle cx="120" cy="64" r="37"/><circle cx="120" cy="64" r="28"/><circle cx="120" cy="64" r="13"/>
+              <path d="M116 44a20 20 0 0 0-16 17"/><circle cx="183" cy="36" r="2.5" fill="currentColor"/>
+            </svg>
+            <h3 data-zh="摄像头采集">Frame the movement</h3>
+            <p data-zh="按示范选择正面或侧面机位。让需要观察的关节清晰入镜，普通摄像头就能记录动作。">Position your phone or laptop for a front or side view. Keep the joints shown in the guide in frame.</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 240 128" aria-hidden="true">
+              <g class="faint"><circle cx="171" cy="24" r="10"/><path d="m142 73 7-29 19-4 20 4 11 29m-50-29 5 30-1 35m35-65-7 30 4 35m-31-35h27"/></g>
+              <path d="M40 30V9h22m58 0h22v21m0 67v22h-22m-58 0H40V97" opacity=".6"/>
+              <circle cx="94" cy="25" r="10"/>
+              <path d="m58 73 8-19 10-13 33 2 11 14 14-11M76 41l3 31 26 1 4-30M79 72 67 91l-2 19m40-37 10 15 7 22"/>
+              <g fill="currentColor"><circle cx="76" cy="41" r="3"/><circle cx="109" cy="43" r="3"/><circle cx="79" cy="72" r="3"/><circle cx="105" cy="73" r="3"/><circle cx="67" cy="91" r="3"/><circle cx="115" cy="88" r="3"/></g>
+            </svg>
+            <h3 data-zh="区分患者与陪护">Focus on the patient</h3>
+            <p data-zh="本地引擎区分患者与陪护，用 YOLO Pose 提取 17 个关键点。浏览器端由 MediaPipe 追踪 33 个关键点。">The local engine separates patient and caregiver using 17 YOLO Pose keypoints. In the browser, MediaPipe tracks 33 landmarks.</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 240 128" aria-hidden="true">
+              <g class="faint"><path d="M10 23h220M10 63h220M10 103h220M40 6v116M80 6v116M120 6v116M160 6v116M200 6v116"/></g>
+              <path d="M8 92C38 92 39 26 63 26s25 54 49 54 25-62 49-62 33 77 71 77"/>
+              <path stroke-dasharray="4 6" opacity=".7" d="M8 104C49 104 49 44 77 44s24 57 46 57 28-68 54-68 23 70 55 70"/>
+              <circle cx="63" cy="26" r="4" fill="currentColor"/><circle cx="112" cy="80" r="4" fill="currentColor"/><circle cx="161" cy="18" r="4" fill="currentColor"/>
+            </svg>
+            <h3 data-zh="对齐节奏，逐次评分">Align and compare</h3>
+            <p data-zh="DTW 对齐快慢不同的动作序列，孪生 TCN 或 LSTM 评估相似度。逐次检查动作幅度和膝关节轨迹。">DTW aligns repetitions at different speeds. Siamese TCN or LSTM models score similarity, alongside checks for depth and knee drift.</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 240 128" aria-hidden="true">
+              <g class="faint"><circle cx="120" cy="64" r="60"/><circle cx="120" cy="64" r="49"/><path d="M5 64h53m124 0h53"/></g>
+              <rect x="92" y="51" width="56" height="47" rx="10"/>
+              <path d="M103 51v-8a17 17 0 1 1 34 0v8M120 75v9"/><circle cx="120" cy="70" r="5"/>
+            </svg>
+            <h3 data-zh="画面留在本机，疼痛一键停练">Stay private. Stop on tap.</h3>
+            <p data-zh="摄像头画面在浏览器内处理，视频零上传。感到不适可随时停练，自主导出匿名摘要供治疗师复核。">Video stays on your device. Stop with one tap if you feel discomfort and choose whether to share an anonymized summary.</p>
+          </li>
+        </ol>
         <div class="benchmark" id="benchmark">
-          <div>
-            <h3 data-zh="TCN 与双向 LSTM 基准测试">TCN vs. bidirectional LSTM</h3>
+          <div class="bench-results">
+            <h3 data-zh="TCN 与双向 LSTM 原型基准">TCN vs. Bi-LSTM benchmark</h3>
+            <div class="benchmark-callouts">
+              <div><strong id="bench-accuracy"></strong><span data-zh="TCN 序列对分类准确率">TCN pair classification accuracy</span></div>
+              <div><strong><span id="bench-latency"></span> <small>ms</small></strong><span data-zh="TCN 每对序列的 CPU 推理耗时">TCN CPU inference per pair</span></div>
+            </div>
             <p id="bench-note"></p>
+          </div>
+          <div class="bench-detail">
+            <button class="bench-chart" type="button" data-label="zoom">
+              <img src="./shared/demos/lstm_vs_tcn.png" alt="TCN and LSTM prototype benchmark" data-alt="bench" loading="lazy" width="2040" height="850">
+              <i data-icon="zoom"></i>
+            </button>
             <div id="bench-models"></div>
           </div>
-          <button class="bench-chart" type="button" data-label="zoom">
-            <img src="./shared/demos/lstm_vs_tcn.png" alt="TCN and LSTM prototype benchmark" data-alt="bench" loading="lazy" width="2040" height="850">
-          </button>
         </div>
       </div>
     </section>
 
-    <section class="section film" id="video" aria-labelledby="film-title">
+    <section class="section dark film" id="video" aria-labelledby="film-title">
       <div class="container">
+        <div class="section-head">
+          <h2 id="film-title" data-zh="两分钟，看懂一次训练。">A session in two minutes.</h2>
+          <span class="film-meta"><span id="film-format"></span> · 02:00</span>
+        </div>
         <div class="cinema-screen" id="cinema-screen">
           <div id="cinema-placeholder">
-            <img src="./shared/brand/film-cover.jpg" width="1024" height="576" alt="" loading="lazy">
-            <div class="film-copy">
-              <p data-zh="影片预告">Film preview</p>
-              <h2 id="film-title">Rehab<br>Motion Lab</h2>
-              <div class="film-meta">05:00 &nbsp;·&nbsp; 1080p &nbsp;·&nbsp; <span data-zh="康莱德创新影片">Conrad Innovation Film</span></div>
+            <img id="film-image" src="./shared/brand/film-cover.jpg" width="1024" height="576" alt="" loading="lazy">
+            <div class="film-copy" hidden><span></span><strong></strong></div>
+            <button type="button" id="film-play" class="play-toggle"></button>
+            <div class="film-timeline" hidden>
+              <time id="film-time">00:00</time>
+              <input type="range" min="0" value="0" max="120" step="1" data-label="scrub">
+              <time>02:00</time>
             </div>
           </div>
           <div id="cinema-embed" hidden></div>
@@ -135,67 +205,68 @@
       </div>
     </section>
 
-    <section id="demo" class="section">
+    <section id="demo" class="section stone" aria-labelledby="demo-title">
       <div class="container">
-        <div class="section-head">
-          <h2 data-zh="看清每一次动作。">Inside a movement report.</h2>
-          <p data-zh="切换三组真实引擎报告，查看动作幅度、膝关节轨迹与逐次偏差。实时跟练可在 H5 应用内开启。">Explore three recorded comparisons from our analysis engine. See how joint angles change and where individual reps differ from the reference.</p>
+        <div class="center-head">
+          <h2 id="demo-title"><span data-zh="实测动作数据。">Motion data.</span>
+            <span class="muted" data-zh="逐次看差异。">Rep by rep.</span></h2>
+          <p data-zh="切换三组实测报告，对照参考动作，查看关节角度和每次偏差。">Explore three recorded comparisons from the engine. See how each rep measures up to the reference.</p>
         </div>
         <div id="dash"></div>
         <div class="actions dash-actions">
-          <a class="btn" id="open-review" href="./app/#review"><span data-zh="在 H5 中复盘">Review in H5 App</span><i data-icon="upRight"></i></a>
-          <a class="plain-link" id="open-live" href="./app/#live"><span data-zh="试用实时追踪">Try live tracking</span><i data-icon="upRight"></i></a>
+          <a class="btn" id="open-review" href="./app/#review" data-zh="在 H5 中复盘">Review in H5 App</a>
+          <a class="plain-link" id="open-live" href="./app/#live" data-zh="试用实时追踪">Try live tracking</a>
         </div>
       </div>
     </section>
 
-    <section id="business" class="section stone">
-      <div class="container">
-        <div class="section-head">
-          <h2 data-zh="机构按年采购，家庭按需订阅。">Annual seats for teams. Monthly plans for home.</h2>
-          <p id="strategy"></p>
-        </div>
-        <div id="pricing-grid"></div>
-        <div class="comparison">
-          <h3 data-zh="康复服务对比">Compare approaches</h3>
-          <div id="matrix-scroll"></div>
-        </div>
+    <section id="business" class="section container" aria-labelledby="plans-title">
+      <div class="section-head">
+        <h2 id="plans-title"><span data-zh="机构按年采购。">Annual seats for teams.</span>
+          <span class="muted" data-zh="家庭按月订阅。">Monthly plans for home.</span></h2>
+        <p id="strategy"></p>
+      </div>
+      <div id="pricing-grid"></div>
+      <div class="comparison">
+        <h3 data-zh="康复服务对比">Compare approaches</h3>
+        <div id="matrix-scroll"></div>
       </div>
     </section>
 
-    <section id="team" class="section">
-      <div class="container split team-layout">
-        <div class="team-copy">
-          <h2 data-zh="项目团队">The team</h2>
+    <section id="team" class="section stone">
+      <div class="container team-layout">
+        <div>
+          <h2 data-zh="项目团队。">Meet the team.</h2>
           <div id="team-grid"></div>
         </div>
-        <figure><img src="./shared/brand/team-workshop.jpg" loading="lazy" width="1920" height="1440" alt="Rehab Motion Lab team planning the prototype at a whiteboard" data-alt="team"></figure>
+        <figure><img src="./shared/brand/team-workshop.jpg" loading="lazy" width="1920" height="1440" alt="Rehab Motion Lab team at a whiteboard" data-alt="team"></figure>
       </div>
     </section>
 
-    <section id="references" class="section">
+    <section id="references" class="stone">
       <div class="container references-layout">
         <div>
-          <h2 data-zh="研究文献">References</h2>
+          <h2 data-zh="研究文献。">References.</h2>
           <p data-zh="六篇文献涵盖单目姿态估计、动作评分、序列建模与青少年运动损伤。">Six sources on pose estimation, movement assessment, sequence modeling and youth sports injuries.</p>
         </div>
         <div id="ref-list"></div>
       </div>
     </section>
   </main>
-  <footer class="site-footer">
+  <footer class="site-footer stone">
     <div class="container">
+      <div class="footnotes">
+        <p data-zh="1. 美国青少年下肢运动损伤急诊与膝损伤数据来自 2015–2024 年 NEISS 估算。年度青少年运动损伤数据来自约翰霍普金斯，两者统计范围不同。">1. Lower-body and knee injury emergency visits are NEISS estimates for 2015–2024. The annual youth sports injury figure from Johns Hopkins covers a different population and time period.</p>
+        <p id="footer-safety"></p>
+      </div>
       <div class="footer-row">
-        <a class="brand" href="#top"><img src="./shared/brand/apple-touch-icon.png" alt="" width="42" height="42">Rehab Motion Lab</a>
+        <a href="#top">Rehab Motion Lab</a>
         <nav>
           <a href="./app/" data-zh="打开 H5 应用">Launch H5 App</a>
           <a href="./docs/ARCHITECTURE.md" data-zh="架构说明">Architecture</a>
           <a href="#references" data-zh="研究文献">References</a>
           <a href="#top" data-zh="返回顶部 ↑">Back to top ↑</a>
         </nav>
-      </div>
-      <div class="footer-row footer-fine">
-        <p id="footer-safety"></p>
         <span data-zh="康莱德挑战赛 · 健康与营养">Conrad Challenge · Health &amp; Nutrition</span>
       </div>
     </div>

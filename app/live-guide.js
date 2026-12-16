@@ -105,7 +105,7 @@
     ctx.save();
     ctx.beginPath();
     ctx.arc(vertex.x, vertex.y, radius, a1, a1 + diff, diff < 0);
-    ctx.strokeStyle = 'rgba(22, 59, 47, 0.35)';
+    ctx.strokeStyle = 'rgba(20, 108, 67, 0.35)';
     ctx.lineWidth = 2;
     ctx.stroke();
 
@@ -113,11 +113,11 @@
     ctx.moveTo(vertex.x, vertex.y);
     ctx.arc(vertex.x, vertex.y, radius, a1, a1 + diff, diff < 0);
     ctx.closePath();
-    ctx.fillStyle = 'rgba(22, 59, 47, 0.09)';
+    ctx.fillStyle = 'rgba(20, 108, 67, 0.09)';
     ctx.fill();
 
     const mid = a1 + diff * 0.5;
-    ctx.fillStyle = '#163B2F';
+    ctx.fillStyle = '#146C43';
     ctx.font = '600 11px Inter, "Noto Sans SC", sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
@@ -146,11 +146,11 @@
     const lh = rect.height || 220;
     const { ctx, w, h } = setupHiDPI(canvas, lw, lh);
 
-    ctx.fillStyle = '#F5F4F0';
+    ctx.fillStyle = '#F5F5F7';
     ctx.fillRect(0, 0, w, h);
 
     // Subtle clinical grid hairline
-    ctx.strokeStyle = 'rgba(17, 22, 20, 0.05)';
+    ctx.strokeStyle = 'rgba(29, 29, 31, 0.05)';
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(0, h * 0.84);
@@ -165,10 +165,10 @@
       pts.forEach((p, i) => {
         ctx.beginPath();
         ctx.arc(p.x, p.y, i === activeIdx ? 5.2 * scale : 3.6 * scale, 0, Math.PI * 2);
-        ctx.fillStyle = i === activeIdx ? '#163B2F' : '#FFFFFF';
+        ctx.fillStyle = i === activeIdx ? '#146C43' : '#FFFFFF';
         ctx.fill();
         ctx.lineWidth = i === activeIdx ? 2 : 1.6;
-        ctx.strokeStyle = i === activeIdx ? '#163B2F' : '#121715';
+        ctx.strokeStyle = i === activeIdx ? '#146C43' : '#1D1D1F';
         ctx.stroke();
       });
     };
@@ -176,10 +176,10 @@
     const drawHead = (hx, hy) => {
       ctx.beginPath();
       ctx.arc(hx, hy, 11 * scale, 0, Math.PI * 2);
-      ctx.fillStyle = '#FAF9F6';
+      ctx.fillStyle = '#F5F5F7';
       ctx.fill();
       ctx.lineWidth = 2.6 * scale;
-      ctx.strokeStyle = '#121715';
+      ctx.strokeStyle = '#1D1D1F';
       ctx.stroke();
     };
 
@@ -214,8 +214,8 @@
         y: (shoulder.y + hand.y) * 0.52 + 6 * scale,
       };
 
-      drawLimbChain(ctx, [toe, ankle, knee, hip, shoulder], '#121715', 3.6 * scale);
-      drawLimbChain(ctx, [shoulder, elbow, hand], '#55605A', 2.8 * scale);
+      drawLimbChain(ctx, [toe, ankle, knee, hip, shoulder], '#1D1D1F', 3.6 * scale);
+      drawLimbChain(ctx, [shoulder, elbow, hand], '#6E6E73', 2.8 * scale);
       drawHead(shoulder.x + Math.sin(torsoTilt) * 14 * scale, shoulder.y - Math.cos(torsoTilt) * 16 * scale);
       drawJointArc(ctx, knee, hip, ankle, angleDeg, 20 * scale);
       drawJointDots([ankle, knee, hip, shoulder], 1);
@@ -227,7 +227,7 @@
       const seatY = floorY - 40 * scale;
       // Minimalist chair guide
       ctx.save();
-      ctx.strokeStyle = 'rgba(17, 22, 20, 0.22)';
+      ctx.strokeStyle = 'rgba(29, 29, 31, 0.22)';
       ctx.lineWidth = 2 * scale;
       ctx.beginPath();
       ctx.moveTo(chairX - 18 * scale, seatY - 36 * scale);
@@ -265,8 +265,8 @@
         x: shoulder.x + (26 * (1 - u) + 10) * scale,
         y: shoulder.y + (26 + 10 * u) * scale,
       };
-      drawLimbChain(ctx, [toe, ankle, knee, hip, shoulder], '#121715', 3.6 * scale);
-      drawLimbChain(ctx, [shoulder, hand], '#55605A', 2.8 * scale);
+      drawLimbChain(ctx, [toe, ankle, knee, hip, shoulder], '#1D1D1F', 3.6 * scale);
+      drawLimbChain(ctx, [shoulder, hand], '#6E6E73', 2.8 * scale);
       drawHead(shoulder.x + Math.sin(torsoTilt) * 13 * scale, shoulder.y - Math.cos(torsoTilt) * 16 * scale);
       drawJointArc(ctx, knee, hip, ankle, angleDeg, 20 * scale);
       drawJointDots([ankle, knee, hip, shoulder], 1);
@@ -276,7 +276,7 @@
     if (exerciseId === 'glute_bridge') {
       // Exercise mat line
       ctx.save();
-      ctx.strokeStyle = 'rgba(22, 59, 47, 0.22)';
+      ctx.strokeStyle = 'rgba(20, 108, 67, 0.22)';
       ctx.lineWidth = 4 * scale;
       ctx.lineCap = 'round';
       ctx.beginPath();
@@ -296,8 +296,8 @@
         y: shoulder.y - Math.sin(bridgeAngle) * torsoLen,
       };
       const hand = { x: hip.x + 12 * scale, y: floorY - 3 * scale };
-      drawLimbChain(ctx, [shoulder, hip, knee, ankle], '#121715', 3.6 * scale);
-      drawLimbChain(ctx, [shoulder, hand], '#55605A', 2.6 * scale);
+      drawLimbChain(ctx, [shoulder, hip, knee, ankle], '#1D1D1F', 3.6 * scale);
+      drawLimbChain(ctx, [shoulder, hand], '#6E6E73', 2.6 * scale);
       drawHead(shoulder.x - 18 * scale, shoulder.y - 4 * scale);
       drawJointArc(ctx, hip, shoulder, knee, angleDeg, 20 * scale);
       drawJointDots([shoulder, hip, knee, ankle], 1);
@@ -307,7 +307,7 @@
     // wrist_extension: forearm supported on table edge, curling distal hand up
     const tableY = floorY - 22 * scale;
     ctx.save();
-    ctx.strokeStyle = 'rgba(17, 22, 20, 0.18)';
+      ctx.strokeStyle = 'rgba(29, 29, 31, 0.18)';
     ctx.lineWidth = 2 * scale;
     ctx.beginPath();
     ctx.moveTo(cx - 105 * scale, tableY);
@@ -327,7 +327,7 @@
       x: wrist.x + Math.cos(handTheta) * handLen,
       y: wrist.y + Math.sin(handTheta) * handLen,
     };
-    drawLimbChain(ctx, [shoulder, elbow, wrist, finger], '#121715', 4 * scale);
+    drawLimbChain(ctx, [shoulder, elbow, wrist, finger], '#1D1D1F', 4 * scale);
     drawJointArc(ctx, wrist, elbow, finger, angleDeg, 22 * scale);
     drawJointDots([shoulder, elbow, wrist, finger], 2);
   }
@@ -373,7 +373,7 @@
 
     // Titles
     ctx.font = '500 11px Inter, "Noto Sans SC", sans-serif';
-    ctx.fillStyle = '#55605A';
+    ctx.fillStyle = '#6E6E73';
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
     ctx.fillText(copy.upperTitle, padL, topTitleY);
@@ -385,24 +385,24 @@
     ctx.textAlign = 'right';
     upperTicks.forEach(deg => {
       const y = mapUpperY(deg);
-      ctx.strokeStyle = 'rgba(17, 22, 20, 0.06)';
+      ctx.strokeStyle = 'rgba(29, 29, 31, 0.06)';
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(padL, y);
       ctx.lineTo(padL + plotW, y);
       ctx.stroke();
-      ctx.fillStyle = '#8A948E';
+      ctx.fillStyle = '#86868B';
       ctx.fillText(`${deg}°`, padL - 6, y);
     });
 
     // Lower tolerance corridor (+-10 deg) & zero baseline
     const yPlus10 = mapLowerY(10);
     const yMinus10 = mapLowerY(-10);
-    ctx.fillStyle = 'rgba(22, 59, 47, 0.06)';
+    ctx.fillStyle = 'rgba(20, 108, 67, 0.06)';
     ctx.fillRect(padL, yPlus10, plotW, yMinus10 - yPlus10);
 
     const zeroY = mapLowerY(0);
-    ctx.strokeStyle = 'rgba(17, 22, 20, 0.22)';
+    ctx.strokeStyle = 'rgba(29, 29, 31, 0.22)';
     ctx.setLineDash([3, 3]);
     ctx.beginPath();
     ctx.moveTo(padL, zeroY);
@@ -412,7 +412,7 @@
 
     [30, 0, -30].forEach(d => {
       const y = mapLowerY(d);
-      ctx.fillStyle = '#8A948E';
+      ctx.fillStyle = '#86868B';
       ctx.textAlign = 'right';
       ctx.fillText(d > 0 ? `+${d}°` : `${d}°`, padL - 6, y);
     });
@@ -446,7 +446,7 @@
 
       // Reference dashed curve
       ctx.save();
-      ctx.strokeStyle = '#163B2F';
+      ctx.strokeStyle = '#146C43';
       ctx.lineWidth = 2;
       ctx.setLineDash([5, 4]);
       ctx.beginPath();
@@ -461,7 +461,7 @@
 
       // User solid curve (breaks cleanly across null gaps)
       ctx.save();
-      ctx.strokeStyle = '#B65A32';
+      ctx.strokeStyle = '#C85A32';
       ctx.lineWidth = 2.4;
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
@@ -493,7 +493,7 @@
         const d1 = prev.user - prev.ref;
         const d2 = curr.user - curr.ref;
         const out = Math.abs((d1 + d2) * 0.5) > 12;
-        ctx.strokeStyle = out ? '#B65A32' : '#163B2F';
+        ctx.strokeStyle = out ? '#C85A32' : '#146C43';
         ctx.beginPath();
         ctx.moveTo(mapX(prev.t), mapLowerY(d1));
         ctx.lineTo(mapX(curr.t), mapLowerY(d2));
@@ -504,7 +504,7 @@
 
     const hasUser = visible.some(s => s.user != null);
     if (showWaitingMessage && !hasUser) {
-      ctx.fillStyle = 'rgba(85, 96, 90, 0.85)';
+      ctx.fillStyle = 'rgba(110, 110, 115, 0.85)';
       ctx.font = '400 12px Inter, "Noto Sans SC", sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText(copy.waiting, padL + plotW * 0.5, botY0 + botH * 0.5 + 1);
