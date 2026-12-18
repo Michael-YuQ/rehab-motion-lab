@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#FFFFFF">
-  <meta name="description" content="Rehab Motion Lab turns a familiar camera into a home exercise companion. Track movement, compare joint angles and share a training summary with your therapist.">
-  <title>Rehab Motion Lab · Home rehabilitation</title>
+  <meta name="description" content="An AI home rehab coach for lower-limb and wrist exercises. Track reps with a phone or laptop camera and share a weekly report with your therapist. Video stays on your device.">
+  <title>Rehab Motion Lab · AI Home Rehab Coach</title>
   <link rel="icon" href="./shared/brand/favicon-32.png" type="image/png">
   <link rel="apple-touch-icon" href="./shared/brand/apple-touch-icon.png">
   <link rel="preload" as="font" href="./shared/brand/fonts/inter-latin.woff2" type="font/woff2" crossorigin>
@@ -24,6 +24,7 @@
       <a class="brand" href="#top">Rehab Motion Lab</a>
       <nav class="site-nav" id="primary-nav" data-label="nav">
         <a href="#highlights" data-zh="亮点">Highlights</a>
+        <a href="#story" data-zh="康复流程">Workflow</a>
         <a href="#technology" data-zh="硬件与技术">Technology</a>
         <a href="#video" data-zh="影片">Film</a>
         <a href="#demo" data-zh="实测数据">Motion data</a>
@@ -40,17 +41,31 @@
   <main id="main-content">
     <section class="container hero" aria-labelledby="hero-title">
       <p class="hero-kicker" data-zh="康莱德创新挑战赛 · 健康与营养赛道">CONRAD CHALLENGE · HEALTH &amp; NUTRITION</p>
-      <h1 id="hero-title"><span data-zh="居家康复，">Rehab at home.</span><span data-zh="精准入微。">Precision in view.</span></h1>
-      <p class="hero-lead"><span data-zh="用手机或电脑摄像头，实时追踪 10 处关节角度。">Track 10 joint angles with your phone or laptop camera.</span>
-        <span data-zh="跟着示范练习，和治疗师一起回顾每次进展。">Follow the guide and share your progress with your therapist.</span></p>
+      <h1 id="hero-title"><span data-zh="AI 居家康复教练。">AI Home Rehab Coach.</span>
+        <span data-zh="一台普通摄像头即可开练。">Using Only Your Camera.</span></h1>
+      <p class="hero-lead" data-zh="专为下肢运动损伤与术后居家康复打造。打开浏览器即可本地追踪 10 处关节，动态火柴人带练并逐次揪出下蹲偏浅与膝内扣，疼时一键停练，并生成治疗师 30 秒看完的周报——免穿戴、原始视频零上传。">Built for lower-limb and wrist recovery between clinic visits. Browser-based tracking counts reps, flags shallow squats and inward knees with an animated stick-figure guide, stops on pain, and generates a 30-second therapist weekly report—with zero wearables or cloud video upload.</p>
       <div class="actions">
         <a class="btn" href="./app/" data-zh="开始体验 H5 应用">Try the H5 App</a>
-        <a class="plain-link" href="#demo" data-zh="查看实测数据">Explore the data</a>
+        <a class="plain-link" id="hero-plans" href="#business">View plans</a>
       </div>
-      <p class="hero-note" data-zh="康复训练辅助原型，不提供医疗诊断。">An exercise support prototype. For non-diagnostic use only.</p>
+      <p class="hero-note" data-zh="康复训练辅助原型，不提供医疗诊断。疼痛时请主动按下停练键。">For exercise support only. This prototype cannot diagnose injuries. Tap Pain / Stop if you feel pain.</p>
       <figure class="hero-media">
         <img src="./shared/brand/hero-comparison.png" width="1536" height="1024" fetchpriority="high" data-alt="hero" alt="Reference and recorded knee extensions with a joint angle chart">
       </figure>
+      <ul class="three-up at-a-glance" id="at-a-glance" data-label="glance">
+        <li>
+          <h3><span class="number">01</span><span data-zh="服务对象">Who it’s for</span></h3>
+          <p data-zh="居家康复的运动伤/术后患者 · 私立康复诊所与校队">Youth &amp; post-op patients at home · Private rehab clinics &amp; school teams</p>
+        </li>
+        <li>
+          <h3><span class="number">02</span><span data-zh="解决痛点">What it solves</span></h3>
+          <p data-zh="离院盲练易膝内扣二次损伤 · 两周弃练 · 复诊全靠口述">Blind reps risking knee valgus reinjury · 2-week dropout · Memory-only checkups</p>
+        </li>
+        <li>
+          <h3><span class="number">03</span><span data-zh="实现方式">How it runs</span></h3>
+          <p data-zh="浏览器本地实时带练 + 离线深度复盘 + 可选 $59.9 广角镜头盒">Browser-local MediaPipe live coach + offline YOLO/TCN/DTW review + optional $59.9 wide-angle kit</p>
+        </li>
+      </ul>
     </section>
 
     <section id="highlights" class="section stone" aria-labelledby="highlights-title">
@@ -60,23 +75,23 @@
       </div>
       <div class="highlight-track" id="highlight-track" tabindex="0" role="group" aria-labelledby="highlights-title">
         <article class="highlight-card">
-          <h3><strong data-zh="一台普通摄像头。">One everyday camera.</strong>
-            <span data-zh="实时追踪 10 处关节。">Ten joints tracked in real time.</span></h3>
+          <h3><strong data-zh="无需穿戴传感器。">No wearables to strap on.</strong>
+            <span><span data-zh="手机或电脑普通摄像头，">Any laptop or phone camera </span><span data-zh="浏览器本地追踪 10 处关节。">tracks 10 joints locally in your browser.</span></span></h3>
           <img src="./shared/brand/film-cover.jpg" alt="" loading="lazy" width="1024" height="576">
         </article>
         <article class="highlight-card">
-          <h3><strong data-zh="跟着动态火柴人练。">Follow the animated guide.</strong>
-            <span data-zh="上下两条曲线，实时看清动作偏差。">Two live charts show how your movement compares.</span></h3>
+          <h3><strong data-zh="不再盲练猜动作。">Never guess if your form is right.</strong>
+            <span data-zh="动态火柴人带练 + 0–100 实时评分 + 上下双曲线看清差异。">Follow the animated stick-figure coach with live 0–100 scoring and dual angle-difference curves.</span></h3>
           <img src="./shared/brand/hero-comparison.png" alt="" loading="lazy" width="1536" height="1024">
         </article>
         <article class="highlight-card">
-          <h3><strong data-zh="广角镜头，轻松带走。">A wider view, packed to go.</strong>
-            <span data-zh="定制 3D 打印 PETG 便携套件。">A custom 3D-printed PETG case for the wide-angle kit.</span></h3>
+          <h3><strong><span data-zh="房间小">Small room? </span><span data-zh="怕拍不全？">Wide-angle ready.</span></strong>
+            <span data-zh="可选 $59.9 广角镜头 + 3D 打印 PETG 双隔间便携盒。">Optional $59.9 Pro kit packs a wide-angle USB camera and adapter into a 3D-printed PETG case.</span></h3>
           <img src="./shared/brand/hardware-kit-angle.jpg" alt="" loading="lazy" width="1920" height="1440">
         </article>
         <article class="highlight-card">
-          <h3><strong data-zh="感到疼痛，一键停练。">One tap to stop for pain.</strong>
-            <span data-zh="把停练记录和训练周报一起交给治疗师。">Share the details in your weekly therapist report.</span></h3>
+          <h3><strong data-zh="疼痛随时停，治疗师看得见。">Safety stops stay with your clinician.</strong>
+            <span data-zh="一键疼痛停练并留存时间戳，汇总成 30 秒复诊周报。">One-tap Pain / Stop halts training and adds timestamped logs to a 30-second weekly clinic summary.</span></h3>
           <img src="./shared/brand/why-us-rehab.jpg" alt="" loading="lazy" width="1440" height="960">
         </article>
       </div>
@@ -89,10 +104,24 @@
     </section>
 
     <section id="story" class="section container" aria-labelledby="story-title">
-      <h2 id="story-title"><span data-zh="离开诊室，回到家。">Between visits.</span>
-        <span class="muted" data-zh="每一次练习，都值得看清。">Every rep matters.</span></h2>
-      <p class="intro"><strong data-zh="最后一次深蹲，和第一次一样深吗？">Was the last squat as deep as the first?</strong>
-        <span data-zh="从关节角度到哪一次感到不适，记录下这些细节，下次复诊就不必全靠回忆。">A record of joint angles and moments of discomfort gives you and your therapist specific details to discuss.</span></p>
+      <h2 id="story-title"><span data-zh="诊室面诊只有一小时。">Clinic visits last an hour.</span>
+        <span class="muted" data-zh="真正的康复发生在家里。">Recovery happens at home.</span></h2>
+      <p class="intro"><strong data-zh="独自练习，很难察觉膝盖正在内扣。">It’s hard to spot your knees caving in when you train alone.</strong>
+        <span data-zh="动作一遍遍重复，两周就可能失去动力。等到复诊，练了几次、哪次疼，只能靠回忆。">Repetitive drills can lose their appeal within two weeks. At the next visit, you have to remember how often you trained and which reps hurt.</span></p>
+      <ol class="three-up workflow" id="workflow" data-label="workflow">
+        <li>
+          <h3><span class="number">01</span><span data-zh="分配">Assign</span></h3>
+          <p data-zh="诊所或校队分配可轮换席位，指定训练动作。">The clinic or team assigns a reusable seat and selects target exercises.</p>
+        </li>
+        <li>
+          <h3><span class="number">02</span><span data-zh="跟练">Train</span></h3>
+          <p data-zh="患者在家跟着火柴人练，按角度提示纠偏，疼时一键停练。">At home, the patient follows the live guide, checks angle alerts and taps Pain / Stop if needed.</p>
+        </li>
+        <li>
+          <h3><span class="number">03</span><span data-zh="复盘">Review</span></h3>
+          <p data-zh="患者分享脱敏周报，治疗师复诊前用 30 秒看清角度趋势与停练记录。">In 30 seconds, the therapist reviews angle trends and pain stops in a de-identified weekly summary.</p>
+        </li>
+      </ol>
       <div id="stats-row" class="three-up"></div>
       <figure class="story-photo"><img src="./shared/brand/why-us-rehab.jpg" width="1440" height="960" data-alt="story" alt="Glute bridge at home with a phone camera" loading="lazy"></figure>
     </section>
@@ -100,9 +129,9 @@
     <section id="technology" class="section dark" aria-labelledby="kit-title">
       <div class="container">
         <div class="center-head">
-          <p class="eyebrow" data-zh="Pro 居家套装">Pro Home Kit</p>
-          <h2 id="kit-title"><span data-zh="软硬一体。">Camera and software.</span>
-            <span class="muted" data-zh="专为居家训练打造。">At home together.</span></h2>
+          <p class="eyebrow" data-zh="Pro 居家套装 · $59.9">Pro Home Kit · $59.9</p>
+          <h2 id="kit-title"><span data-zh="为真实客厅与卧室而造。">Built for real living rooms.</span>
+            <span class="muted" data-zh="广角视野配合本地 AI 评估。">Hardware view meets local AI.</span></h2>
         </div>
         <figure class="kit-gallery">
           <div class="kit-image">
@@ -110,15 +139,15 @@
           </div>
           <figcaption>
             <div role="group" data-label="views" class="view-switch">
-              <button type="button" data-view="angle" aria-pressed="true" data-zh="斜视图">Angle</button>
+              <button type="button" data-view="angle" aria-pressed="true" data-zh="斜视图">Angled</button>
               <button type="button" data-view="top" aria-pressed="false" data-zh="俯视图">Top view</button>
             </div>
-            <p class="intro"><strong data-zh="用手边的设备就能开始。">Start with your own camera.</strong>
-              <span data-zh="需要更宽的视野时，选配 Pro 广角 USB 摄像头。定制的 3D 打印 PETG 盒为镜头和 USB-C 转接头分别留了位置。">For a wider view, the optional Pro kit pairs a USB webcam with a USB-C adapter. Each has its own compartment in a custom 3D-printed PETG case.</span></p>
+            <p class="intro"><strong data-zh="笔记本镜头视野窄，小房间里很难拍全身。">A laptop camera can cut off your feet in a small room.</strong>
+              <span data-zh="Pro Home Kit（$59.9）可一次性选购。广角 USB 摄像头让全身入镜，3D 打印 PETG 双隔间盒把镜头与 USB-C 转接头分开收好。">The optional Pro Home Kit ($59.9) is a one-time purchase. Its wide-angle USB camera brings your whole body into view. A 3D-printed PETG case keeps the camera and USB-C adapter in separate compartments.</span></p>
           </figcaption>
         </figure>
 
-        <h2 class="steps-title" data-zh="从画面到反馈，四步看懂。">How movement becomes feedback.</h2>
+        <h2 class="steps-title" data-zh="本地 AI 如何评估动作。">How local AI checks your form.</h2>
         <ol class="steps">
           <li>
             <svg viewBox="0 0 240 128" aria-hidden="true">
@@ -127,8 +156,8 @@
               <circle cx="120" cy="64" r="37"/><circle cx="120" cy="64" r="28"/><circle cx="120" cy="64" r="13"/>
               <path d="M116 44a20 20 0 0 0-16 17"/><circle cx="183" cy="36" r="2.5" fill="currentColor"/>
             </svg>
-            <h3 data-zh="摄像头采集">Frame the movement</h3>
-            <p data-zh="按示范选择正面或侧面机位。让需要观察的关节清晰入镜，普通摄像头就能记录动作。">Position your phone or laptop for a front or side view. Keep the joints shown in the guide in frame.</p>
+            <h3 data-zh="浏览器实时追踪">Track live in your browser</h3>
+            <p data-zh="按示范选择正面或侧面机位。MediaPipe 在浏览器本地识别 33 个关键点，追踪 10 处关节角度，边练边计次。">Set your camera to the front or side as shown in the guide. MediaPipe identifies 33 landmarks locally to track 10 joint angles and count reps.</p>
           </li>
           <li>
             <svg viewBox="0 0 240 128" aria-hidden="true">
@@ -139,7 +168,7 @@
               <g fill="currentColor"><circle cx="76" cy="41" r="3"/><circle cx="109" cy="43" r="3"/><circle cx="79" cy="72" r="3"/><circle cx="105" cy="73" r="3"/><circle cx="67" cy="91" r="3"/><circle cx="115" cy="88" r="3"/></g>
             </svg>
             <h3 data-zh="区分患者与陪护">Focus on the patient</h3>
-            <p data-zh="本地引擎区分患者与陪护，用 YOLO Pose 提取 17 个关键点。浏览器端由 MediaPipe 追踪 33 个关键点。">The local engine separates patient and caregiver using 17 YOLO Pose keypoints. In the browser, MediaPipe tracks 33 landmarks.</p>
+            <p data-zh="家人走过镜头，骨架可能跟错人。离线引擎用 YOLO Pose 提取 17 个关键点，再由分类器排除旁人。关键关节持续被遮挡的片段不予评分。">A family member walking past can confuse tracking. For offline review, YOLO Pose extracts 17 keypoints and a classifier filters out bystanders. The engine skips scoring when key joints stay hidden.</p>
           </li>
           <li>
             <svg viewBox="0 0 240 128" aria-hidden="true">
@@ -149,7 +178,7 @@
               <circle cx="63" cy="26" r="4" fill="currentColor"/><circle cx="112" cy="80" r="4" fill="currentColor"/><circle cx="161" cy="18" r="4" fill="currentColor"/>
             </svg>
             <h3 data-zh="对齐节奏，逐次评分">Align and compare</h3>
-            <p data-zh="DTW 对齐快慢不同的动作序列，孪生 TCN 或 LSTM 评估相似度。逐次检查动作幅度和膝关节轨迹。">DTW aligns repetitions at different speeds. Siamese TCN or LSTM models score similarity, alongside checks for depth and knee drift.</p>
+            <p data-zh="离线复盘时，DTW 对齐快慢不同的动作，孪生 TCN 或 LSTM 评估相似度。逐次对照参考深度，分别检查左右膝是否内扣。">DTW aligns slow and fast movements. Siamese TCN or LSTM models score similarity. The offline engine checks each squat for shallow depth and inward drift of either knee.</p>
           </li>
           <li>
             <svg viewBox="0 0 240 128" aria-hidden="true">
@@ -158,7 +187,7 @@
               <path d="M103 51v-8a17 17 0 1 1 34 0v8M120 75v9"/><circle cx="120" cy="70" r="5"/>
             </svg>
             <h3 data-zh="画面留在本机，疼痛一键停练">Stay private. Stop on tap.</h3>
-            <p data-zh="摄像头画面在浏览器内处理，视频零上传。感到不适可随时停练，自主导出匿名摘要供治疗师复核。">Video stays on your device. Stop with one tap if you feel discomfort and choose whether to share an anonymized summary.</p>
+            <p data-zh="视频始终留在本机。在 H5 中，疼痛时一键停练，确认后记下时间。你可以在治疗师视图导出脱敏摘要，自主决定何时分享。">Video stays on your device. In the H5 App, tap Pain / Stop to halt training, then confirm to log the time. Export a de-identified summary from the therapist view when you’re ready to share it.</p>
           </li>
         </ol>
         <div class="benchmark" id="benchmark">
@@ -184,8 +213,11 @@
     <section class="section dark film" id="video" aria-labelledby="film-title">
       <div class="container">
         <div class="section-head">
-          <h2 id="film-title" data-zh="两分钟，看懂一次训练。">A session in two minutes.</h2>
-          <span class="film-meta"><span id="film-format"></span> · 02:00</span>
+          <div>
+            <p class="eyebrow" data-zh="康莱德挑战赛 · 3–5 分钟">Conrad Challenge · 3–5 min</p>
+            <h2 id="film-title" data-zh="康莱德路演与实机演示影片。">Innovation pitch film.</h2>
+          </div>
+          <span class="film-meta"><span id="film-format"></span> · <time datetime="PT3M30S">03:30</time></span>
         </div>
         <div class="cinema-screen" id="cinema-screen">
           <div id="cinema-placeholder">
@@ -194,8 +226,8 @@
             <button type="button" id="film-play" class="play-toggle"></button>
             <div class="film-timeline" hidden>
               <time id="film-time">00:00</time>
-              <input type="range" min="0" value="0" max="120" step="1" data-label="scrub">
-              <time>02:00</time>
+              <input type="range" min="0" value="0" max="210" step="1" data-label="scrub">
+              <time>03:30</time>
             </div>
           </div>
           <div id="cinema-embed" hidden></div>
@@ -210,12 +242,13 @@
         <div class="center-head">
           <h2 id="demo-title"><span data-zh="实测动作数据。">Motion data.</span>
             <span class="muted" data-zh="逐次看差异。">Rep by rep.</span></h2>
-          <p data-zh="切换三组实测报告，对照参考动作，查看关节角度和每次偏差。">Explore three recorded comparisons from the engine. See how each rep measures up to the reference.</p>
+          <p class="demo-lead"><strong data-zh="以下三组实测报告均来自 Python 离线引擎（YOLO Pose、TCN、LSTM 与 DTW）。">Real results from our offline Python engine (YOLO Pose, TCN, LSTM and DTW).</strong>
+            <span id="case-finding" aria-live="polite"></span></p>
+          <a class="plain-link" id="open-live" href="./app/#live" data-zh="在 H5 应用中试用实时追踪">Try live tracking in the H5 App</a>
         </div>
         <div id="dash"></div>
         <div class="actions dash-actions">
           <a class="btn" id="open-review" href="./app/#review" data-zh="在 H5 中复盘">Review in H5 App</a>
-          <a class="plain-link" id="open-live" href="./app/#live" data-zh="试用实时追踪">Try live tracking</a>
         </div>
       </div>
     </section>
@@ -233,10 +266,12 @@
       </div>
     </section>
 
-    <section id="team" class="section stone">
+    <section id="team" class="section stone" aria-labelledby="team-title">
       <div class="container team-layout">
         <div>
-          <h2 data-zh="项目团队。">Meet the team.</h2>
+          <p class="eyebrow">Team RehabQuest</p>
+          <h2 id="team-title" data-zh="项目团队。">Meet the team.</h2>
+          <p class="mission" data-zh="Team RehabQuest 由五名高中生创立，用人人买得起、视频不上云的居家动作指导，辅助而非替代专业治疗师。">Five high-school students building accessible, privacy-first home rehab guidance that complements clinicians without ever replacing them.</p>
           <div id="team-grid"></div>
         </div>
         <figure><img src="./shared/brand/team-workshop.jpg" loading="lazy" width="1920" height="1440" alt="Rehab Motion Lab team at a whiteboard" data-alt="team"></figure>
@@ -247,7 +282,7 @@
       <div class="container references-layout">
         <div>
           <h2 data-zh="研究文献。">References.</h2>
-          <p data-zh="六篇文献涵盖单目姿态估计、动作评分、序列建模与青少年运动损伤。">Six sources on pose estimation, movement assessment, sequence modeling and youth sports injuries.</p>
+          <p data-zh="八项已核验来源，涵盖姿态估计、动作评分、序列建模、青少年运动损伤与中国康复市场。">Eight verified sources on pose estimation, movement assessment, sequence modeling, youth sports injuries and the rehab market in China.</p>
         </div>
         <div id="ref-list"></div>
       </div>
@@ -256,7 +291,9 @@
   <footer class="site-footer stone">
     <div class="container">
       <div class="footnotes">
-        <p data-zh="1. 美国青少年下肢运动损伤急诊与膝损伤数据来自 2015–2024 年 NEISS 估算。年度青少年运动损伤数据来自约翰霍普金斯，两者统计范围不同。">1. Lower-body and knee injury emergency visits are NEISS estimates for 2015–2024. The annual youth sports injury figure from Johns Hopkins covers a different population and time period.</p>
+        <p><span data-zh="1. NEISS 统计的是 2015–2024 年美国青少年下肢运动损伤急诊十年估算总人次，其中包含膝损伤。">1. NEISS estimates total U.S. youth lower-body sports injury emergency visits over ten years (2015–2024), including knee injuries.</span>
+          <a href="https://www.hopkinsmedicine.org/health/conditions-and-diseases/sports-injuries/sports-injury-statistics" rel="noopener noreferrer" target="_blank" data-zh="约翰霍普金斯">Johns Hopkins</a>
+          <span data-zh="统计的是全美每年发生的青少年运动损伤，二者口径不同。">reports sports injuries among U.S. children and teens each year across all body regions.</span></p>
         <p id="footer-safety"></p>
       </div>
       <div class="footer-row">

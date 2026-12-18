@@ -20,7 +20,7 @@ html { scroll-padding-top: 52px; scroll-behavior: smooth }
 h2 { font-size: clamp(44px, 4vw, 60px) }
 h3 { font-size: clamp(24px, 2.3vw, 34px); line-height: 1.16; letter-spacing: -.032em }
 h2 .muted { color: var(--secondary) }
-h2 > span, .hero-lead span { display: block }
+h2 > span { display: block }
 .section-head, .actions { display: flex; align-items: center; justify-content: space-between; gap: 24px }
 .section-head { margin-bottom: clamp(36px, 4vw, 58px); align-items: baseline }
 .center-head { text-align: center; margin: 0 auto 54px }
@@ -57,22 +57,46 @@ h2 > span, .hero-lead span { display: block }
 .header-cta span + span, .menu-btn { display: none }
 
 /* White gallery */
-.hero { padding-block: clamp(72px, 8vw, 120px) clamp(88px, 9vw, 140px); text-align: center }
-.hero-kicker { margin: 0 auto 24px; color: var(--secondary); font-weight: 560; font-size: 12px; letter-spacing: .13em }
+.hero { padding-block: clamp(54px, 5.4vw, 96px) clamp(88px, 8vw, 128px); text-align: center }
+.hero-kicker { margin: 0 auto 20px; color: var(--secondary); font-weight: 560; font-size: 12px; letter-spacing: .13em }
 .hero-kicker:lang(zh) { font-size: 14px; letter-spacing: .06em }
-h1 { font-size: clamp(44px, 6.2vw, 80px) }
+h1 { font-size: clamp(32px, 6.2vw, 82px); letter-spacing: -.053em; line-height: 1.025 }
 h1 span { display: block }
-h1:lang(zh) span { display: inline-block }
-.hero-lead { font-size: clamp(17px, 1.55vw, 21px); letter-spacing: -.02em; line-height: 1.48; margin: 22px auto 0; max-width: none; text-wrap: balance }
-.hero-lead:lang(zh) { line-height: 1.68; letter-spacing: 0 }
-.hero .actions { margin-top: 28px }
-.hero-note { font-size: 12px; color: var(--muted); margin: 15px auto 0 }
+h1:lang(zh) { font-size: min(6.7vw, 76px); letter-spacing: -.034em; line-height: 1.14 }
+h1:lang(zh) span { text-indent: .44em }
+.hero-lead {
+  font-size: 16px; letter-spacing: -.01em; line-height: 1.65;
+  margin: 24px auto 0; max-width: 1080px; text-wrap: balance; color: #515154;
+}
+.hero-lead:lang(zh) { font-size: clamp(16px, 1.4vw, 19px); max-width: 51em; line-height: 1.7; letter-spacing: 0 }
+.hero .actions { margin-top: 26px }
+#hero-plans { letter-spacing: -.02em; font-size: 16px; gap: .45em }
+#hero-plans span { white-space: nowrap }
+#hero-plans small { font-size: inherit }
+.hero-note { font-size: 12px; line-height: 1.5; color: var(--secondary); max-width: none; margin: 14px auto 0; text-wrap: balance }
 .hero-media {
   width: min(100%, 1080px); margin: clamp(44px, 4vw, 64px) auto 0; overflow: hidden;
   border: var(--edge); border-radius: var(--radius);
   box-shadow: 0 26px 75px -24px rgba(0,0,0,.14), 0 2px 12px rgba(0,0,0,.025);
 }
 .hero-media img { width: 100% }
+
+/* Keep the audience, need and solution in one row below the comparison. */
+.at-a-glance, .workflow {
+  --column-space: clamp(20px, 2.8vw, 42px);
+  text-align: left;
+}
+.at-a-glance { max-width: 1080px; margin: clamp(54px, 5vw, 80px) auto 0 }
+:is(.at-a-glance,.workflow) li { padding-inline: var(--column-space) }
+:is(.at-a-glance,.workflow) li:first-child { padding-left: 0 }
+:is(.at-a-glance,.workflow) li:last-child { padding-right: 0 }
+:is(.at-a-glance,.workflow) h3 {
+  display: flex; align-items: baseline; gap: 12px;
+  font-size: clamp(20px, 1.7vw, 25px); letter-spacing: -.03em;
+}
+.number { font-size: 14px; font-weight: 540; color: var(--blue); letter-spacing: -.02em }
+:is(.at-a-glance,.workflow) p { margin-top: 12px; font-size: clamp(15px, 1.15vw, 16px); letter-spacing: -.012em; text-wrap: balance }
+:is(.at-a-glance,.workflow) p:lang(zh) { line-height: 1.65; letter-spacing: 0 }
 
 /* Equal end insets keep the last snap point centered, including on touch screens. */
 #highlights { padding-block: clamp(84px, 8vw, 128px) clamp(68px, 6.5vw, 110px) }
@@ -92,19 +116,27 @@ h1:lang(zh) span { display: inline-block }
 }
 .highlight-card:nth-child(odd) { --ink: #f5f5f7; --secondary: #a1a1a6; --surface: #000 }
 .highlight-card h3 {
-  position: relative; z-index: 1; padding: clamp(34px, 4vw, 64px);
-  font-size: clamp(30px, 3vw, 46px); color: var(--secondary);
-  line-height: 1.13; text-wrap: balance;
+  position: relative; z-index: 1; padding: clamp(34px, 3.9vw, 60px);
+  font-size: clamp(30px, 2.95vw, 44px); color: var(--ink);
+  line-height: 1.1; text-wrap: balance;
 }
-.highlight-card strong { display: block; color: var(--ink); font-weight: 600 }
-.highlight-card h3:lang(zh) { line-height: 1.28 }
+.highlight-card strong { display: block; font-weight: 600 }
+.highlight-card h3 > span {
+  display: block; color: var(--secondary); font-size: clamp(20px, 1.84vw, 28px);
+  line-height: 1.26; font-weight: 530; max-width: 52ch; letter-spacing: -.025em; margin-top: 12px;
+}
+.highlight-card h3:lang(zh) { line-height: 1.24 }
+.highlight-card h3:lang(zh) > span { line-height: 1.45; letter-spacing: -.01em }
 .highlight-card img { position: absolute; width: 100%; height: 100%; bottom: 0; object-fit: cover }
-.highlight-card:nth-child(1) img { object-position: 15% center; mask-image: linear-gradient(105deg, transparent 8%, #000 64%) }
-.highlight-card:nth-child(1) h3 { max-width: 54%; text-wrap: pretty }
+.highlight-card:nth-child(1) img { width: 85%; right: 0; object-position: 25% center; mask-image: linear-gradient(98deg, transparent 13%, #000 58%) }
+.highlight-card:nth-child(1) h3 { max-width: 49%; text-wrap: pretty }
+.highlight-card:nth-child(1) h3 > span { color: #b7b7bc; max-width: 25ch }
+.highlight-card:nth-child(1) h3:lang(zh) > span { max-width: none }
+.highlight-card:nth-child(1) h3:lang(zh) span span { display: inline-block }
+.highlight-card strong span:lang(en) { display: inline-block }
 .highlight-card:nth-child(2) img { height: 66%; object-position: 50% 5%; mask-image: linear-gradient(transparent, #000 18%) }
-.highlight-card:nth-child(2) h3, .highlight-card:nth-child(3) h3, .highlight-card:nth-child(4) h3 { font-size: clamp(27px,2.4vw,38px) }
-.highlight-card:nth-child(3) img { height: 82%; object-position: 50% 60%; mask-image: linear-gradient(transparent 5%, #000 47%) }
-.highlight-card:nth-child(4) img { height: 80%; object-position: center 67%; mask-image: linear-gradient(transparent 7%, #000 38%) }
+.highlight-card:nth-child(3) img { height: 72%; object-position: 50% 53%; mask-image: linear-gradient(transparent 13%, #000 41%) }
+.highlight-card:nth-child(4) img { height: 76%; object-position: center 67%; mask-image: linear-gradient(transparent 10%, #000 38%) }
 .gallery-controls, .gallery-pagination, .gallery-controls button, .play-toggle { display: flex; align-items: center; justify-content: center }
 .gallery-controls { gap: 12px; margin-top: 32px }
 .gallery-controls > button, .gallery-pagination { height: 48px; background: #e8e8ed; border-radius: 980px }
@@ -131,17 +163,22 @@ h1:lang(zh) span { display: inline-block }
 }
 
 /* Why record a session */
-#story .intro { margin-top: 32px; max-width: 41ch }
-#story .intro:lang(zh) { max-width: 26em }
-#stats-row { margin-block: clamp(58px, 6vw, 94px); gap: 6% }
-#stats-row > div { border: none; padding-top: 30px; border-top: var(--rule) }
+#story .intro { margin-top: 26px; max-width: 66ch; font-size: clamp(19px, 1.62vw, 24px); line-height: 1.45; font-weight: 480 }
+#story .intro:lang(zh) { max-width: 35em; line-height: 1.65 }
+.workflow {
+  padding: clamp(28px, 2.6vw, 40px) var(--column-space); margin-top: clamp(34px, 3.5vw, 56px);
+  background: var(--stone); border-radius: var(--radius);
+}
+.workflow h3 { font-size: clamp(22px, 1.9vw, 28px) }
+#stats-row { margin-block: clamp(48px, 4.4vw, 72px) clamp(54px, 5vw, 80px); gap: 6% }
+#stats-row > div { border: none }
 #stats-row strong { display: block; font-weight: 350; font-size: clamp(58px, 6vw, 88px); letter-spacing: -.061em; line-height: 1.1 }
-#stats-row p { margin-top: 16px; font-size: 15px; line-height: 1.5; max-width: 34ch }
+#stats-row p { margin-top: 16px; font-size: 15px; line-height: 1.5; max-width: 34ch; text-wrap: balance }
 .story-photo img { width: 100%; aspect-ratio: 1.86; object-fit: cover; object-position: 50% 66%; border-radius: var(--radius) }
 
 /* Hardware, pipeline and measured model benchmark */
 .eyebrow { font-size: 21px; font-weight: 550; margin: 0 auto 16px; letter-spacing: -.02em }
-#kit-title { font-size: clamp(52px, 5.2vw, 76px) }
+#kit-title { font-size: clamp(46px, 5.2vw, 76px) }
 #kit-title span { display: block }
 #kit-title .muted { color: var(--muted) }
 .kit-gallery { max-width: 1000px; margin: 0 auto }
@@ -157,7 +194,7 @@ h1:lang(zh) span { display: inline-block }
 .view-switch button { border-radius: inherit; color: var(--secondary); font-size: 14px; font-weight: 510; padding: 9px 22px }
 .view-switch button:hover { color: white }
 .view-switch button[aria-pressed="true"] { color: #1d1d1f; background: var(--ink) }
-.kit-gallery .intro { font-size: clamp(19px, 1.8vw, 25px); max-width: 53ch; text-wrap: balance; margin: auto }
+.kit-gallery .intro { font-size: clamp(19px, 1.65vw, 24px); max-width: 59ch; text-wrap: balance; margin: auto }
 .kit-gallery .intro:lang(zh) { max-width: 29em; line-height: 1.65 }
 .steps-title { margin-block: var(--section-space) 48px; max-width: 20ch }
 .steps-title:lang(zh) { max-width: none }
@@ -199,6 +236,7 @@ thead th { font-size: 13px; font-weight: 490 }
 /* Film and local chapter preview */
 .film { padding-top: 0 }
 .film .section-head { align-items: end }
+.film .eyebrow, #team .eyebrow { margin: 0 0 12px; font-size: 17px }
 .film-meta { color: var(--secondary); font-size: 15px; white-space: nowrap }
 .cinema-screen { position: relative; aspect-ratio: 16/9; overflow: hidden; background: var(--surface); border-radius: var(--radius); border: var(--rule) }
 .cinema-screen :is(img,iframe,video), #cinema-placeholder, #cinema-embed { width: 100%; height: 100%; display: block; border: none; object-fit: cover }
@@ -225,10 +263,16 @@ thead th { font-size: 13px; font-weight: 490 }
 #cinema-chapter-detail { font-size: 16px; max-width: none; margin-top: 12px; min-height: 3.1em }
 
 /* Demo and plans */
-#demo .center-head { margin-bottom: 38px }
+#demo .center-head { margin-bottom: 28px }
+#demo .demo-lead { max-width: 74ch; font-size: clamp(16px, 1.25vw, 18px); letter-spacing: -.012em }
+#demo .demo-lead:lang(zh) { max-width: 40em; letter-spacing: 0 }
+.demo-lead strong { color: var(--ink); font-weight: 520; display: block; margin-bottom: 5px }
+#demo .demo-lead:lang(en) { max-width: 86ch }
+#open-live { margin-top: 8px }
 .dash-actions { margin-top: 38px }
 #business .section-head { align-items: end }
 #business .section-head h2 { max-width: 55% }
+#plans-title:lang(en) { font-size: clamp(38px, 3.65vw, 54px) }
 #strategy { width: 39%; font-size: 16px; line-height: 1.65 }
 #pricing-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 20px }
 .plan {
@@ -240,10 +284,11 @@ thead th { font-size: 13px; font-weight: 490 }
 .plan h3 { font-size: 21px; letter-spacing: -.024em }
 .plan.featured { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue) }
 .plan-title span { color: var(--blue); font-size: 12px; font-weight: 540 }
-.price { flex: 1; font-size: clamp(27px, 2.6vw, 38px); letter-spacing: -.045em; font-weight: 540; margin-block: 34px; line-height: 1.28 }
+.price { flex: 1; font-size: clamp(32px, 3vw, 44px); letter-spacing: -.045em; font-weight: 560; margin-block: 32px; line-height: 1.16 }
 .price small { font-size: 16px; font-weight: 440; color: var(--secondary); letter-spacing: -.018em }
-.price span { display: block; white-space: nowrap }
-.plan.featured .price { color: var(--blue); text-wrap: balance }
+.price span { display: block; white-space: nowrap; margin-top: 8px; font-size: 21px; letter-spacing: -.025em }
+.price p { font-size: 14px; line-height: 1.45; margin-top: 10px; font-weight: 510; color: var(--ink); letter-spacing: -.015em; text-wrap: balance }
+.plan.featured .price { color: var(--blue) }
 .plan ul { padding-top: 26px; border-top: var(--rule); display: grid; align-content: start; gap: 16px; min-height: 13em; font-size: 15px }
 .plan li { display: flex; align-items: flex-start; gap: 11px; line-height: 1.6; color: var(--secondary) }
 .plan li svg { margin-top: 4px; width: 16px; height: 16px; color: var(--blue); stroke-width: 2 }
@@ -256,8 +301,10 @@ thead th { font-size: 13px; font-weight: 490 }
 
 /* Team and endnotes */
 .team-layout, .references-layout { display: grid; grid-template-columns: 1fr 1.12fr; gap: 8%; align-items: center }
-.team-layout img { width: 100%; aspect-ratio: 1.06; object-fit: cover; border-radius: 24px }
-#team-grid { margin-top: 42px }
+.team-layout img { width: 100%; aspect-ratio: .94; object-fit: cover; border-radius: 24px }
+#team .eyebrow { color: var(--blue); font-weight: 560 }
+.mission { margin-top: 20px; font-size: 18px; letter-spacing: -.016em; line-height: 1.52 }
+#team-grid { margin-top: 32px }
 #team-grid > div { padding: 21px 0; border-top: var(--rule); display: grid; grid-template-columns: .56fr 1.44fr; gap: 16px; align-items: baseline }
 #team-grid h3 { font-size: 19px }
 #team-grid p { font-size: 15px; line-height: 1.54 }
@@ -282,12 +329,15 @@ thead th { font-size: 13px; font-weight: 490 }
 .footnotes { border-block: var(--rule); padding-block: 24px }
 .footnotes p { max-width: none; line-height: 1.65 }
 .footnotes p + p { margin-top: 10px }
+.footnotes a { text-decoration: underline; text-underline-offset: 2px }
 .footer-row, .footer-row nav { display: flex; justify-content: space-between; gap: 22px; flex-wrap: wrap }
 .footer-row { padding-top: 24px }
 .footer-row > a { color: var(--ink); font-weight: 580 }
 
 @media (max-width: 1050px) {
   :root { --gallery-width: 82% }
+  .header-inner, .site-nav, .header-actions { gap: 14px }
+  .highlight-card:nth-child(1) h3 { max-width: 51% }
   #pricing-grid { gap: 14px }
   .plan { padding: 24px 20px }
   .plan h3 { font-size: 19px }
@@ -324,19 +374,36 @@ thead th { font-size: 13px; font-weight: 490 }
 }
 @media (max-width: 760px) {
   :root { --section-space: 80px; --gallery-width: 85% }
+  .hero { padding-top: 48px }
+  h1 { font-size: 7.55vw }
+  h1:lang(zh) { font-size: 7.55vw }
+  h1:lang(zh) span { margin-inline: -.5em }
   h2 { font-size: clamp(34px, 6.2vw, 44px) }
   .hero-lead { font-size: 16px }
+  .hero .actions { flex-direction: column; gap: 6px }
+  #hero-plans { font-size: 15px; min-height: 38px }
+  .hero-note { margin: 4px auto 0; max-width: 43ch }
   .section-head { align-items: start; flex-direction: column; gap: 12px; margin-bottom: 30px }
   .center-head { margin-bottom: 34px }
   .center-head p:not(.eyebrow) { margin-top: 16px; font-size: 16px }
   .hero-media { margin-top: 38px }
+  .at-a-glance, .workflow { grid-template-columns: minmax(0,1fr) }
+  .at-a-glance { margin-top: 40px }
+  .workflow { padding: 24px; margin-top: 30px }
+  :is(.at-a-glance,.workflow) li { padding-inline: 0 }
+  :is(.at-a-glance,.workflow) li + li { margin-top: 20px; padding-top: 20px; border-left: 0; border-top: var(--rule) }
+  :is(.at-a-glance,.workflow) h3 { font-size: 20px; gap: 0 }
+  .number { width: 34px }
+  :is(.at-a-glance,.workflow) p { padding-left: 34px; margin-top: 6px; max-width: none; font-size: 15px }
   #highlights .section-head { gap: 6px }
   .highlight-card { height: clamp(438px, 84vw, 510px) }
   .highlight-card h3, .highlight-card:nth-child(n) h3 {
     padding: 32px; max-width: none; font-size: clamp(24px, 4.4vw, 30px); line-height: 1.17; text-wrap: pretty;
   }
   .highlight-card:nth-child(n) h3:lang(zh) { line-height: 1.32 }
-  .highlight-card:nth-child(n) img { height: 69%; mask-image: linear-gradient(transparent, #000 27%); object-position: 50% 62% }
+  .highlight-card:nth-child(n) h3 > span { max-width: none; font-size: clamp(17px, 3vw, 20px); line-height: 1.36 }
+  .highlight-card strong { text-wrap: balance; hyphens: none }
+  .highlight-card:nth-child(n) img { width: 100%; height: 69%; mask-image: linear-gradient(transparent, #000 27%); object-position: 50% 62% }
   .highlight-card:nth-child(2) img { object-position: 50% 0%; height: 58% }
   .highlight-card:nth-child(3) img { height: 60%; object-position: 36% 58% }
   .highlight-card:nth-child(4) img { height: 56% }
@@ -345,7 +412,7 @@ thead th { font-size: 13px; font-weight: 490 }
   .gallery-controls > button { width: 44px }
   #story .intro { margin-top: 24px }
   .story-photo img { aspect-ratio: 1.5 }
-  #kit-title { font-size: clamp(36px, 7vw, 52px) }
+  #kit-title { font-size: 6.35vw }
   .eyebrow { font-size: 17px; margin-bottom: 12px }
   .kit-image { aspect-ratio: 4/3 }
   .kit-image img.overhead { width: 75%; height: 133.333% }
@@ -361,6 +428,7 @@ thead th { font-size: 13px; font-weight: 490 }
   .benchmark-callouts div > span { font-size: 13px; display: block; margin-top: 7px }
   #bench-models { margin-top: 18px }
   .film .section-head, #business .section-head { align-items: start }
+  .film .eyebrow, #team .eyebrow { font-size: 15px }
   .film-meta { font-size: 14px }
   .film-copy { bottom: 26% }
   .film-copy strong { font-size: clamp(18px, 4.3vw, 28px) }
@@ -371,8 +439,7 @@ thead th { font-size: 13px; font-weight: 490 }
   #cinema-chapter-detail { font-size: 14px }
   .plan { padding: 30px }
   .plan-title, .plan ul { min-height: 0 }
-  .price { font-size: 32px; margin-block: 24px }
-  .price span { display: inline }
+  .price { font-size: 36px; margin-block: 24px }
   .plan ul { padding-top: 20px; gap: 12px }
   .matrix :is(tbody,tr,th,td) { display: block }
   .matrix thead { display: none }
@@ -382,6 +449,7 @@ thead th { font-size: 13px; font-weight: 490 }
   .matrix td { display: grid; gap: 14px; grid-template-columns: 32% 1fr; font-size: 14px }
   .matrix td::before { content: attr(data-field); font-weight: 500; color: var(--secondary) }
   .team-layout img { aspect-ratio: 4/3 }
+  .mission { font-size: 16px; margin-top: 16px }
   #team-grid h3 { font-size: 17px }
   #team-grid p { font-size: 14px }
   .references-layout { gap: 32px }
@@ -399,24 +467,38 @@ thead th { font-size: 13px; font-weight: 490 }
   .header-cta span + span { display: inline }
   .header-cta { padding: 5px 11px; font-size: 11px }
   .menu-btn { width: 28px; margin-right: -5px }
-  .hero { padding-bottom: 76px }
-  .hero-kicker { font-size: clamp(9px, 2.52vw, 12px); letter-spacing: .09em; margin-bottom: 20px }
+  .hero { padding-block: 40px 64px }
+  .hero-kicker { font-size: clamp(9px, 2.52vw, 12px); letter-spacing: .09em; margin-bottom: 17px }
   .hero-kicker:lang(zh) { font-size: 12px; letter-spacing: .04em }
-  .hero-lead { font-size: 15px; line-height: 1.52; margin-top: 20px }
-  .hero-lead:lang(zh) { font-size: clamp(14px, 3.82vw, 17px); line-height: 1.75 }
-  .hero-lead:lang(en) span { display: inline }
-  .hero .actions { margin-top: 24px }
+  h1 { font-size: 7.65vw; line-height: 1.09 }
+  h1:lang(zh) { font-size: 7.65vw; line-height: 1.24 }
+  .hero-lead { font-size: 15px; line-height: 1.48; margin-top: 18px; text-wrap: pretty }
+  .hero-lead:lang(zh) { font-size: clamp(14px, 3.82vw, 17px); line-height: 1.68; text-wrap: balance }
+  .hero .actions { margin-top: 20px }
+  #hero-plans { font-size: 14px }
+  .hero-media { margin-top: 30px; border-radius: 19px }
   .actions { gap: 12px 19px }
   .actions .btn { padding: 10px 18px; font-size: 14px; min-height: 44px }
   .plain-link { font-size: 14px; min-height: 38px }
   .hero-note { font-size: 12px; line-height: 1.5; text-wrap: balance }
+  .hero-note:lang(zh) { max-width: none }
   #highlights { padding-block: 68px 60px }
   #highlights .section-head { margin-bottom: 24px }
   .highlight-card { height: clamp(448px, 115vw, 516px) }
-  .highlight-card:nth-child(n) h3 { padding: 29px 24px; font-size: clamp(22px, 5.8vw, 27px) }
-  .highlight-card:nth-child(1) img { object-position: 45% center }
-  .highlight-card:nth-child(3) img { object-position: 24% center }
+  .highlight-card:nth-child(n) h3 { padding: 29px 24px; font-size: clamp(23px, 6.2vw, 28px) }
+  .highlight-card:nth-child(n) h3 > span { font-size: clamp(16px, 4.25vw, 18px); letter-spacing: -.014em }
+  .highlight-card:nth-child(1) img { object-position: 45% center; height: 63% }
+  .highlight-card:nth-child(2) img { height: 55%; object-fit: contain; object-position: 50% 100% }
+  .highlight-card:nth-child(3) img { object-position: 24% center; height: 56% }
   .gallery-pagination { padding-inline: 6px }
+  #story-title, #plans-title:lang(en) { font-size: 7.05vw; line-height: 1.14 }
+  #kit-title { font-size: 6.45vw; line-height: 1.15; letter-spacing: -.048em }
+  #kit-title:lang(en) { margin-inline: -.35em }
+  #story-title:lang(zh), #plans-title:lang(zh) { font-size: 7.5vw; line-height: 1.27 }
+  #kit-title:lang(zh), #film-title:lang(zh) { font-size: 6.85vw; line-height: 1.27 }
+  .steps-title:lang(zh) { font-size: 7vw }
+  .at-a-glance p:lang(zh) { text-wrap: pretty }
+  #story .intro, .kit-gallery .intro { font-size: 17px }
   #stats-row { grid-template-columns: 1fr; margin-block: 42px; gap: 0 }
   #stats-row > div { display: grid; grid-template-columns: 43% 1fr; align-items: center; gap: 14px; padding-block: 22px }
   #stats-row strong { font-size: min(10.3vw, 54px) }
@@ -429,7 +511,7 @@ thead th { font-size: 13px; font-weight: 490 }
   .film-copy span { font-size: 12px }
   #strategy { font-size: 15px }
   .plan { padding: 26px 24px }
-  .price { font-size: 28px }
+  .price { font-size: 35px }
   #demo .center-head { text-align: left; margin-bottom: 24px }
   #demo .center-head p { text-wrap: pretty }
   #demo-title span { display: block }
@@ -440,8 +522,11 @@ thead th { font-size: 13px; font-weight: 490 }
   .header-inner .brand { font-size: 14px }
   .lang-switch { font-size: 11px; gap: 5px }
   .header-cta { padding-inline: 8px }
-  h1:lang(en) { font-size: 11.2vw }
-  .hero-lead:lang(zh) { font-size: 13px }
+  #hero-plans { font-size: 13px }
+  .highlight-card:nth-child(n) h3 { padding: 24px 20px }
+  .highlight-card:nth-child(n) h3 > span { font-size: 15px }
+  .highlight-card:nth-child(n) img { height: 55% }
+  .price p { font-size: 13px }
   .actions { gap: 10px 13px }
   .actions .btn, .actions .plain-link { font-size: 13px }
   .actions .btn { padding-inline: 14px }

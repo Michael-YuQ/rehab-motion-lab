@@ -184,22 +184,22 @@
         {
           value: '2.31M',
           label: {
-            en: 'Estimated U.S. youth lower-body sports ED visits (2015–2024, NEISS)',
-            zh: '美国青少年下肢运动损伤急诊估算（2015–2024, NEISS）',
+            en: 'Estimated U.S. youth lower-body injury ER visits across five sports. 10-year total, 2015–2024 (NEISS).',
+            zh: '2015–2024 年美国青少年五项运动下肢损伤急诊十年估算合计（NEISS）。',
           },
         },
         {
           value: '3.5M+',
           label: {
-            en: 'Youth sports-related injuries each year in the U.S. (Johns Hopkins)',
-            zh: '美国每年青少年运动相关损伤人数（约翰霍普金斯数据）',
+            en: 'Sports injuries among U.S. children and teens each year (Johns Hopkins).',
+            zh: '美国青少年每年运动损伤人次（约翰霍普金斯）。',
           },
         },
         {
           value: '~680K',
           label: {
-            en: 'Estimated knee-injury visits (~29% of youth lower-body total)',
-            zh: '估算膝关节损伤就诊量（占下肢总损伤约 29%）',
+            en: 'Estimated knee injury visits over the same 10 years, 29.3% of the NEISS total.',
+            zh: '同期膝关节损伤急诊估算人次，占 NEISS 下肢损伤总量的 29.3%。',
           },
         },
       ],
@@ -207,8 +207,8 @@
 
     business: {
       strategy: {
-        en: 'Private rehab clinics and school sports teams buy annual seat packs. When one patient finishes rehab, the next can use the same seat. This B2B2C model keeps access open across short recovery periods. Families can also subscribe directly.',
-        zh: '以 B2B2C 为主，私立康复诊所和校园运动队按年购买席位。患者结疗或队员归队后，席位可转给下一位使用者，减少短康复周期带来的退订压力。家庭也可独立订阅，配合日常训练。',
+        en: 'Clinics and school teams buy 60 seats a year. At discharge, the clinic reassigns the seat to the next patient. This B2B2C model keeps the annual contract active when individual subscriptions would end.',
+        zh: '诊所与校队按年购买 60 个席位。患者出院或队员归队后，机构收回席位，分给下一位伤员。B2B2C 年约让同一个席位接续服务多位患者，减少“伤好即退订”带来的流失。',
       },
       competitors: [
         {
@@ -247,26 +247,31 @@
         {
           tier: { en: 'Home Essential', zh: '家庭基础订阅版' },
           price: '$19.9 / mo',
+          subtitle: { en: 'Use your phone or laptop camera', zh: '使用自带的手机或电脑摄像头' },
           features: {
-            en: ['Live tracking with your own camera', 'Daily goals and reference comparisons', 'Weekly summary to share with family'],
-            zh: ['自备摄像头即可实时跟练', '每日任务与标准动作对照', '可与家属分享训练周报'],
+            en: ['Live tracking for 10 joints', 'Daily goals and form comparisons', 'Weekly summary for your therapist'],
+            zh: ['实时追踪 10 处关节', '每日任务与标准动作对照', '可与治疗师分享训练周报'],
           },
         },
         {
           tier: { en: 'Pro Home Kit', zh: '软硬一体 Pro 套装' },
           price: '$19.9 / mo + $59.9 Kit',
           features: {
-            en: ['All Home Essential features', 'Wide-angle USB camera and USB-C adapter', 'Custom 3D-printed PETG case with two compartments'],
+            en: ['All Home Essential features', 'Wide-angle USB camera and USB-C adapter', '3D-printed PETG case with two compartments'],
             zh: ['包含家庭基础版的全部功能', '广角 USB 摄像头与 USB-C 转接头', '定制 3D 打印 PETG 双隔间收纳盒'],
           },
         },
         {
           tier: { en: 'Clinic & Team', zh: '康复诊所与校队席位包' },
-          price: 'Annual Seat Pack',
+          price: '$2,400 / yr',
+          subtitle: {
+            en: '60 reusable seats · $3.33 / seat / mo',
+            zh: '60 个可轮换席位 · 合 $3.33/人/月',
+          },
           featured: true,
           features: {
-            en: ['Reassign seats as patients or athletes recover', 'Weekly dashboard for therapists', 'Alerts for pain stops and unusual interruptions'],
-            zh: ['每批患者结疗或队员归队后可重新分配席位', '治疗师周报看板', '疼痛停练与异常中断预警'],
+            en: ['Reassign seats after discharge', '30-second weekly therapist review', 'Time-stamped pain stops and interruptions'],
+            zh: ['结疗或归队后即可重新分配席位', '治疗师 30 秒看完的周报', '带时间戳的疼痛停练与中断记录'],
           },
         },
       ],
@@ -275,7 +280,7 @@
     team: [
       {
         name: 'Alicia',
-        role: { en: 'Team Lead · Wrist MediaPipe & Core Pipeline', zh: '队长 · 整体统筹与手腕 MediaPipe 模块' },
+        role: { en: 'Team lead · MediaPipe wrist tracking', zh: '队长 · 项目统筹与 MediaPipe 手腕追踪' },
         dept: { en: 'Decision-Making & Algorithm R&D', zh: '决策统筹 & 算法研发部' },
         detail: {
           en: 'Led GitHub coordination, MediaPipe 33-point upper-limb tracking, and system integration.',
@@ -284,7 +289,7 @@
       },
       {
         name: 'Scott',
-        role: { en: 'Lower-Limb Modeling & Web Prototype Lead', zh: '下肢 TCN/LSTM 评分与网页原型负责人' },
+        role: { en: 'Lower-limb scoring and web development', zh: '下肢 TCN/LSTM 评分与网页原型负责人' },
         dept: { en: 'Algorithm R&D & Frontend', zh: '算法研发 & 前端原型' },
         detail: {
           en: 'Built the YOLO Pose + Siamese TCN/LSTM scoring pipeline, rep-level error detector, and bilingual web UI.',
@@ -293,7 +298,7 @@
       },
       {
         name: 'Lucy',
-        role: { en: 'Patient Isolation, Market & Hardware Kit', zh: '患者分离识别、竞品调研与硬件结构' },
+        role: { en: 'Bystander filtering, research and kit design', zh: '陪护分离、竞品调研与相机盒设计' },
         dept: { en: 'Algorithm, Business & Hardware', zh: '算法 / 商业运营 / 硬件结构' },
         detail: {
           en: 'Developed caregiver-patient separation classifier, competitor research, and 3D-printed camera case prototyping.',
@@ -302,7 +307,7 @@
       },
       {
         name: 'Ethan',
-        role: { en: 'Product Positioning & Go-to-Market', zh: '产品定义与市场推广策略' },
+        role: { en: 'Product strategy and school outreach', zh: '产品定义与校园推广' },
         dept: { en: 'Business Operations', zh: '商业运营部' },
         detail: {
           en: 'Defined beachhead user pain points, campus sports outreach, and Conrad narrative.',
@@ -311,7 +316,7 @@
       },
       {
         name: 'Zi Chi',
-        role: { en: 'Financial Modeling & Commercial Strategy', zh: '市场测算与商业模式设计' },
+        role: { en: 'Market sizing, pricing and fundraising', zh: '市场测算、定价与融资规划' },
         dept: { en: 'Business Operations', zh: '商业运营部' },
         detail: {
           en: 'Modeled unit economics, subscription + clinic pricing tiers, and commercialization roadmap.',
@@ -333,7 +338,7 @@
       },
       {
         citation:
-          'Liao, Y., Vakanski, A., & Xian, M. (2020). A deep learning framework for assessing physical rehabilitation exercises. IEEE Transactions on Neural Systems and Rehabilitation Engineering, 28(2), 468–477.',
+          'Liao, Y., Vakanski, A., & Xian, M. (2020). A deep learning framework for assessing physical rehabilitation exercises. IEEE TNSRE, 28(2), 468–477.',
         doi: 'https://doi.org/10.1109/TNSRE.2020.2966249',
         url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7032994/',
         note: {
@@ -353,7 +358,7 @@
       },
       {
         citation:
-          'Maji, D., Nagori, S., Mathew, M., & Poddar, D. (2022). YOLO-Pose: Enhancing YOLO for multi person pose estimation using object keypoint similarity loss. CVPR Workshops (pp. 2637–2646).',
+          'Maji, D., Nagori, S., Mathew, M., & Poddar, D. (2022). YOLO-Pose: Enhancing YOLO for multi person pose estimation using object keypoint similarity loss. CVPR Workshops, 2637–2646.',
         doi: '',
         url: 'https://openaccess.thecvf.com/content/CVPR2022W/ECV/html/Maji_YOLO-Pose_Enhancing_YOLO_for_Multi_Person_Pose_Estimation_Using_Object_CVPRW_2022_paper.html',
         note: {
@@ -373,12 +378,32 @@
       },
       {
         citation:
+          'Hochreiter, S., & Schmidhuber, J. (1997). Long short-term memory. Neural Computation, 9(8), 1735–1780.',
+        doi: 'https://doi.org/10.1162/neco.1997.9.8.1735',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/9377276/',
+        note: {
+          en: 'Introduced long short-term memory (LSTM), the recurrent architecture behind our motion sequence comparison model.',
+          zh: '提出长短期记忆网络（LSTM），为项目中对比动作序列的循环神经网络提供基础。',
+        },
+      },
+      {
+        citation:
           'U.S. Youth Lower-Body Sports Emergency Department Injury Estimates (2015–2024 NEISS study). Orthopaedic Journal of Sports Medicine.',
         doi: 'https://doi.org/10.1177/23259671261416130',
-        url: 'https://journals.sagepub.com/doi/full/10.1177/23259671261416130',
+        url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12924982/',
         note: {
-          en: 'Documents ~2.31M estimated U.S. youth lower-body sports ED visits (~680K knee-related).',
-          zh: '统计美国青少年下肢运动损伤急诊约 231 万例（其中膝损伤约 68 万例）。',
+          en: 'The estimated 10-year total for five sports was 2.31M U.S. youth lower-body injury emergency visits, including about 680K knee injuries (2015–2024).',
+          zh: '2015–2024 年十年估算合计，美国青少年五项运动下肢损伤急诊约 231 万人次，其中膝损伤约 68 万人次。',
+        },
+      },
+      {
+        citation: '2023–2024 China Sports Rehab Industry White Paper & National Bureau of Statistics of China (2025).',
+        citationZh: '《2023–2024 中国运动康复产业白皮书》与中华人民共和国国家统计局 2025 年 1 月 17 日人口公报。',
+        url: 'https://www.stats.gov.cn/english/PressRelease/202501/t20250117_1958330.html',
+        industryUrl: 'https://www.sport.gov.cn/n20001280/n20067608/n20067635/c28091642/content.html',
+        note: {
+          en: 'The white paper describes demand for sports rehabilitation in China. On January 17, 2025, the National Bureau of Statistics reported that 310.31 million people were aged 60 or older at the end of 2024, 22.0% of the population.',
+          zh: '白皮书梳理了中国运动康复需求。国家统计局公布，2024 年末全国 60 岁及以上人口为 31,031 万人，占总人口的 22.0%。',
         },
       },
     ],

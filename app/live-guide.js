@@ -307,7 +307,7 @@
     // wrist_extension: forearm supported on table edge, curling distal hand up
     const tableY = floorY - 22 * scale;
     ctx.save();
-      ctx.strokeStyle = 'rgba(29, 29, 31, 0.18)';
+    ctx.strokeStyle = 'rgba(29, 29, 31, 0.18)';
     ctx.lineWidth = 2 * scale;
     ctx.beginPath();
     ctx.moveTo(cx - 105 * scale, tableY);

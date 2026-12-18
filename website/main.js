@@ -4,19 +4,19 @@
   const data = window.REHAB_LAB_DATA;
   // Accepts a direct MP4, YouTube or Vimeo URL. Keep empty for a chapter preview.
   const VIDEO_EMBED_URL = '';
-  // Three ten-second stills per chapter when a finished film isn't configured.
+  // Chapter starts in seconds drive the preview, chapter buttons and embedded playback.
   const CHAPTERS = [
     {
-      time: '00:00', title: ['Between visits', '两次复诊之间'],
-      detail: ['What can a therapist see about the sessions you do at home?', '离开诊室后，怎样让治疗师了解在家的训练情况？'],
+      start: 0, title: ['Between visits', '两次复诊之间'],
+      detail: ['A clinic assigns exercises. At home it can be hard to spot shallow squats, stay motivated or remember which reps hurt.', '诊所布置了动作。回家后，下蹲偏浅难以察觉，练习容易中断，疼过哪几次也很难记清。'],
       slides: [
-        ['film-cover.jpg', 'Rehab Motion Lab', 'Rehab Motion Lab'],
-        ['why-us-rehab.jpg', 'Did the last rep feel different?', '最后一次，感觉有变化吗？'],
-        ['training-day.jpg', 'Bring the details to your next visit.', '下次复诊，带上每次练习的细节。'],
+        ['film-cover.jpg', 'Rehab Motion Lab · AI Home Rehab Coach', 'Rehab Motion Lab · AI 居家康复教练'],
+        ['why-us-rehab.jpg', 'It’s easy to miss a shallow rep.', '自己练，很难发现下蹲偏浅。'],
+        ['training-day.jpg', 'Daily goals help keep you on track.', '每天一个目标，让训练更容易坚持。'],
       ],
     },
     {
-      time: '00:30', title: ['Camera and kit', '摄像头与套装'],
+      start: 50, title: ['Camera and kit', '摄像头与套装'],
       detail: ['A phone or laptop camera is enough to get started. The optional wide-angle kit fits smaller spaces.', '用手机或电脑摄像头就能开始。空间有限时，可选用广角套装。'],
       slides: [
         ['why-us-rehab.jpg', 'Start with the camera you have.', '用手边的摄像头就能开始。'],
@@ -25,8 +25,8 @@
       ],
     },
     {
-      time: '01:00', title: ['Motion analysis', '动作分析'],
-      detail: ['Follow the guide. Compare joint angles and spot the reps where your movement changed.', '跟着动态示范练习，对照关节角度，找出动作发生变化的那一次。'],
+      start: 105, title: ['Motion analysis', '动作分析'],
+      detail: ['Follow the animated guide in your browser. Offline analysis pinpoints shallow squats and inward knee drift by rep.', '在浏览器中跟着动态火柴人训练，离线复盘逐次标出下蹲偏浅与膝内扣。'],
       slides: [
         ['film-cover.jpg', 'Choose a movement and set the pace.', '选好动作，调到合适的节奏。'],
         ['hero-comparison.png', 'Track 10 joint angles on your device.', '在本机追踪 10 处关节角度。'],
@@ -34,18 +34,19 @@
       ],
     },
     {
-      time: '01:30', title: ['Safety and review', '停练与复盘'],
+      start: 160, title: ['Safety and review', '停练与复盘'],
       detail: ['Log discomfort on your device and choose when to share a summary with your therapist.', '停练记录保存在本机，由你决定何时向治疗师分享摘要。'],
       slides: [
         ['film-cover.jpg', 'Feel pain? Stop with one tap.', '感到疼痛，一键停练。'],
         ['why-us-rehab.jpg', 'Your camera feed stays on your device.', '摄像头画面留在本机。'],
-        ['training-day.jpg', 'Share the week’s progress at your next visit.', '下次复诊，一起回顾这周的进展。'],
+        ['training-day.jpg', 'Share a 30-second weekly report.', '分享治疗师 30 秒看完的周报。'],
       ],
     },
   ];
   const strings = {
     en: {
       nav: 'Primary navigation', lang: 'Switch to Chinese', menu: 'Navigation menu',
+      glance: 'At a glance', workflow: 'From clinic to home and back',
       hero: 'Illustration of a reference and recorded knee extension, with a joint angle chart',
       story: 'An athlete performing a glute bridge with a phone camera at home',
       views: 'Camera kit views', angle: 'Open PETG case with a USB webcam and adapter, angled view',
@@ -54,19 +55,23 @@
       chapters: 'Film chapters', team: 'Team members planning the prototype together at a whiteboard',
       benchmark: ['Model', 'Accuracy', 'AUC', 'Parameters', 'ms / pair'],
       matrix: ['Service', 'Cost structure', 'Feedback', 'Equipment'],
-      kit: 'Kit', annual: 'Annual Seat Pack', perMonth: '/ mo', link: 'View publication', film: 'Conrad Innovation Film',
+      link: 'View publication', industry: 'White paper coverage', population: 'Population release', film: 'Innovation pitch film',
+      home: 'Home', clinic: 'Clinics', units: { '/ mo': '/ mo', '/ yr': '/ yr', Kit: 'Kit' },
       galleryControls: 'Highlight controls', galleryPages: 'Highlight pages',
       galleryPlay: 'Play automatic highlights', galleryPause: 'Pause automatic highlights',
       previous: 'Previous highlight', next: 'Next highlight',
-      launch: 'Launch H5 App', recommended: 'Recommended', preview: 'Photo preview', scrub: 'Preview position',
+      launch: 'Launch H5 App', recommended: 'Recommended', preview: 'Preview', scrub: 'Preview position',
       filmPlay: 'Play', filmPause: 'Pause', page: 'Highlight',
     },
     zh: {
       nav: '主要导航', lang: '切换至英文', menu: '导航菜单', hero: '伸膝动作参考示范与训练画面对比，含关节角度曲线示意',
+      glance: '产品速览', workflow: '从诊所到居家再到复诊的三步流程',
       story: '运动者在家中使用手机摄像头进行臀桥训练', views: '套装实拍角度', angle: '斜视图，打开的 PETG 收纳盒内放有摄像头和转接头',
       top: '俯视图，展示双隔间收纳结构与广角摄像头', zoom: '放大基准测试图表', bench: '孪生 TCN 与双向 LSTM 的分类准确率与推理耗时',
       chapters: '影片章节', team: '团队成员在白板前讨论原型设计', benchmark: ['模型', '准确率', 'AUC', '参数量', '毫秒 / 对'],
-      matrix: ['服务类型', '费用方式', '训练反馈', '所需设备'], kit: '套装', annual: '年度席位包', perMonth: '/ 月', link: '查看文献', film: '康莱德创新影片',
+      matrix: ['服务类型', '费用方式', '训练反馈', '所需设备'], link: '查看文献', film: '康莱德路演影片',
+      industry: '白皮书报道', population: '人口公报',
+      home: '家庭', clinic: '诊所', units: { '/ mo': '/ 月', '/ yr': '/ 年', Kit: '套装' },
       galleryControls: '亮点轮播控制', galleryPages: '亮点页面',
       galleryPlay: '自动播放亮点', galleryPause: '暂停自动播放',
       previous: '上一个亮点', next: '下一个亮点',
@@ -81,11 +86,32 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const report = window.createMotionReport({
     host: $('#dash'), getLang: () => lang, openImage: lightbox,
-    onLoaded(meta) {
+    onLoaded(meta, result) {
       $('#open-review').href = `./app/?case=${meta.id}#review`;
       $('#open-live').href = `./app/?exercise=${meta.exerciseId}#live`;
+      $('#case-finding').textContent = caseFinding(meta, result);
     },
   });
+
+  function caseFinding(meta, result) {
+    const zh = lang === 'zh';
+    if (meta.id === 'squat_error') {
+      const { insufficient_range, knee_valgus } = result.error_detection || {};
+      const [first, second] = insufficient_range?.percent_of_reference_per_rep || [];
+      const drift = leg => knee_valgus?.events.find(e => e.rep === 3 && e.leg === leg)?.extra_vs_reference_leg_lengths;
+      const left = drift('left'), right = drift('right');
+      if (![first, second, left, right].every(Number.isFinite)) return meta.subtitle[lang];
+      return zh
+        ? `第 1、2 次下蹲偏浅，仅达到参考深度的 ${first}% 和 ${second}%。第 3 次出现膝内扣，较参考动作多出的偏移量按腿长计算，左膝 +${Math.round(left * 100)}%，右膝 +${Math.round(right * 100)}%。`
+        : `Squats 1 and 2 were shallow at ${first}% and ${second}% of reference depth. On rep 3, both knees drifted inward relative to the reference by +${Math.round(left * 100)}% (left) and +${Math.round(right * 100)}% (right) of leg length.`;
+    }
+    if (meta.id === 'glute_bridge') {
+      return zh
+        ? `DTW 将 ${result.user_duration_sec} 秒的臀桥与 ${result.standard_duration_sec} 秒的示范对齐，加权平均角度误差为 ${result.weighted_mean_angle_error_deg}°。`
+        : `DTW aligned a ${result.user_duration_sec}-second bridge with a ${result.standard_duration_sec}-second reference. The weighted mean angle error was ${result.weighted_mean_angle_error_deg}°.`;
+    }
+    return zh ? '4 次深蹲均达到参考深度，左右膝未检出内扣。' : 'All four squats met the depth target. Neither knee triggered an inward drift alert.';
+  }
 
   function photo() {
     const image = $('#kit-photo');
@@ -112,9 +138,10 @@
     const openItems = new Set($$('#ref-list details[open]').map(el => el.dataset.ref));
     $('#ref-list').innerHTML = references.map((ref, i) => `
       <details data-ref="${i}" ${openItems.has(String(i)) ? 'open' : ''}>
-        <summary><span class="index">0${i + 1}</span><span>${esc(ref.citation)}</span>${icon('add')}</summary>
+        <summary><span class="index">0${i + 1}</span><span>${esc(lang === 'zh' && ref.citationZh ? ref.citationZh : ref.citation)}</span>${icon('add')}</summary>
         <div><p>${esc(ref.note[lang])}</p>
-        <a href="${esc(ref.url)}" rel="noopener noreferrer" target="_blank">${t.link} ↗</a>
+        ${ref.industryUrl ? `<a href="${esc(ref.industryUrl)}" rel="noopener noreferrer" target="_blank">${t.industry} ↗</a>` : ''}
+        <a href="${esc(ref.url)}" rel="noopener noreferrer" target="_blank">${ref.industryUrl ? t.population : t.link} ↗</a>
         ${ref.doi ? `<a href="${esc(ref.doi)}" rel="noopener noreferrer" target="_blank">DOI ↗</a>` : ''}</div>
       </details>`).join('');
   }
@@ -122,14 +149,21 @@
   function renderBusiness(t) {
     const { pricing, competitors, strategy } = data.business;
     $('#strategy').textContent = strategy[lang];
+    const home = pricing[0];
+    const clinic = pricing.find(plan => plan.featured);
+    const formatRate = rate => {
+      const [amount, ...unit] = rate.split(' ');
+      const label = unit.join(' ');
+      return `${esc(amount)} <small>${esc(t.units[label] || label)}</small>`;
+    };
+    $('#hero-plans').innerHTML = `<span>${t.home} ${formatRate(home.price)}</span> · <span>${t.clinic} ${formatRate(clinic.price)}</span>`;
     $('#pricing-grid').innerHTML = pricing.map(plan => {
-      const [monthly, kit] = plan.price.split(' + ');
-      const price = plan.featured ? t.annual :
-        `${monthly.split(' ')[0]} <small>${t.perMonth}</small>${kit ? `<span> + ${kit.split(' ')[0]} <small>${t.kit}</small></span>` : ''}`;
+      const [rate, kit] = plan.price.split(' + ');
       return `<article class="plan ${plan.featured ? 'featured' : ''}">
         <div class="plan-title"><h3>${esc(plan.tier[lang])}</h3>
           ${plan.featured ? `<span>${t.recommended}</span>` : ''}</div>
-        <div class="price">${price}</div>
+        <div class="price">${formatRate(rate)}${kit ? ` <span>+ ${formatRate(kit)}</span>` : ''}
+          ${plan.subtitle ? `<p>${esc(plan.subtitle[lang])}</p>` : ''}</div>
         <ul>${plan.features[lang].map(s => `<li>${icon('check')}${esc(s)}</li>`).join('')}</ul>
       </article>`;
     }).join('');
@@ -151,6 +185,7 @@
     let playing = !reduced.matches;
     let visible = false;
     let timer;
+    let settling;
     pages.innerHTML = cards.map((_, i) =>
       `<button type="button" data-page="${i}"><span></span></button>`).join('');
 
@@ -177,6 +212,8 @@
     }
 
     function move(next) {
+      // An earlier scroll may still have a pending snap correction on rapid taps.
+      clearTimeout(settling);
       select(next);
       track.scrollTo({
         left: cards[index].offsetLeft - cards[0].offsetLeft,
@@ -205,12 +242,11 @@
     const pause = () => { playing = false; update(); };
     track.addEventListener('pointerdown', pause);
     track.addEventListener('wheel', e => { if (e.deltaX) pause(); }, {passive: true});
-    let settling;
     track.addEventListener('scroll', () => {
       clearTimeout(settling);
       settling = setTimeout(() => {
         const step = cards[1].offsetLeft - cards[0].offsetLeft;
-        const nearest = Math.round(track.scrollLeft / step);
+        const nearest = Math.max(0, Math.min(cards.length - 1, Math.round(track.scrollLeft / step)));
         if (nearest !== index) select(nearest);
       }, 100);
     }, {passive: true});
@@ -231,14 +267,16 @@
   const scrub = timeline.querySelector('input');
   const hasFilm = Boolean(VIDEO_EMBED_URL.trim());
   const duration = Number(scrub.max);
-  const chapterDuration = duration / CHAPTERS.length;
+  const chapterAt = seconds => CHAPTERS.findLastIndex(ch => ch.start <= seconds);
+  const formatTime = seconds => [Math.floor(seconds / 60), Math.floor(seconds % 60)]
+    .map(value => String(value).padStart(2, '0')).join(':');
   let chapter = 0;
   let position = 0;
   let playing = false;
   let previewTimer = null;
 
   chapters.innerHTML = CHAPTERS.map((ch, i) =>
-    `<button type="button" data-chapter="${i}"><small>${ch.time}</small><span></span></button>`).join('');
+    `<button type="button" data-chapter="${i}"><small>${formatTime(ch.start)}</small><span></span></button>`).join('');
 
   function renderChapters() {
     const t = strings[lang];
@@ -251,19 +289,24 @@
       chapters.children[i].setAttribute('aria-pressed', i === chapter);
     });
     const current = CHAPTERS[chapter];
-    $('#cinema-chapter-detail').textContent = current.detail[column];
+    const detail = $('#cinema-chapter-detail');
+    if (detail.textContent !== current.detail[column]) detail.textContent = current.detail[column];
     if (timeline.hidden || hasFilm) return;
-    const [source, en, zh] = current.slides[Math.floor((position % chapterDuration) / 10)];
+    const end = CHAPTERS[chapter + 1]?.start ?? duration;
+    const progress = (position - current.start) / (end - current.start);
+    const last = current.slides.length - 1;
+    const [source, en, zh] = current.slides[Math.min(last, Math.floor(progress * current.slides.length))];
     const img = $('#film-image');
-    img.src = './shared/brand/' + source;
+    const path = './shared/brand/' + source;
+    if (img.getAttribute('src') !== path) img.src = path;
     img.classList.toggle('overhead', source === 'hardware-kit-top.jpg');
     $('.film-copy span').textContent = current.title[column];
     $('.film-copy strong').textContent = column ? zh : en;
   }
 
   function seek(seconds) {
-    position = seconds >= duration ? 0 : seconds;
-    chapter = Math.floor(position / chapterDuration);
+    position = Math.min(duration, Math.max(0, seconds));
+    chapter = chapterAt(position);
     if (hasFilm) {
       embedVideo(position);
       renderChapters();
@@ -275,9 +318,7 @@
   }
 
   function updateTime() {
-    const minutes = String(Math.floor(position / 60)).padStart(2,'0');
-    const seconds = String(Math.floor(position % 60)).padStart(2,'0');
-    $('#film-time').textContent = minutes + ':' + seconds;
+    $('#film-time').textContent = formatTime(position);
     scrub.value = Math.floor(position);
     scrub.setAttribute('aria-valuetext', $('#film-time').textContent);
   }
@@ -286,19 +327,17 @@
     clearInterval(previewTimer);
     playing = next;
     if (playing) {
-      seek(position);
+      seek(position === duration ? 0 : position);
       let last = performance.now();
       previewTimer = setInterval(() => {
         const now = performance.now();
         const seconds = position + (now - last) / 1000;
         last = now;
         if (seconds >= duration) {
-          timeline.hidden = $('.film-copy').hidden = true;
-          position = chapter = 0;
-          $('#film-image').src = './shared/brand/film-cover.jpg';
+          seek(duration);
           playPreview(false);
-        } else if (Math.floor(seconds / 10) !== Math.floor(position / 10)) seek(seconds);
-        else { position = seconds; updateTime(); }
+        } else if (Math.floor(seconds) !== Math.floor(position)) seek(seconds);
+        else position = seconds;
       }, 250);
     }
     renderChapters();
@@ -310,7 +349,7 @@
   });
   chapters.onclick = e => {
     const btn = e.target.closest('button');
-    if (btn) seek(Number(btn.dataset.chapter) * chapterDuration);
+    if (btn) seek(CHAPTERS[btn.dataset.chapter].start);
   };
 
   function embedVideo(seconds = 0) {
@@ -338,7 +377,7 @@
         video.poster = './shared/brand/film-cover.jpg';
         video.src = url;
         video.ontimeupdate = () => {
-          const next = Math.min(CHAPTERS.length - 1, Math.floor(video.currentTime / chapterDuration));
+          const next = chapterAt(video.currentTime);
           if (next !== chapter) { chapter = next; renderChapters(); }
         };
         host.replaceChildren(video);
@@ -353,7 +392,7 @@
     localize(lang, t);
     updateHighlights();
     copy.forEach(([el, en]) => el.textContent = lang === 'zh' ? el.dataset.zh : en);
-    document.title = 'Rehab Motion Lab · ' + (lang === 'zh' ? '居家康复训练' : 'Home rehabilitation');
+    document.title = 'Rehab Motion Lab · ' + (lang === 'zh' ? 'AI 居家康复教练' : 'AI Home Rehab Coach');
     const safety = data.safety[lang];
     $('#footer-safety').textContent = '2. ' + safety.summary + ' ' + safety.stopRule;
     photo();
@@ -373,7 +412,8 @@
   }
   menu.onclick = () => toggleMenu(!header.classList.contains('menu-open'));
   document.addEventListener('click', e => {
-    if (header.classList.contains('menu-open') && !e.target.closest('.menu-btn')) toggleMenu(false);
+    // The button swaps its SVG before this click bubbles to the document.
+    if (header.classList.contains('menu-open') && !e.composedPath().includes(menu)) toggleMenu(false);
   });
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && header.classList.contains('menu-open')) { toggleMenu(false); menu.focus(); }
