@@ -280,6 +280,7 @@
     team: [
       {
         name: 'Alicia',
+        avatar: './shared/brand/team-alicia.jpg',
         role: { en: 'Team lead · MediaPipe wrist tracking', zh: '队长 · 项目统筹与 MediaPipe 手腕追踪' },
         dept: { en: 'Decision-Making & Algorithm R&D', zh: '决策统筹 & 算法研发部' },
         detail: {
@@ -289,6 +290,7 @@
       },
       {
         name: 'Scott',
+        avatar: './shared/brand/team-scott.jpg',
         role: { en: 'Lower-limb scoring and web development', zh: '下肢 TCN/LSTM 评分与网页原型负责人' },
         dept: { en: 'Algorithm R&D & Frontend', zh: '算法研发 & 前端原型' },
         detail: {
@@ -298,6 +300,7 @@
       },
       {
         name: 'Lucy',
+        avatar: './shared/brand/team-lucy.jpg',
         role: { en: 'Bystander filtering, research and kit design', zh: '陪护分离、竞品调研与相机盒设计' },
         dept: { en: 'Algorithm, Business & Hardware', zh: '算法 / 商业运营 / 硬件结构' },
         detail: {
@@ -307,6 +310,7 @@
       },
       {
         name: 'Ethan',
+        avatar: './shared/brand/team-ethan.jpg',
         role: { en: 'Product strategy and school outreach', zh: '产品定义与校园推广' },
         dept: { en: 'Business Operations', zh: '商业运营部' },
         detail: {
@@ -316,6 +320,7 @@
       },
       {
         name: 'Zi Chi',
+        avatar: './shared/brand/team-zichi.jpg',
         role: { en: 'Market sizing, pricing and fundraising', zh: '市场测算、定价与融资规划' },
         dept: { en: 'Business Operations', zh: '商业运营部' },
         detail: {

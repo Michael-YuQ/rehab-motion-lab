@@ -17,6 +17,7 @@ Thumbs.db
 
 # Raw participant / third-party videos & local runtime outputs
 *.mp4
+!shared/brand/rehab-pitch-film.mp4
 *.mov
 *.avi
 *.m4v

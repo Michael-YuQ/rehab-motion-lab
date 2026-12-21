@@ -3,12 +3,12 @@
   const { $, $$, esc, icon, read, store, localize, makeLightbox } = window.RehabUI;
   const data = window.REHAB_LAB_DATA;
   // Accepts a direct MP4, YouTube or Vimeo URL. Keep empty for a chapter preview.
-  const VIDEO_EMBED_URL = '';
+  const VIDEO_EMBED_URL = './shared/brand/rehab-pitch-film.mp4';
   // Chapter starts in seconds drive the preview, chapter buttons and embedded playback.
   const CHAPTERS = [
     {
-      start: 0, title: ['Between visits', '两次复诊之间'],
-      detail: ['A clinic assigns exercises. At home it can be hard to spot shallow squats, stay motivated or remember which reps hurt.', '诊所布置了动作。回家后，下蹲偏浅难以察觉，练习容易中断，疼过哪几次也很难记清。'],
+      start: 0, title: ['The home rehab gap', '居家康复痛点'],
+      detail: ['Between clinic visits, patients train blind. Opening hook narrated by Lucy with real injury context.', '两次复诊之间，患者往往在盲练。由 Lucy 实录开场痛点并结合真实损伤数据展开。'],
       slides: [
         ['film-cover.jpg', 'Rehab Motion Lab · AI Home Rehab Coach', 'Rehab Motion Lab · AI 居家康复教练'],
         ['why-us-rehab.jpg', 'It’s easy to miss a shallow rep.', '自己练，很难发现下蹲偏浅。'],
@@ -16,8 +16,8 @@
       ],
     },
     {
-      start: 50, title: ['Camera and kit', '摄像头与套装'],
-      detail: ['A phone or laptop camera is enough to get started. The optional wide-angle kit fits smaller spaces.', '用手机或电脑摄像头就能开始。空间有限时，可选用广角套装。'],
+      start: 12, title: ['AI tracking & 3D kit', 'AI 追踪与便携套装'],
+      detail: ['Alicia explains markerless pose capture and Scott presents the tactile 3D-printed kit and therapist check-in loop.', 'Alicia 讲解无标记姿态追踪原理，Scott 介绍 3D 打印收纳盒设计与复诊闭环。'],
       slides: [
         ['why-us-rehab.jpg', 'Start with the camera you have.', '用手边的摄像头就能开始。'],
         ['hardware-kit-angle.jpg', 'A wider view in a small space.', '小空间，也能有宽视野。'],
@@ -25,8 +25,8 @@
       ],
     },
     {
-      start: 105, title: ['Motion analysis', '动作分析'],
-      detail: ['Follow the animated guide in your browser. Offline analysis pinpoints shallow squats and inward knee drift by rep.', '在浏览器中跟着动态火柴人训练，离线复盘逐次标出下蹲偏浅与膝内扣。'],
+      start: 107, title: ['Validation & safety', '实测数据与安全边界'],
+      detail: ['Ethan shares Siamese TCN (97.6%) vs. Bi-LSTM (94.7%), 7.17° DTW alignment and our one-tap Pain / Stop guardrail.', 'Ethan 出镜介绍孪生 TCN（97.6%）对比 Bi-LSTM（94.7%）、7.17° DTW 对齐与疼痛一键停练红线。'],
       slides: [
         ['film-cover.jpg', 'Choose a movement and set the pace.', '选好动作，调到合适的节奏。'],
         ['hero-comparison.png', 'Track 10 joint angles on your device.', '在本机追踪 10 处关节角度。'],
@@ -34,8 +34,8 @@
       ],
     },
     {
-      start: 160, title: ['Safety and review', '停练与复盘'],
-      detail: ['Log discomfort on your device and choose when to share a summary with your therapist.', '停练记录保存在本机，由你决定何时向治疗师分享摘要。'],
+      start: 146, title: ['B2B2C & $50K seed', '商业闭环与团队路演'],
+      detail: ['Lucy covers reusable clinic/team seats ($19.9/mo & $59.9 kit), Zi Chi presents moat and $50K seed ask, closing with the team.', 'Lucy 阐述机构席位复用与三档定价，Zi Chi 出镜讲解壁垒与 5 万美元种子轮规划，五人团队收尾。'],
       slides: [
         ['film-cover.jpg', 'Feel pain? Stop with one tap.', '感到疼痛，一键停练。'],
         ['why-us-rehab.jpg', 'Your camera feed stays on your device.', '摄像头画面留在本机。'],
@@ -171,8 +171,9 @@
       <tbody>${competitors.map(row => `<tr class="${row.highlight ? 'featured' : ''}">
       <th scope="row">${esc(row.type[lang])}</th>${['cost','feedback','hardware'].map((field,i) =>
         `<td data-field="${t.matrix[i + 1]}">${esc(row[field][lang])}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
-    $('#team-grid').innerHTML = data.team.map(person => `<div>
-      <h3>${esc(person.name)}</h3><p>${esc(person.role[lang])}</p></div>`).join('');
+    $('#team-grid').innerHTML = data.team.map(person => `<div class="team-member">
+      <img class="team-avatar" src="${esc(person.avatar)}" width="56" height="56" loading="lazy" alt="${esc(person.name)}">
+      <div><h3>${esc(person.name)}</h3><p>${esc(person.role[lang])}</p></div></div>`).join('');
   }
 
   // Keep horizontal motion local to the track, including when it leaves the viewport.
