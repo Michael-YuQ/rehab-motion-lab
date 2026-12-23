@@ -12,7 +12,7 @@
       slides: [
         ['film-cover.jpg', 'Rehab Motion Lab · AI Home Rehab Coach', 'Rehab Motion Lab · AI 居家康复教练'],
         ['why-us-rehab.jpg', 'It’s easy to miss a shallow rep.', '自己练，很难发现下蹲偏浅。'],
-        ['training-day.jpg', 'Daily goals help keep you on track.', '每天一个目标，让训练更容易坚持。'],
+        ['app-live-screenshot.jpg', 'Daily goals help keep you on track.', '每天一个目标，让训练更容易坚持。'],
       ],
     },
     {
@@ -29,7 +29,7 @@
       detail: ['Ethan shares Siamese TCN (97.6%) vs. Bi-LSTM (94.7%), 7.17° DTW alignment and our one-tap Pain / Stop guardrail.', 'Ethan 出镜介绍孪生 TCN（97.6%）对比 Bi-LSTM（94.7%）、7.17° DTW 对齐与疼痛一键停练红线。'],
       slides: [
         ['film-cover.jpg', 'Choose a movement and set the pace.', '选好动作，调到合适的节奏。'],
-        ['hero-comparison.png', 'Track 10 joint angles on your device.', '在本机追踪 10 处关节角度。'],
+        ['hero-comparison.jpg', 'Track 10 joint angles on your device.', '在本机追踪 10 处关节角度。'],
         ['why-us-rehab.jpg', 'See how your range changes with each rep.', '逐次对比，看看动作幅度有何不同。'],
       ],
     },
@@ -48,6 +48,7 @@
       nav: 'Primary navigation', lang: 'Switch to Chinese', menu: 'Navigation menu',
       glance: 'At a glance', workflow: 'From clinic to home and back',
       hero: 'Illustration of a reference and recorded knee extension, with a joint angle chart',
+      filmCover: 'Video cover: Rehab Motion Lab in two minutes',
       story: 'An athlete performing a glute bridge with a phone camera at home',
       views: 'Camera kit views', angle: 'Open PETG case with a USB webcam and adapter, angled view',
       top: 'The two storage bays and the wide-angle camera seen from above',
@@ -65,6 +66,7 @@
     },
     zh: {
       nav: '主要导航', lang: '切换至英文', menu: '导航菜单', hero: '伸膝动作参考示范与训练画面对比，含关节角度曲线示意',
+      filmCover: '影片封面：Rehab Motion Lab 康莱德路演与实机演示',
       glance: '产品速览', workflow: '从诊所到居家再到复诊的三步流程',
       story: '运动者在家中使用手机摄像头进行臀桥训练', views: '套装实拍角度', angle: '斜视图，打开的 PETG 收纳盒内放有摄像头和转接头',
       top: '俯视图，展示双隔间收纳结构与广角摄像头', zoom: '放大基准测试图表', bench: '孪生 TCN 与双向 LSTM 的分类准确率与推理耗时',

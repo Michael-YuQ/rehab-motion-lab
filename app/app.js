@@ -9,6 +9,7 @@
     en: {
       navigation: 'App navigation', lang: 'Switch to Chinese', back: 'Back to overview',
       exercises: 'Exercises', views: 'History views', camera: 'Choose camera',
+      trainHero: 'Rehab Motion Lab live squat guide showing skeleton tracking and rep feedback',
       train: 'Today’s training', live: 'Live AI', review: 'Review', progress: 'Progress',
       joints: ['Shoulder', 'Elbow', 'Hip', 'Knee', 'Ankle'],
       angle: { hipAvg: 'Hip angle', kneeAvg: 'Knee angle', elbowAvg: 'Elbow angle' },
@@ -27,6 +28,7 @@
     },
     zh: {
       navigation: '应用导航', lang: '切换至英文', back: '返回官网', exercises: '训练动作', views: '记录视角', camera: '选择摄像头',
+      trainHero: 'Rehab Motion Lab 实时深蹲引导界面截图，展示骨架追踪与动作反馈',
       train: '今日训练', live: '实时追踪', review: '动作复盘', progress: '训练进度',
       joints: ['肩关节', '肘关节', '髋关节', '膝关节', '踝关节'],
       angle: { hipAvg: '髋关节角度', kneeAvg: '膝关节角度', elbowAvg: '肘关节角度' },
@@ -235,6 +237,8 @@
     $('#live-exercise-heading').textContent = ex.name[lang];
     $('#guide-view-badge').textContent = ex.viewLabel[lang];
     $('#rom-label').textContent = t().angle[ex.liveAngleKey];
+    const proxyNote = $('#wrist-proxy-note');
+    if (proxyNote) proxyNote.hidden = ex.id !== 'wrist_extension';
     $$('#joint-grid th').forEach((cell,i) => cell.textContent = t().joints[i]);
     guide.refresh();
   }

@@ -54,12 +54,26 @@
     },
   };
 
-  const PROFILES = {
-    squat_front: { lo: 102, hi: 168, yMin: 60, yMax: 185, rest: 'hi' },
-    sit_to_stand: { lo: 96, hi: 170, yMin: 60, yMax: 185, rest: 'lo' },
-    glute_bridge: { lo: 118, hi: 172, yMin: 80, yMax: 185, rest: 'lo' },
-    wrist_extension: { lo: 112, hi: 162, yMin: 80, yMax: 180, rest: 'hi' },
+  const DEFAULT_PROFILES = {
+    squat_front: { lo: 135, hi: 162, yMin: 60, yMax: 185, rest: 'hi' },
+    sit_to_stand: { lo: 118, hi: 160, yMin: 60, yMax: 185, rest: 'lo' },
+    glute_bridge: { lo: 135, hi: 165, yMin: 80, yMax: 185, rest: 'lo' },
+    wrist_extension: { lo: 115, hi: 155, yMin: 80, yMax: 180, rest: 'hi' },
   };
+
+  const PROFILES = Object.fromEntries(
+    Object.entries(DEFAULT_PROFILES).map(([id, fallback]) => {
+      const ex = (global.REHAB_LAB_DATA?.exercises || []).find(item => item.id === id);
+      return [
+        id,
+        {
+          ...fallback,
+          lo: Number.isFinite(ex?.downThresholdDeg) ? ex.downThresholdDeg : fallback.lo,
+          hi: Number.isFinite(ex?.upThresholdDeg) ? ex.upThresholdDeg : fallback.hi,
+        },
+      ];
+    })
+  );
 
   function easeInOut(t) {
     return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
@@ -533,7 +547,7 @@
     let lastTs = null;
     let raf = null;
     let activeInTab = false;
-    let currentRefAngle = 168;
+    let currentRefAngle = 162;
     let lastCurveDraw = 0;
 
     // Rolling window samples + full session samples for post-session summary

@@ -23,7 +23,7 @@
 <body>
   <a class="skip-link" href="#app-main" data-zh="跳到正文">Skip to content</a>
   <aside class="app-rail">
-    <a href="../" class="brand"><img src="../shared/brand/apple-touch-icon.png" width="42" height="42" alt="">Rehab Motion Lab</a>
+    <a href="../" class="brand"><img src="../shared/brand/apple-touch-icon.png" width="42" height="42" alt="Rehab Motion Lab">Rehab Motion Lab</a>
     <nav class="app-nav" data-label="navigation">
       <button id="nav-train" class="nav-item" data-tab="train"><i data-icon="train"></i><span data-zh="训练">Train</span></button>
       <button id="nav-live" class="nav-item" data-tab="live"><i data-icon="live"></i><span data-zh="实时 AI">Live AI</span></button>
@@ -63,7 +63,7 @@
               <div class="xp"><span class="metric-label" id="quest-level-title"></span><div><strong id="xp-label"></strong> <small>/ 100 XP</small></div><div class="xp-track"><div id="xp-fill"></div></div></div>
             </div>
           </div>
-          <img src="../shared/brand/training-day.jpg" width="1024" height="576" alt="">
+          <img src="../shared/brand/app-live-screenshot.jpg" width="1024" height="576" data-alt="trainHero" alt="Rehab Motion Lab live squat guide showing skeleton tracking and rep feedback">
         </div>
 
         <div class="workout">
@@ -140,6 +140,7 @@
               <strong id="guide-phase-text"></strong>
               <span id="guide-target-text"></span>
             </div>
+            <p id="wrist-proxy-note" class="proxy-note" hidden data-zh="实时计数采用肘角代理；离线分析使用 MediaPipe 腕部关键点。">Live counting uses the elbow angle as a proxy; offline analysis uses MediaPipe wrist landmarks.</p>
           </div>
           <div class="live-curve-card">
             <div class="curve-head">
@@ -228,6 +229,9 @@
         </div>
       </section>
     </main>
+    <footer class="wrap app-footer">
+      <p class="fine" data-zh="本站与 App 中部分生活方式及示意配图由 AI 图像工具（MOSS / 内置生图）生成；所有图表、实测数字、软件截图与原型实拍均来自团队自己的测试与制作。">Some lifestyle and illustrative images on this site and in our app mock-ups were generated with AI image tools (MOSS / built-in image generation). All charts, benchmark numbers, app screens, and prototype photos come from our own tests and build.</p>
+    </footer>
   </div>
   <dialog id="safety-modal" aria-labelledby="safety-modal-title">
     <i data-icon="stop"></i>

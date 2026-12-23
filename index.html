@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#FFFFFF">
   <meta name="description" content="An AI home rehab coach for lower-limb and wrist exercises. Track reps with a phone or laptop camera and share a weekly report with your therapist. Video stays on your device.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Rehab Motion Lab — rehab at home with any camera">
+  <meta property="og:description" content="Browser-local joint tracking, rep-by-rep form feedback, and 30-second therapist weekly reports with zero raw video upload.">
+  <meta property="og:image" content="https://michael-yuq.github.io/rehab-motion-lab/shared/brand/og-share.jpg">
+  <meta property="og:url" content="https://michael-yuq.github.io/rehab-motion-lab/">
   <title>Rehab Motion Lab · AI Home Rehab Coach</title>
   <link rel="icon" href="./shared/brand/favicon-32.png" type="image/png">
   <link rel="apple-touch-icon" href="./shared/brand/apple-touch-icon.png">
@@ -50,7 +55,7 @@
       </div>
       <p class="hero-note" data-zh="康复训练辅助原型，不提供医疗诊断。疼痛时请主动按下停练键。">For exercise support only. This prototype cannot diagnose injuries. Tap Pain / Stop if you feel pain.</p>
       <figure class="hero-media">
-        <img src="./shared/brand/hero-comparison.png" width="1536" height="1024" fetchpriority="high" data-alt="hero" alt="Reference and recorded knee extensions with a joint angle chart">
+        <img src="./shared/brand/hero-comparison.jpg" width="1536" height="1024" fetchpriority="high" data-alt="hero" alt="Reference and recorded knee extensions with a joint angle chart">
       </figure>
       <ul class="three-up at-a-glance" id="at-a-glance" data-label="glance">
         <li>
@@ -77,22 +82,22 @@
         <article class="highlight-card">
           <h3><strong data-zh="无需穿戴传感器。">No wearables to strap on.</strong>
             <span><span data-zh="手机或电脑普通摄像头，">Any laptop or phone camera </span><span data-zh="浏览器本地追踪 10 处关节。">tracks 10 joints locally in your browser.</span></span></h3>
-          <img src="./shared/brand/film-cover.jpg" alt="" loading="lazy" width="1024" height="576">
+          <img src="./shared/brand/film-cover.jpg" data-alt="filmCover" alt="Video cover: Rehab Motion Lab in two minutes" loading="lazy" width="1024" height="576">
         </article>
         <article class="highlight-card">
           <h3><strong data-zh="不再盲练猜动作。">Never guess if your form is right.</strong>
             <span data-zh="动态火柴人带练 + 0–100 实时评分 + 上下双曲线看清差异。">Follow the animated stick-figure coach with live 0–100 scoring and dual angle-difference curves.</span></h3>
-          <img src="./shared/brand/hero-comparison.png" alt="" loading="lazy" width="1536" height="1024">
+          <img src="./shared/brand/hero-comparison.jpg" data-alt="hero" alt="Illustration of a reference and recorded knee extension, with a joint angle chart" loading="lazy" width="1536" height="1024">
         </article>
         <article class="highlight-card">
           <h3><strong><span data-zh="房间小">Small room? </span><span data-zh="怕拍不全？">Wide-angle ready.</span></strong>
             <span data-zh="可选 $59.90 广角镜头 + 便携收纳盒。">Optional $59.90 wide-angle USB camera and adapter bundle for tighter rooms.</span></h3>
-          <img src="./shared/brand/hardware-kit-angle.jpg" alt="" loading="lazy" width="1920" height="1440">
+          <img src="./shared/brand/hardware-kit-angle.jpg" data-alt="angle" alt="Open PETG case with a USB webcam and adapter, angled view" loading="lazy" width="1920" height="1440">
         </article>
         <article class="highlight-card">
           <h3><strong data-zh="疼痛随时停，治疗师看得见。">Safety stops stay with your clinician.</strong>
             <span data-zh="一键疼痛停练并留存时间戳，汇总成 30 秒复诊周报。">One-tap Pain / Stop halts training and adds timestamped logs to a 30-second weekly clinic summary.</span></h3>
-          <img src="./shared/brand/why-us-rehab.jpg" alt="" loading="lazy" width="1440" height="960">
+          <img src="./shared/brand/why-us-rehab.jpg" data-alt="story" alt="An athlete performing a glute bridge with a phone camera at home" loading="lazy" width="1440" height="960">
         </article>
       </div>
       <div class="gallery-controls" role="group" data-label="galleryControls">
@@ -168,7 +173,7 @@
               <g fill="currentColor"><circle cx="76" cy="41" r="3"/><circle cx="109" cy="43" r="3"/><circle cx="79" cy="72" r="3"/><circle cx="105" cy="73" r="3"/><circle cx="67" cy="91" r="3"/><circle cx="115" cy="88" r="3"/></g>
             </svg>
             <h3 data-zh="区分患者与陪护">Focus on the patient</h3>
-            <p data-zh="家人走过镜头，骨架可能跟错人。离线引擎用 YOLO Pose 提取 17 个关键点，再由分类器排除旁人。关键关节持续被遮挡的片段不予评分。">A family member walking past can confuse tracking. For offline review, YOLO Pose extracts 17 keypoints and a classifier filters out bystanders. The engine skips scoring when key joints stay hidden.</p>
+            <p data-zh="家人走过镜头，骨架可能跟错人。离线引擎用 YOLO Pose 提取 17 个关键点，再由分类器排除旁人。关键关节持续被遮挡的片段不予评分。YOLO Pose 仅用于本地离线研究原型，不包含在公开发布的网页应用中。">A family member walking past can confuse tracking. For offline review, YOLO Pose extracts 17 keypoints and a classifier filters out bystanders. The engine skips scoring when key joints stay hidden. YOLO Pose is used in our local offline research prototype only and is not part of the distributed web app.</p>
           </li>
           <li>
             <svg viewBox="0 0 240 128" aria-hidden="true">
@@ -221,7 +226,7 @@
         </div>
         <div class="cinema-screen" id="cinema-screen">
           <div id="cinema-placeholder">
-            <img id="film-image" src="./shared/brand/film-cover.jpg" width="1024" height="576" alt="" loading="lazy">
+            <img id="film-image" src="./shared/brand/film-cover.jpg" width="1024" height="576" data-alt="filmCover" alt="Video cover: Rehab Motion Lab in two minutes" loading="lazy">
             <div class="film-copy" hidden><span></span><strong></strong></div>
             <button type="button" id="film-play" class="play-toggle"></button>
             <div class="film-timeline" hidden>
@@ -278,11 +283,24 @@
       </div>
     </section>
 
+    <section id="pilot" class="section container pilot-section" aria-labelledby="pilot-title">
+      <div class="pilot-card">
+        <p class="eyebrow" data-zh="诊所与校队合作">For Clinics &amp; School Teams</p>
+        <h2 id="pilot-title" data-zh="申请 30 天免费试点。">Run a 30-day free clinic pilot.</h2>
+        <p data-zh="每家诊所或校队免费开通 60 个可轮换席位，并配 3 套借用广角镜头包（小房间用）。达标验收线：≥60% 试点治疗师 30 天后仍在使用周报，且患者放弃率 ≤20%；达标后转化为 $2,400/年正式年约。">Receive 60 free reusable seats plus 3 loaner wide-angle camera kits for tight rooms. Go/no-go gate: ≥60% of pilot therapists still use the weekly report after 30 days and patient dropout stays ≤20%; passing pilots convert into a $2,400/year license.</p>
+        <div class="actions">
+          <a class="btn" href="mailto:alicialiu540@gmail.com?subject=Rehab%20Motion%20Lab%2030-Day%20Free%20Pilot">alicialiu540@gmail.com</a>
+          <a class="plain-link" href="./app/" data-zh="立即试用网页应用">Try the live app</a>
+        </div>
+      </div>
+    </section>
+
     <section id="references" class="stone">
       <div class="container references-layout">
         <div>
           <h2 data-zh="研究文献。">References.</h2>
-          <p data-zh="八项已核验来源，涵盖姿态估计、动作评分、序列建模、青少年运动损伤与中国康复市场。">Eight verified sources on pose estimation, movement assessment, sequence modeling, youth sports injuries and the rehab market in China.</p>
+          <p data-zh="九项已核验来源，涵盖姿态估计、动作评分、序列建模、青少年运动损伤与中国康复市场。">Nine verified sources on pose estimation, movement assessment, sequence modeling, youth sports injuries and the rehab market in China.</p>
+          <a class="plain-link ref-download" href="./Rehab_Motion_Lab_References.pdf" target="_blank" rel="noopener noreferrer" data-zh="下载参考文献列表 (PDF)">Download References (PDF)</a>
         </div>
         <div id="ref-list"></div>
       </div>
@@ -295,11 +313,13 @@
           <a href="https://www.hopkinsmedicine.org/health/conditions-and-diseases/sports-injuries/sports-injury-statistics" rel="noopener noreferrer" target="_blank" data-zh="约翰霍普金斯">Johns Hopkins</a>
           <span data-zh="统计的是全美每年发生的青少年运动损伤，二者口径不同。">reports sports injuries among U.S. children and teens each year across all body regions.</span></p>
         <p id="footer-safety"></p>
+        <p class="fine" data-zh="3. 本站与 App 中部分生活方式及示意配图由 AI 图像工具（MOSS / 内置生图）生成；所有图表、实测数字、软件截图与原型实拍均来自团队自己的测试与制作。">3. Some lifestyle and illustrative images on this site and in our app mock-ups were generated with AI image tools (MOSS / built-in image generation). All charts, benchmark numbers, app screens, and prototype photos come from our own tests and build.</p>
       </div>
       <div class="footer-row">
         <a href="#top">Rehab Motion Lab</a>
         <nav>
           <a href="./app/" data-zh="打开网页应用">Launch Web App</a>
+          <a href="#pilot" data-zh="免费试点">Clinic Pilot</a>
           <a href="./docs/ARCHITECTURE.md" data-zh="架构说明">Architecture</a>
           <a href="#references" data-zh="研究文献">References</a>
           <a href="#top" data-zh="返回顶部 ↑">Back to top ↑</a>

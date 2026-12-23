@@ -236,6 +236,12 @@
           hardware: { en: 'Wearables or depth camera', zh: '穿戴设备或深度相机' },
         },
         {
+          type: { en: 'Camera-based trackers', zh: '摄像头动作追踪平台' },
+          cost: { en: 'Clinic, employer, or gym licenses', zh: '面向诊所、企业或健身房授权' },
+          feedback: { en: 'CV form feedback or video prescription (Kemtai, Exer.ai, Physitrack)', zh: '计算机视觉动作反馈或视频处方（Kemtai、Exer.ai、Physitrack）' },
+          hardware: { en: 'Standard camera (enterprise-focused)', zh: '普通摄像头（偏机构端）' },
+        },
+        {
           type: { en: 'Rehab Motion Lab', zh: 'Rehab Motion Lab' },
           cost: { en: 'Reusable seats or home plan', zh: '循环席位或家庭订阅' },
           feedback: { en: 'Rep-level feedback and shared reports', zh: '逐次动作反馈与可分享的训练报告' },
@@ -281,11 +287,11 @@
       {
         name: 'Alicia',
         avatar: './shared/brand/team-alicia.jpg',
-        role: { en: 'Team lead · MediaPipe wrist tracking', zh: '队长 · 项目统筹与 MediaPipe 手腕追踪' },
+        role: { en: 'Team lead · MediaPipe Pose upper-limb tracking', zh: '队长 · 项目统筹与 MediaPipe 上肢姿态追踪' },
         dept: { en: 'Decision-Making & Algorithm R&D', zh: '决策统筹 & 算法研发部' },
         detail: {
-          en: 'Led GitHub coordination, MediaPipe 33-point upper-limb tracking, and system integration.',
-          zh: '负责项目统筹、GitHub 整合协作，并主导 MediaPipe 手腕局部精细姿态评估链路。',
+          en: 'Led GitHub coordination, MediaPipe Pose upper-limb tracking (offline wrist landmarks; live elbow-angle proxy), and system integration.',
+          zh: '负责项目统筹、GitHub 整合协作，并主导 MediaPipe 上肢姿态评估链路（离线腕部关键点，实时肘角代理）。',
         },
       },
       {
@@ -409,6 +415,15 @@
         note: {
           en: 'The white paper describes demand for sports rehabilitation in China. On January 17, 2025, the National Bureau of Statistics reported that 310.31 million people were aged 60 or older at the end of 2024, 22.0% of the population.',
           zh: '白皮书梳理了中国运动康复需求。国家统计局公布，2024 年末全国 60 岁及以上人口为 31,031 万人，占总人口的 22.0%。',
+        },
+      },
+      {
+        citation:
+          'Johns Hopkins Medicine. Sports injury statistics: more than 3.5 million sports injuries among U.S. children and teens each year.',
+        url: 'https://www.hopkinsmedicine.org/health/conditions-and-diseases/sports-injuries/sports-injury-statistics',
+        note: {
+          en: 'Source for the annual U.S. youth sports injury figure (>3.5 million across all body regions) used in our Opportunity and upper-bound TAM estimate.',
+          zh: '美国青少年每年运动损伤超过 350 万例（全部位）的来源，用于机会背景与 TAM 上限估算。',
         },
       },
     ],

@@ -42,6 +42,8 @@ p { font-size: 15px; line-height: 1.65 }
 .fine-print { display: flex; align-items: flex-start; gap: 10px; margin-top: 42px; padding-top: 24px; border-top: var(--rule); color: var(--secondary) }
 .fine-print p { font-size: 13px; line-height: 1.65; max-width: none }
 .fine-print svg { width: 16px; height: 16px; margin-top: 3px }
+.app-footer { padding-top: 20px; padding-bottom: 40px; border-top: var(--rule); color: var(--secondary) }
+.app-footer .fine { font-size: 12px; line-height: 1.6; max-width: none }
 
 /* Daily goal and exercise library */
 .daily { display: grid; grid-template-columns: 1fr 32%; background: var(--surface); border-radius: var(--radius); border: var(--edge); overflow: hidden; min-height: 188px }
@@ -133,6 +135,7 @@ p { font-size: 15px; line-height: 1.65 }
 .guide-meta { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 14px; font-size: 13px }
 #guide-phase-text { color: var(--pine); font-weight: 560 }
 #guide-target-text { color: var(--secondary); font-size: 12px; white-space: nowrap }
+.proxy-note { margin-top: 10px; padding-top: 10px; border-top: var(--rule); font-size: 12px; line-height: 1.5; color: var(--secondary); max-width: none }
 
 .live-curve-card { margin-top: 0 }
 .curve-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; margin-bottom: 14px; flex-wrap: wrap }
@@ -265,7 +268,8 @@ dialog .btn + .btn { margin-top: 10px }
   .app-rail { display: contents }
   .app-rail > :not(nav) { display: none }
   .app-shell { margin: 0 }
-  .app-main { padding-block: 32px calc(var(--tab-bar) + var(--safe) + 36px) }
+  .app-main { padding-block: 32px 28px }
+  .app-footer { padding-bottom: calc(var(--tab-bar) + var(--safe) + 28px) }
   .app-nav {
     display: grid;
     grid-template-columns: repeat(4,minmax(0,1fr));
