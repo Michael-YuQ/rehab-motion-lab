@@ -246,7 +246,7 @@
       pricing: [
         {
           tier: { en: 'Home Essential', zh: '家庭基础订阅版' },
-          price: '$19.9 / mo',
+          price: '$19.90 / mo',
           subtitle: { en: 'Use your phone or laptop camera', zh: '使用自带的手机或电脑摄像头' },
           features: {
             en: ['Live tracking for 10 joints', 'Daily goals and form comparisons', 'Weekly summary for your therapist'],
@@ -255,7 +255,7 @@
         },
         {
           tier: { en: 'Pro Home Kit', zh: '软硬一体 Pro 套装' },
-          price: '$19.9 / mo + $59.9 Kit',
+          price: '$19.90 / mo + $59.90 Kit',
           features: {
             en: ['All Home Essential features', 'Wide-angle USB camera and USB-C adapter', '3D-printed PETG case with two compartments'],
             zh: ['包含家庭基础版的全部功能', '广角 USB 摄像头与 USB-C 转接头', '定制 3D 打印 PETG 双隔间收纳盒'],
@@ -301,11 +301,11 @@
       {
         name: 'Lucy',
         avatar: './shared/brand/team-lucy.jpg',
-        role: { en: 'Bystander filtering, research and kit design', zh: '陪护分离、竞品调研与相机盒设计' },
-        dept: { en: 'Algorithm, Business & Hardware', zh: '算法 / 商业运营 / 硬件结构' },
+        role: { en: 'Bystander filtering & market research', zh: '陪护分离与市场调研' },
+        dept: { en: 'Algorithm & Business', zh: '算法与商业调研' },
         detail: {
-          en: 'Developed caregiver-patient separation classifier, competitor research, and 3D-printed camera case prototyping.',
-          zh: '负责陪护与患者目标分离二分类、市场竞品分析及 3D 打印摄像头收纳盒设计。',
+          en: 'Developed caregiver-patient separation classifier, competitor research, and optional wide-angle camera accessory prototyping.',
+          zh: '负责陪护与患者目标分离二分类、市场竞品分析及可选广角镜头配件设计。',
         },
       },
       {

@@ -17,7 +17,7 @@
     },
     {
       start: 12, title: ['AI tracking & 3D kit', 'AI 追踪与便携套装'],
-      detail: ['Alicia explains markerless pose capture and Scott presents the tactile 3D-printed kit and therapist check-in loop.', 'Alicia 讲解无标记姿态追踪原理，Scott 介绍 3D 打印收纳盒设计与复诊闭环。'],
+      detail: ['Alicia explains markerless pose capture and Scott walks through rep-level error checks, the optional wide-angle bundle, and the therapist weekly summary.', 'Alicia 讲解无标记姿态追踪原理，Scott 介绍逐次偏差检测、可选广角镜头配件与复诊周报闭环。'],
       slides: [
         ['why-us-rehab.jpg', 'Start with the camera you have.', '用手边的摄像头就能开始。'],
         ['hardware-kit-angle.jpg', 'A wider view in a small space.', '小空间，也能有宽视野。'],
@@ -35,7 +35,7 @@
     },
     {
       start: 146, title: ['B2B2C & $50K seed', '商业闭环与团队路演'],
-      detail: ['Lucy covers reusable clinic/team seats ($19.9/mo & $59.9 kit), Zi Chi presents moat and $50K seed ask, closing with the team.', 'Lucy 阐述机构席位复用与三档定价，Zi Chi 出镜讲解壁垒与 5 万美元种子轮规划，五人团队收尾。'],
+      detail: ['Lucy covers reusable clinic/team seats ($19.90/mo & $59.90 kit), Zi Chi presents moat and $50K seed ask, closing with the team.', 'Lucy 阐述机构席位复用与三档定价（$19.90/月、$59.90 可选套件），Zi Chi 出镜讲解壁垒与 5 万美元种子轮规划，五人团队收尾。'],
       slides: [
         ['film-cover.jpg', 'Feel pain? Stop with one tap.', '感到疼痛，一键停练。'],
         ['why-us-rehab.jpg', 'Your camera feed stays on your device.', '摄像头画面留在本机。'],
@@ -60,7 +60,7 @@
       galleryControls: 'Highlight controls', galleryPages: 'Highlight pages',
       galleryPlay: 'Play automatic highlights', galleryPause: 'Pause automatic highlights',
       previous: 'Previous highlight', next: 'Next highlight',
-      launch: 'Launch H5 App', recommended: 'Recommended', preview: 'Preview', scrub: 'Preview position',
+      launch: 'Launch Web App', recommended: 'Recommended', preview: 'Preview', scrub: 'Preview position',
       filmPlay: 'Play', filmPause: 'Pause', page: 'Highlight',
     },
     zh: {
@@ -75,7 +75,7 @@
       galleryControls: '亮点轮播控制', galleryPages: '亮点页面',
       galleryPlay: '自动播放亮点', galleryPause: '暂停自动播放',
       previous: '上一个亮点', next: '下一个亮点',
-      launch: '打开 H5 应用', recommended: '推荐方案', preview: '图文预览', scrub: '预览进度',
+      launch: '打开网页应用', recommended: '推荐方案', preview: '图文预览', scrub: '预览进度',
       filmPlay: '播放', filmPause: '暂停', page: '亮点',
     },
   };
